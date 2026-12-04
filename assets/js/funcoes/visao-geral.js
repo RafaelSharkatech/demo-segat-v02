@@ -1,0 +1,87 @@
+// Visão geral do recorte: contagens da coleta para o recorte, as áreas críticas e os municípios.
+
+import { camadaDoManifesto, estado } from '../nucleo/dados.js';
+import { dia, esc, ha, num, quando, quandoCurto } from '../nucleo/formato.js';
+import { explicar } from '../nucleo/janela.js';
+import { registrar } from '../nucleo/registro.js';
+import { FOLGA, caixaDoRecorte, mapa } from '../mapa/mapa.js';
+
+const L = window.L;
+
+export function montarVisaoGeral(areas) {
+  const { cfg, indicadores: ind } = estado;
+  document.getElementById('geralTitulo').textContent = `Visão geral · ${cfg.nome}`;
+  const nomes = cfg.municipios.map((m) => m.nome);
+  document.getElementById('geralSub').textContent =
+    `${nomes.slice(0, -1).join(', ')} e ${nomes.at(-1)} (${cfg.uf}) e ${cfg.areas_criticas.length} áreas críticas. ${cfg.referencia}`;
+
+  if (!ind) {
+    document.getElementById('geralKpis').innerHTML = '<div class="card">Indicadores indisponíveis: o arquivo da coleta não foi encontrado.</div>';
+    return;
+  }
+
+  const focos = camadaDoManifesto('focos'), deter = camadaDoManifesto('deter'), emb = camadaDoManifesto('embargos');
+  const t = ind.total;
+  const corte = cfg.embargos.corte_crise;
+  const kpi = (titulo, valor, classe, linhas, fonte, ajuda) => `<div class="kpi">
+      <span>${esc(titulo)} <button class="ajuda" data-ajuda="${ajuda}" type="button" aria-label="Explicar ${esc(titulo)}">?</button></span>
+      <b class="${classe}">${valor}</b>${linhas.map((l) => `<small>${esc(l)}</small>`).join('')}<small class="fonte">${esc(fonte)}</small></div>`;
+
+  document.getElementById('geralKpis').innerHTML = `<div class="kpis">
+    ${kpi('Focos · 24 h', num(t.focos.referencia.h24), 'ember',
+      ['satélite de referência', `${num(t.focos.polares.h24)} em todos os de órbita polar`], `INPE · até ${quandoCurto(focos?.dado_mais_recente)}`, 'focos')}
+    ${kpi('Focos · 7 dias', num(t.focos.referencia.d7), 'ember',
+      ['satélite de referência', `${num(t.focos.polares.d7)} em todos os de órbita polar`], `INPE · contados até ${quandoCurto(ind.referencia)}`, 'focos')}
+    ${kpi(`Embargos desde ${dia(corte).slice(0, 5)}`, num(t.embargos.crise.termos), 'amber',
+      [`${ha(t.embargos.crise.area_ha)} em polígonos`, `${num(t.embargos.crise.sem_poligono)} termo(s) sem polígono`], `Ibama · até ${quandoCurto(emb?.dado_mais_recente)}`, 'embargos')}
+    ${kpi(`Alertas DETER desde ${dia(cfg.deter.desde).slice(0, 5)}`, num(t.deter.alertas), '',
+      [ha(t.deter.area_ha)], `INPE · até ${quandoCurto(deter?.dado_mais_recente)}`, 'deter')}
+  </div>`;
+
+  // áreas críticas
+  const el = document.getElementById('geralAreas');
+  el.innerHTML = ind.areas.map((a) => {
+    const f = areas.features.find((x) => x.properties.id === a.id);
+    const p = f?.properties || {};
+    const faixa = p.limite && p.limite !== 'oficial';
+    const origem = faixa ? 'faixa de referência · não é limite oficial' : (p.partes || []).map((x) => x.fonte).join(' · ');
+    return `<div class="area" data-area="${esc(a.id)}" tabindex="0" role="button">
+      <div class="nome"><span>${esc(p.curto || a.nome)}</span>${faixa ? '<span class="selo aviso">não oficial</span>' : `<span class="selo">${esc(ha(p.area_ha))}</span>`}</div>
+      <div class="origem">${esc(origem)}</div>
+      <div class="nums">
+        <div><b>${num(a.focos.referencia.d7)}</b>focos 7 d (ref.)<br>${num(a.focos.polares.d7)} polares</div>
+        <div><b>${num(a.embargos.crise.termos)}</b>embargos desde ${dia(corte).slice(0, 5)}<br>${num(a.embargos.anteriores.termos)} anteriores</div>
+        <div><b>${num(a.deter.alertas)}</b>alertas DETER<br>${esc(ha(a.deter.area_ha))}</div>
+      </div></div>`;
+  }).join('');
+  const ir = (alvo) => {
+    const id = alvo.dataset.area;
+    const f = areas.features.find((x) => x.properties.id === id);
+    if (!f) return;
+    el.querySelectorAll('.area').forEach((x) => x.classList.toggle('sel', x === alvo));
+    const c = f.properties.caixa;
+    mapa.flyToBounds(L.latLngBounds([c[1], c[0]], [c[3], c[2]]).pad(0.12), { ...FOLGA, duration: 0.7 });
+    registrar('ÁREA', f.properties.nome, 'info');
+  };
+  el.addEventListener('click', (e) => { const a = e.target.closest('.area'); if (a) ir(a); });
+  el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { const a = e.target.closest('.area'); if (a) { e.preventDefault(); ir(a); } } });
+
+  // municípios
+  document.getElementById('geralMunicipios').innerHTML =
+    `<tr><th>Município</th><th class="n">Focos 7 d (ref.)</th><th class="n">Embargos desde ${dia(corte).slice(0, 5)}</th><th class="n">DETER</th></tr>`
+    + ind.municipios.map((m) => `<tr><td>${esc(m.nome)}</td><td class="n">${num(m.focos.referencia.d7)}</td><td class="n">${num(m.embargos.crise.termos)}</td><td class="n">${num(m.deter.alertas)}</td></tr>`).join('');
+
+  document.getElementById('geralRegra').innerHTML =
+    `${esc(ind.regra)} Períodos contados até a coleta de ${esc(quando(ind.referencia))}. `
+    + '<a href="#" id="geralVerTudo">Ver o recorte inteiro</a>';
+  document.getElementById('geralVerTudo').addEventListener('click', (e) => {
+    e.preventDefault();
+    el.querySelectorAll('.area').forEach((x) => x.classList.remove('sel'));
+    mapa.flyToBounds(caixaDoRecorte(), { ...FOLGA, duration: 0.7 });
+  });
+
+  document.getElementById('tab-geral').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ajuda]');
+    if (b) { e.stopPropagation(); explicar(b.dataset.ajuda); }
+  });
+}

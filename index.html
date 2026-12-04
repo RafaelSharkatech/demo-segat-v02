@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Geoespacial para Preservação — Baixo Tapajós</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.min.css">
+<link rel="stylesheet" href="assets/css/painel.css">
+</head>
+<body data-recorte="baixo-tapajos">
+<div id="app">
+  <header>
+    <div class="brand">IA Geoespacial <span>para Preservação</span></div>
+    <div class="recorte" id="recorteNome">—</div>
+    <div class="grow"></div>
+    <button class="pill" id="pillDados" type="button">dados: carregando</button>
+    <button class="plano" id="btnFontes" type="button">Fontes e licenças</button>
+    <span id="clock">--:--:--</span>
+  </header>
+
+  <aside>
+    <nav>
+      <button class="active" data-tab="geral" type="button">Visão geral</button>
+      <button data-tab="embargos" type="button">Embargos</button>
+      <button data-tab="fogo" type="button">Fogo e alertas</button>
+    </nav>
+
+    <section class="tab active" id="tab-geral">
+      <h2 id="geralTitulo">Visão geral</h2>
+      <div class="sub" id="geralSub"></div>
+      <div id="geralKpis"></div>
+      <div class="card">
+        <h3>Áreas críticas</h3>
+        <div id="geralAreas"></div>
+      </div>
+      <div class="card">
+        <h3>Municípios do recorte</h3>
+        <table id="geralMunicipios"></table>
+      </div>
+      <div class="muted" id="geralRegra"></div>
+    </section>
+
+    <section class="tab" id="tab-embargos">
+      <h2>Embargos do Ibama</h2>
+      <div class="sub">Termos de embargo publicados pelo Ibama dentro do recorte, com a data em que cada um foi lavrado.</div>
+      <div class="card">
+        <h3>Períodos no mapa</h3>
+        <div class="mostrando" id="embMostrando"></div>
+        <div class="chips" id="embPeriodos"></div>
+        <div class="muted">A página abre só com os termos da crise atual. Os anteriores entram por estes botões e aparecem em cinza, com o ano.</div>
+      </div>
+      <div class="card">
+        <h3>Termos no mapa <span id="embContagem" class="muted"></span></h3>
+        <div class="list" id="embLista"></div>
+        <div class="muted" id="embNota"></div>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-fogo">
+      <h2>Fogo e alertas</h2>
+      <div class="sub">Focos de calor do INPE e alertas DETER dentro do recorte.</div>
+      <div class="card">
+        <h3>Focos de calor</h3>
+        <div class="chips" id="focoPeriodos"></div>
+        <div class="chips" id="focoSatelites"></div>
+        <label class="marcar"><input type="checkbox" id="focoGeo"> incluir satélites geoestacionários (últimas 72 h)</label>
+        <div class="kv" id="focoResumo"></div>
+        <table id="focoPorSatelite"></table>
+        <div class="muted" id="focoNota"></div>
+      </div>
+      <div class="card">
+        <h3>Alertas DETER <span id="deterContagem" class="muted"></span></h3>
+        <label class="marcar"><input type="checkbox" id="deterLigar"> mostrar no mapa</label>
+        <table id="deterClasses"></table>
+        <div class="list" id="deterLista"></div>
+        <div class="muted" id="deterNota"></div>
+      </div>
+    </section>
+  </aside>
+
+  <main id="map">
+    <div id="mapEl"></div>
+    <div class="camadas" id="camadas"></div>
+  </main>
+
+  <footer>
+    <div class="lbl">Registro<b id="logCount">0</b>eventos</div>
+    <div id="log"></div>
+  </footer>
+</div>
+
+<div id="toast"></div>
+<dialog id="janela">
+  <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
+  <div id="janelaCorpo"></div>
+</dialog>
+
+<script src="assets/vendor/leaflet/leaflet.min.js"></script>
+<script type="module" src="assets/js/principal.js"></script>
+</body>
+</html>
