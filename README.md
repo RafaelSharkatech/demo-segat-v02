@@ -12,6 +12,7 @@ Página estática: HTML, CSS e JavaScript em módulos, sem servidor de aplicaç�
 - **Focos de calor do INPE**, janela de 60 dias, com o satélite de referência separado dos demais.
 - **Alertas DETER do INPE**, desde 01/08/2026.
 - **Limites**: municípios (IBGE), APA Alter do Chão (CNUC/MMA), PAE Lago Grande e PA Moju I e II (Incra), Flona do Tapajós (ICMBio), terras indígenas (Funai).
+- **Área inserida por quem usa a página**: desenhada no mapa, colada como coordenadas ou carregada de arquivo GeoJSON ou KML. Recebe o mesmo cruzamento com focos e alertas. A área em si não é dado oficial: fica rotulada no mapa como inserida pelo usuário, não é salva e não entra nos indicadores.
 
 Cada camada mostra na tela a fonte e a data do dado mais recente. O botão "?" de cada camada abre a explicação em três blocos: o que é real, o que é simulação e o que falta para ser real.
 
