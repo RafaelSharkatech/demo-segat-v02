@@ -5,6 +5,7 @@ Todos os dados desta página são públicos. A data e a hora de cada camada fica
 | Camada | Fonte | Endereço | Licença ou termo de uso |
 |---|---|---|---|
 | Termos de embargo | Ibama (CENIMA) | `pamgia.ibama.gov.br/server/rest/services/01_Publicacoes_Bases/adm_embargos_ibama_a` | ODbL, conforme o catálogo de dados abertos do Ibama |
+| Situação dos termos de embargo | Ibama, dados abertos: Fiscalização, termo de embargo (tabela) | `dadosabertos.ibama.gov.br/dataset/fiscalizacao-termo-de-embargo` | "Outra (Aberta)", conforme o catálogo de dados abertos do Ibama |
 | Focos de calor | INPE, Programa Queimadas | `dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/` | Não localizada; publicado pelo INPE como dado aberto |
 | Alertas DETER | INPE, TerraBrasilis | `terrabrasilis.dpi.inpe.br/geoserver/deter-amz/ows` | CC BY-SA 4.0 |
 | Limites municipais | IBGE, malha municipal | `servicodados.ibge.gov.br/api/v3/malhas/municipios/` | Não localizada |
@@ -18,6 +19,8 @@ Todos os dados desta página são públicos. A data e a hora de cada camada fica
 ## Arquivos derivados
 
 - `dados/*/embargos-*.geojson` derivam da base de embargos do Ibama e ficam sob a **ODbL**, a mesma licença da origem. Só são lidos número do termo, data, município, área, tipo de área e origem da geometria. Nome, CPF, CNPJ e textos livres não são pedidos ao serviço.
+- `dados/*/embargos-situacao.json` e `dados/*/embargos-desembargados.geojson` derivam da tabela de termos de embargo dos dados abertos do Ibama. Da tabela só são lidos identificador e número do termo, situação de cancelamento e de desembargo, tipo e data do desembargo, data do embargo, município, coordenada, área e tipo de área. A tabela traz nome e CPF ou CNPJ nas mesmas linhas: essas colunas não são lidas nem gravadas.
+- `dados/*/embargos-vigilancia.json` cruza os polígonos de embargo com os focos do INPE e com os alertas DETER; fica sob as licenças das duas origens (ODbL e CC BY-SA 4.0).
 - `dados/*/deter.geojson` deriva do DETER (INPE) e fica sob **CC BY-SA 4.0**. O desenho dos polígonos foi simplificado em cerca de 20 m; a área informada é a do polígono original.
 - `dados/*/focos/*.json` derivam dos arquivos de focos do INPE, filtrados pela caixa do recorte.
 - `dados/*/limites/areas-criticas.geojson` reúne os limites citados acima. A área "Chapadão na PA-370" não tem limite oficial publicado: o polígono é uma faixa de 10 km para cada lado do traçado da rodovia, calculada por esta página.
