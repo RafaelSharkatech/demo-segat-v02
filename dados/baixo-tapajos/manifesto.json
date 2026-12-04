@@ -32,7 +32,7 @@
     },
     "embargos": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T22:39:44Z",
+      "coletado_em": "2026-12-04T23:03:38Z",
       "dado_mais_recente": "2026-12-03T12:51:55Z",
       "contagem": {
         "total": 1325,
@@ -59,16 +59,16 @@
     },
     "focos": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T22:39:46Z",
+      "coletado_em": "2026-12-04T23:03:45Z",
       "dado_mais_recente": "2026-12-04T17:56:00Z",
       "janela": {
-        "desde": "2026-10-05T22:39:44Z",
+        "desde": "2026-10-05T23:03:38Z",
         "dias": 60
       },
       "contagem": {
         "polares_na_janela": 137288,
         "referencia_na_janela": 4652,
-        "geoestacionarios_recentes": 1189
+        "geoestacionarios_recentes": 1119
       },
       "satelites": [
         "AQUA_M-M",
@@ -95,7 +95,7 @@
     },
     "deter": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T22:39:51Z",
+      "coletado_em": "2026-12-04T23:03:49Z",
       "dado_mais_recente": "2026-11-25",
       "base_atualizada_em": "2026-11-27",
       "desde": "2026-08-01",
@@ -114,7 +114,7 @@
     },
     "desembargos": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T22:40:06Z",
+      "coletado_em": "2026-12-04T23:04:01Z",
       "dado_mais_recente": "2026-12-04T03:57:11Z",
       "contagem": {
         "termos_na_camada": 1325,
@@ -152,7 +152,7 @@
     },
     "vigilancia": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T22:48:14Z",
+      "coletado_em": "2026-12-04T23:04:04Z",
       "contagem": {
         "com_poligono": 986,
         "com_foco": 364,
@@ -164,5 +164,5 @@
       ]
     }
   },
-  "gerado_em": "2026-12-04T22:48:14Z"
+  "gerado_em": "2026-12-04T23:04:04Z"
 }
