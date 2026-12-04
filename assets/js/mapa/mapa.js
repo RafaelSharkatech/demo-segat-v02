@@ -119,7 +119,7 @@ export function ligar(id, sim) {
 }
 
 /** Ordem de exibição no painel: o que muda primeiro, o fundo por último. */
-const ORDEM = ['embargos', 'focos', 'deter', 'areas', 'municipios', 'contexto'];
+const ORDEM = ['embargos', 'inseridas', 'focos', 'deter', 'areas', 'municipios', 'contexto'];
 
 export function desenharPainel() {
   const el = document.getElementById('camadas');

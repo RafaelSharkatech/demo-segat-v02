@@ -22,7 +22,7 @@ export function explicar(id) {
   const b = blocos(id);
   const r = rotulo(id);
   const m = b.manifesto;
-  let html = `<h2>${esc(b.nome)}</h2><div class="meta"><span class="selo ${r.classe === 'real' ? 'real' : r.classe === 'aviso' ? 'aviso' : 'falha'}">${esc(r.texto)}</span></div>`;
+  let html = `<h2>${esc(b.nome)}</h2><div class="meta"><span class="selo ${['real', 'aviso', 'sim'].includes(r.classe) ? r.classe : 'falha'}">${esc(r.texto)}</span></div>`;
   html += `<div class="bloco"><h3>O que é real</h3>${b.real.length ? lista(b.real) : '<p>Nada nesta camada é dado real.</p>'}</div>`;
   html += `<div class="bloco sim"><h3>O que é simulação</h3>${b.simulacao.length ? lista(b.simulacao) : '<p>Nada nesta camada é simulado.</p>'}</div>`;
   if (b.falta.length) html += `<div class="bloco falta"><h3>O que falta para ser real</h3>${lista(b.falta)}</div>`;
@@ -34,7 +34,7 @@ export function explicar(id) {
 
 /** Janela com todas as fontes, licenças e datas. */
 export function fontes() {
-  const linhas = Object.keys(CAMADAS).map((id) => {
+  const linhas = Object.keys(CAMADAS).filter((id) => !CAMADAS[id].rotuloFixo).map((id) => {
     const m = camadaDoManifesto(id);
     if (!m) return `<tr><td>${esc(CAMADAS[id].nome)}</td><td colspan="4">sem registro de coleta</td></tr>`;
     return `<tr><td>${esc(CAMADAS[id].nome)}</td><td>${esc(m.fonte || '')}</td><td>${esc(m.licenca || 'não localizada')}</td>`

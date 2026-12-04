@@ -98,6 +98,21 @@ export const CAMADAS = {
     falta: () => ['Confirmação em campo de que o foco dentro do polígono é descumprimento do embargo: o foco indica calor detectado por satélite, com incerteza de posição do tamanho do pixel.'],
   },
 
+  // Área desenhada ou carregada por quem usa a página. Não vem de fonte nenhuma: o rótulo é fixo e não passa pelo manifesto.
+  inseridas: {
+    nome: 'Áreas inseridas nesta sessão',
+    rotuloFixo: { classe: 'sim', texto: 'inserido pelo usuário nesta sessão · não é termo de embargo do Ibama' },
+    real: () => [
+      'Os focos de calor do INPE e os alertas DETER cruzados com a área, pelas mesmas regras da vigilância dos embargos do Ibama: foco em dia posterior à data informada e alerta posterior que cruza a área.',
+      'A conta é feita nesta página, sobre os dados da última coleta.',
+    ],
+    simulacao: () => [
+      'A área: foi desenhada, colada ou carregada por quem usa a página. Não é termo de embargo do Ibama.',
+      'Ela não é salva: some ao recarregar a página. Não entra nos indicadores do recorte.',
+    ],
+    falta: () => ['Termo de embargo lavrado e publicado pelo Ibama para a área.'],
+  },
+
   desembargos: {
     nome: 'Situação dos embargos (tabela)',
     fonteCurta: 'Ibama',
@@ -110,9 +125,10 @@ export const CAMADAS = {
   },
 };
 
-/** Rótulo visível de uma camada: classe (real, aviso, falha) e texto curto. */
+/** Rótulo visível de uma camada: classe (real, aviso, falha, sim) e texto curto. */
 export function rotulo(id) {
   const def = CAMADAS[id];
+  if (def?.rotuloFixo) return def.rotuloFixo;
   const m = camadaDoManifesto(id);
   if (!m) return { classe: 'falha', texto: 'indisponível · sem registro de coleta' };
   const atualizado = m.dado_mais_recente ? `até ${quandoCurto(m.dado_mais_recente)}` : `lido em ${quandoCurto(m.coletado_em).slice(0, 5)}`;

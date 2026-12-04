@@ -6,6 +6,7 @@ import { esc, hora, quando } from './nucleo/formato.js';
 import { fontes } from './nucleo/janela.js';
 import { avisar, registrar } from './nucleo/registro.js';
 import { criarMapa, ligarPainel, mapa, montarFundo, montarLimites } from './mapa/mapa.js';
+import { montarAreaInserida } from './funcoes/area-inserida.js';
 import { montarEmbargos } from './funcoes/embargos.js';
 import { montarFogo } from './funcoes/fogo.js';
 import { montarVisaoGeral } from './funcoes/visao-geral.js';
@@ -65,6 +66,7 @@ async function comecar() {
     ['limites', async () => { areas = await montarLimites(); }],
     ['visão geral', () => montarVisaoGeral(areas)],
     ['embargos', () => montarEmbargos()],
+    ['área inserida', () => montarAreaInserida()],
     ['fogo e alertas', () => montarFogo()],
   ];
   for (const [nome, monta] of partes) {

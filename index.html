@@ -68,6 +68,38 @@
         <div class="list" id="embLista"></div>
         <div class="muted" id="embNota"></div>
       </div>
+      <div class="card" id="cardInserir">
+        <h3>Inserir uma área <span class="selo sim">não é salva</span></h3>
+        <div class="muted sem-margem">Desenhe, cole ou carregue uma área para cruzá-la com focos e alertas, como é feito com cada embargo. Ela vale só nesta sessão, não é termo de embargo do Ibama e não entra nos indicadores.</div>
+        <div class="campos">
+          <label>Nome <input id="insNome" type="text" maxlength="60" placeholder="opcional" autocomplete="off"></label>
+          <label>Data de referência <input id="insData" type="date" required></label>
+        </div>
+        <div class="muted sem-margem" id="insAjudaData"></div>
+        <div class="chips" id="insModos">
+          <button type="button" data-modo="desenhar">Desenhar no mapa</button>
+          <button type="button" data-modo="colar">Colar coordenadas</button>
+          <button type="button" data-modo="arquivo">Carregar arquivo</button>
+        </div>
+        <div class="passo" id="insDesenho" hidden>
+          <div>Clique no mapa para marcar cada vértice. Arraste para mover a vista. Esc cancela.</div>
+          <div class="muted sem-margem" id="insPontos"></div>
+          <div class="acoes">
+            <button type="button" id="insConcluir">Concluir</button>
+            <button type="button" id="insDesfazer">Desfazer vértice</button>
+            <button type="button" id="insCancelar">Cancelar</button>
+          </div>
+        </div>
+        <div class="passo" id="insColar" hidden>
+          <label for="insTexto">Um vértice por linha: latitude, longitude, em graus decimais</label>
+          <textarea id="insTexto" rows="5" spellcheck="false" placeholder="-2.6512, -54.9370&#10;-2.6512, -54.9000&#10;-2.6900, -54.9000"></textarea>
+          <div class="acoes"><button type="button" id="insUsarTexto">Inserir estas coordenadas</button></div>
+        </div>
+        <input type="file" id="insArquivo" accept=".geojson,.json,.kml,application/geo+json,application/vnd.google-earth.kml+xml" hidden>
+        <div class="muted sem-margem">Arquivo: GeoJSON ou KML com polígono, em graus decimais (WGS-84).</div>
+        <div class="erro" id="insErro" role="alert"></div>
+        <div id="insLista"></div>
+      </div>
     </section>
 
     <section class="tab" id="tab-fogo">
