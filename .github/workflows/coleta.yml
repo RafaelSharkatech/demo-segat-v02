@@ -1,0 +1,42 @@
+name: Coleta de dados
+
+# Roda sob comando (botão "Run workflow" ou "gh workflow run coleta.yml").
+# O agendamento fica desligado; para ligar em uma janela de uso, tire o comentário das linhas abaixo.
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: '17,47 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coleta
+  cancel-in-progress: false
+
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Instalar bibliotecas da coleta
+        working-directory: coleta
+        run: npm ci --no-audit --no-fund
+      - name: Coletar embargos, focos e alertas
+        working-directory: coleta
+        run: node coletar.mjs
+      - name: Gravar os dados no repositório
+        run: |
+          git config user.name "coleta"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados
+          if git diff --cached --quiet; then
+            echo "Nenhuma mudança nos dados."
+          else
+            git commit -m "Coleta de dados de $(date -u +%d/%m/%Y\ %H:%M) UTC"
+            git push
+          fi

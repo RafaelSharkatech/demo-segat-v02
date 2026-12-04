@@ -1,5 +1,55 @@
 # demo-segat-v2
 
-Painel geoespacial de monitoramento — recorte Baixo Tapajós.
+Painel geoespacial de monitoramento com dados públicos reais. Recorte desta versão: **Baixo Tapajós** (Santarém, Belterra e Mojuí dos Campos, no Pará) e cinco áreas críticas.
 
-Em construção.
+Página estática: HTML, CSS e JavaScript em módulos, sem servidor de aplicação. Os dados são coletados por scripts e gravados em `dados/`.
+
+## O que é real
+
+- **Embargos do Ibama**, com número do termo, data, tipo de área e polígono. A página abre só com os termos lavrados desde 01/10/2026; os anteriores entram por botões de período, em cinza, com a data real.
+- **Focos de calor do INPE**, janela de 60 dias, com o satélite de referência separado dos demais.
+- **Alertas DETER do INPE**, desde 01/08/2026.
+- **Limites**: municípios (IBGE), APA Alter do Chão (CNUC/MMA), PAE Lago Grande e PA Moju I e II (Incra), Flona do Tapajós (ICMBio), terras indígenas (Funai).
+
+Cada camada mostra na tela a fonte e a data do dado mais recente. O botão "?" de cada camada abre a explicação em três blocos: o que é real, o que é simulação e o que falta para ser real.
+
+## O que não é dado oficial
+
+- **Chapadão na PA-370**: não há limite oficial publicado. A página desenha uma faixa de 10 km para cada lado do traçado real da rodovia e a rotula como faixa de referência.
+
+## O que ainda não está nesta versão
+
+- Situação de desembargo de cada termo (a camada publicada pelo Ibama não traz esse campo).
+- Focos e alertas dentro de cada embargo depois da data do termo.
+- Índice de queimada em imagem Sentinel-2 e imagem de fundo.
+
+## Como abrir
+
+A página usa módulos e precisa de um servidor de arquivos:
+
+```
+python3 -m http.server 8000
+```
+
+e abra `http://127.0.0.1:8000/`.
+
+## Coleta de dados
+
+Requer Node 22 ou mais novo.
+
+```
+cd coleta
+npm ci
+node limites.mjs      # limites e contexto do mapa; roda sob comando (usa o programa unzip)
+node coletar.mjs      # embargos, focos, alertas e indicadores
+```
+
+A coleta também roda no GitHub Actions, sob comando (`.github/workflows/coleta.yml`), e grava os dados no repositório. Se uma fonte falha, as outras seguem; a página mostra os dados da última coleta boa e avisa da falha.
+
+## Outro recorte
+
+O recorte é um arquivo de configuração em `recortes/`. Para acrescentar outro, crie `recortes/<id>.json` nos mesmos moldes e rode a coleta com `RECORTE=<id>`.
+
+## Fontes e licenças
+
+Ver [FONTES.md](FONTES.md).
