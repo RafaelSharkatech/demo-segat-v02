@@ -32,7 +32,7 @@
     },
     "embargos": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T22:00:11Z",
+      "coletado_em": "2026-12-04T22:39:44Z",
       "dado_mais_recente": "2026-12-03T12:51:55Z",
       "contagem": {
         "total": 1325,
@@ -51,7 +51,7 @@
       "fonte": "Ibama, termos de embargo (IBAMA/CENIMA)",
       "endereco": "https://pamgia.ibama.gov.br/server/rest/services/01_Publicacoes_Bases/adm_embargos_ibama_a/FeatureServer/0",
       "licenca": "ODbL (catálogo de dados abertos do Ibama)",
-      "nota": "A camada publicada não informa se o termo foi desembargado.",
+      "nota": "A camada publicada não tem campo de desembargo. A situação de cada termo é conferida na tabela de dados abertos do Ibama.",
       "arquivos": [
         "embargos-crise.geojson",
         "embargos-anteriores.geojson"
@@ -59,16 +59,16 @@
     },
     "focos": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T22:00:21Z",
+      "coletado_em": "2026-12-04T22:39:46Z",
       "dado_mais_recente": "2026-12-04T17:56:00Z",
       "janela": {
-        "desde": "2026-10-05T22:00:11Z",
+        "desde": "2026-10-05T22:39:44Z",
         "dias": 60
       },
       "contagem": {
         "polares_na_janela": 137288,
         "referencia_na_janela": 4652,
-        "geoestacionarios_recentes": 1247
+        "geoestacionarios_recentes": 1189
       },
       "satelites": [
         "AQUA_M-M",
@@ -95,7 +95,7 @@
     },
     "deter": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T22:00:25Z",
+      "coletado_em": "2026-12-04T22:39:51Z",
       "dado_mais_recente": "2026-11-25",
       "base_atualizada_em": "2026-11-27",
       "desde": "2026-08-01",
@@ -111,7 +111,58 @@
       "arquivos": [
         "deter.geojson"
       ]
+    },
+    "desembargos": {
+      "estado": "ok",
+      "coletado_em": "2026-12-04T22:40:06Z",
+      "dado_mais_recente": "2026-12-04T03:57:11Z",
+      "contagem": {
+        "termos_na_camada": 1325,
+        "vigentes": 1325,
+        "desembargados_na_camada": 0,
+        "cancelados_na_camada": 0,
+        "nao_encontrados": 0,
+        "desembargados_fora_da_camada": 63,
+        "cancelados_fora_da_camada": 51,
+        "registros_na_tabela": 117550
+      },
+      "fonte": "Ibama, dados abertos: Fiscalização, termo de embargo (tabela)",
+      "endereco": "https://stibamadadosabertosprd.blob.core.windows.net/dados-abertos/dados/TERMOS_DE_EMBARGO/TERMO_EMBARGO/termo_de_embargo.csv",
+      "licenca": "\"Outra (Aberta)\", conforme o catálogo de dados abertos do Ibama",
+      "colunas_lidas": [
+        "SEQ_TAD",
+        "NUM_TAD",
+        "SER_TAD",
+        "SIT_CANCELADO",
+        "SIT_DESEMBARGO",
+        "TIPO_DESEMBARGO",
+        "DAT_DESEMBARGO",
+        "DAT_EMBARGO",
+        "MUNICIPIO",
+        "NUM_LONGITUDE_TAD",
+        "NUM_LATITUDE_TAD",
+        "QTD_AREA_EMBARGADA",
+        "TIPO_AREA"
+      ],
+      "nota": "Ligação com a camada de polígonos pelo identificador do termo; termo eletrônico, sem identificador, liga pelo número do termo.",
+      "arquivos": [
+        "embargos-situacao.json",
+        "embargos-desembargados.geojson"
+      ]
+    },
+    "vigilancia": {
+      "estado": "ok",
+      "coletado_em": "2026-12-04T22:48:14Z",
+      "contagem": {
+        "com_poligono": 986,
+        "com_foco": 364,
+        "com_alerta": 155,
+        "falhas_de_geometria": 0
+      },
+      "arquivos": [
+        "embargos-vigilancia.json"
+      ]
     }
   },
-  "gerado_em": "2026-12-04T22:00:25Z"
+  "gerado_em": "2026-12-04T22:48:14Z"
 }
