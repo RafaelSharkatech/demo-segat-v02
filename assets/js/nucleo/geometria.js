@@ -108,10 +108,22 @@ export function* verticesDe(geom) {
 }
 
 /** Verdadeiro se os segmentos p1-p2 e p3-p4 se cruzam. */
-function segmentosCruzam(p1, p2, p3, p4) {
+export function segmentosCruzam(p1, p2, p3, p4) {
   const lado = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
   const d1 = lado(p3, p4, p1), d2 = lado(p3, p4, p2), d3 = lado(p1, p2, p3), d4 = lado(p1, p2, p4);
   return ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0));
+}
+
+/** Verdadeiro se alguma borda de um anel fechado cruza outra borda do mesmo anel. */
+export function anelSeCruza(anel) {
+  const n = anel.length - 1; // o último ponto repete o primeiro
+  for (let i = 0; i < n; i++) {
+    for (let j = i + 2; j < n; j++) {
+      if (i === 0 && j === n - 1) continue; // bordas vizinhas pelo fechamento
+      if (segmentosCruzam(anel[i], anel[i + 1], anel[j], anel[j + 1])) return true;
+    }
+  }
+  return false;
 }
 
 /** Verdadeiro se dois polígonos (ou multipolígonos) têm área em comum: vértice de um dentro do outro, ou bordas que se cruzam. */
