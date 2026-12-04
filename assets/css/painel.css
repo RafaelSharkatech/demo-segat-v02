@@ -162,9 +162,18 @@ dialog table{font-size:11.5px}
 dialog td{vertical-align:top}
 
 @media (max-width:1000px){
-  #app{grid-template-columns:1fr;grid-template-rows:52px 48vh 1fr 90px}
-  aside{border-right:0;border-top:1px solid var(--line);order:2} #map{order:1} footer{grid-column:1;order:3}
-  header .recorte,#clock{display:none}
-  .camadas{width:260px}
+  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 46vh minmax(0,1fr) 72px}
+  header,footer{grid-column:1}
+  header{flex-wrap:wrap;gap:6px 10px;padding:8px 12px}
+  header .grow,header .recorte,#clock{display:none}
+  header .brand{font-size:16px;flex:1 1 100%;white-space:normal}
+  header .plano{padding:3px 8px;font-size:12px}
+  aside{border-right:0;border-top:1px solid var(--line);order:2;min-height:0}
+  #map{order:1}
+  footer{order:3;grid-template-columns:92px minmax(0,1fr)}
+  footer .lbl{padding:6px 10px;font-size:11px} footer .lbl b{font-size:18px}
+  #log div{grid-template-columns:62px 84px minmax(0,1fr);gap:8px}
+  .camadas{width:min(290px,calc(100% - 64px));max-height:calc(100% - 24px)}
+  #toast{right:10px;left:10px} .toast{width:auto}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

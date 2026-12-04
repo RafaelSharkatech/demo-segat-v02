@@ -146,6 +146,8 @@ export function desenharPainel() {
 
 export function ligarPainel() {
   const el = document.getElementById('camadas');
+  // em tela estreita o painel começa recolhido, para não cobrir o mapa
+  if (window.innerWidth <= 1000) { el.classList.add('fechado'); desenharPainel(); }
   L.DomEvent.disableClickPropagation(el);
   L.DomEvent.disableScrollPropagation(el);
   el.addEventListener('change', (e) => {
