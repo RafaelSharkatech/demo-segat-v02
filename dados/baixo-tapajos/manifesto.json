@@ -1,0 +1,116 @@
+{
+  "recorte": "baixo-tapajos",
+  "camadas": {
+    "municipios": {
+      "estado": "ok",
+      "coletado_em": "2026-12-04T19:19:52Z",
+      "contagem": 3,
+      "fonte": "IBGE, malha municipal",
+      "endereco": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/",
+      "licenca": "não localizada"
+    },
+    "contexto": {
+      "estado": "ok",
+      "coletado_em": "2026-12-04T19:19:57Z",
+      "contagem": {
+        "entorno": 17,
+        "agua": 482,
+        "rodovias": 50,
+        "sedes": 7
+      },
+      "fonte": "Municípios e sedes: IBGE. Massas d'água: DNIT. Rodovias: DNIT. Lidos no servidor do Ibama.",
+      "endereco": "https://pamgia.ibama.gov.br/server/rest/services/01_Publicacoes_Bases",
+      "licenca": "não localizada para estas camadas"
+    },
+    "areas_criticas": {
+      "estado": "ok",
+      "coletado_em": "2026-12-04T19:20:22Z",
+      "contagem": 5,
+      "fonte": "Traçado da rodovia: DNIT, lido no servidor do Ibama. A faixa é cálculo desta página. · CNUC/MMA, versão 08/2025 · Incra, lido no servidor do Ibama · ICMBio, lido no servidor do Ibama · Funai, cópia de 04/12/2026",
+      "endereco": "https://pamgia.ibama.gov.br/server/rest/services/01_Publicacoes_Bases · https://dados.mma.gov.br/dataset/unidadesdeconservacao · https://geoserver.funai.gov.br/geoserver/ows",
+      "licenca": "CNUC/MMA: CC BY. Funai: reprodução permitida com citação da fonte. Demais: não localizada."
+    },
+    "embargos": {
+      "estado": "ok",
+      "coletado_em": "2026-12-04T19:20:26Z",
+      "dado_mais_recente": "2026-12-03T12:51:55Z",
+      "contagem": {
+        "total": 1325,
+        "crise": 44,
+        "anteriores": 1281,
+        "sem_geometria": 0,
+        "por_periodo": {
+          "2025": 134,
+          "2026": 163,
+          "antes-2020": 600,
+          "2020-2024": 384,
+          "crise": 44
+        }
+      },
+      "corte_crise": "2026-10-01",
+      "fonte": "Ibama, termos de embargo (IBAMA/CENIMA)",
+      "endereco": "https://pamgia.ibama.gov.br/server/rest/services/01_Publicacoes_Bases/adm_embargos_ibama_a/FeatureServer/0",
+      "licenca": "ODbL (catálogo de dados abertos do Ibama)",
+      "nota": "A camada publicada não informa se o termo foi desembargado.",
+      "arquivos": [
+        "embargos-crise.geojson",
+        "embargos-anteriores.geojson"
+      ]
+    },
+    "focos": {
+      "estado": "ok",
+      "coletado_em": "2026-12-04T19:20:29Z",
+      "dado_mais_recente": "2026-12-04T16:13:00Z",
+      "janela": {
+        "desde": "2026-10-05T19:20:26Z",
+        "dias": 60
+      },
+      "contagem": {
+        "polares_na_janela": 137065,
+        "referencia_na_janela": 4656,
+        "geoestacionarios_recentes": 1247
+      },
+      "satelites": [
+        "AQUA_M-M",
+        "AQUA_M-T",
+        "METOP-B",
+        "METOP-C",
+        "NOAA-20",
+        "NOAA-21",
+        "NPP-375",
+        "NPP-375D",
+        "TERRA_M-M",
+        "TERRA_M-T"
+      ],
+      "satelite_referencia": "AQUA_M-T",
+      "fonte": "INPE, Programa Queimadas (focos de calor)",
+      "endereco": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/",
+      "licenca": "não localizada; publicado pelo INPE como dado aberto",
+      "arquivos": [
+        "focos/2026-10.json",
+        "focos/2026-11.json",
+        "focos/2026-12.json"
+      ],
+      "arquivo_geoestacionarios": "focos/geoestacionarios-recentes.json"
+    },
+    "deter": {
+      "estado": "ok",
+      "coletado_em": "2026-12-04T19:20:34Z",
+      "dado_mais_recente": "2026-11-25",
+      "base_atualizada_em": "2026-11-27",
+      "desde": "2026-08-01",
+      "contagem": {
+        "total": 2320,
+        "conta": 997
+      },
+      "fonte": "INPE, DETER (TerraBrasilis)",
+      "endereco": "https://terrabrasilis.dpi.inpe.br/geoserver/deter-amz/ows",
+      "licenca": "CC BY-SA 4.0",
+      "nota": "A camada pública traz alertas de 6,25 ha ou mais.",
+      "arquivos": [
+        "deter.geojson"
+      ]
+    }
+  },
+  "gerado_em": "2026-12-04T19:20:34Z"
+}
