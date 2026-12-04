@@ -24,13 +24,14 @@ export async function coletar(recorte, classificador) {
   const r = await buscarJSON(url, { limiteMs: 300000 });
   if (!Array.isArray(r.features)) throw new Error('resposta do DETER sem feições');
 
-  let maisRecente = '';
+  let maisRecente = '', degenerados = 0;
   const feicoes = [];
   for (const f of r.features) {
     if (!f.geometry) continue;
     const p = f.properties;
     // área medida na geometria original; o desenho é simplificado em cerca de 20 m (o alerta vem de imagem de 60 m)
     const area = areaHa(f.geometry);
+    if (area < 0.005) { degenerados++; continue; } // lasca sem área, resto do corte por município
     const geometry = arredondarGeom(simplificarGeom(f.geometry, 0.0002), 4);
     const data = String(p.view_date || '').slice(0, 10);
     if (data > maisRecente) maisRecente = data;
@@ -62,11 +63,11 @@ export async function coletar(recorte, classificador) {
     dado_mais_recente: maisRecente || null,
     base_atualizada_em: base,
     desde: cfg.deter.desde,
-    contagem: { total: feicoes.length, conta: feicoes.filter((f) => f.properties.conta).length },
+    contagem: { total: feicoes.length, conta: feicoes.filter((f) => f.properties.conta).length, descartados_sem_area: degenerados },
     fonte: 'INPE, DETER (TerraBrasilis)',
     endereco: WFS,
     licenca: 'CC BY-SA 4.0',
-    nota: 'A camada pública traz alertas de 6,25 ha ou mais.',
+    nota: 'A camada pública traz alertas de 6,25 ha ou mais, divididos pelos limites de município e de unidade de conservação: um alerta que cruza um limite aparece como mais de um polígono, e a contagem é de polígonos.',
     arquivos: ['deter.geojson'],
   };
 }
