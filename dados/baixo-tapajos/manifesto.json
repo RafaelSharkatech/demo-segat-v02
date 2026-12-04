@@ -32,7 +32,7 @@
     },
     "embargos": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T19:39:59Z",
+      "coletado_em": "2026-12-04T19:41:45Z",
       "dado_mais_recente": "2026-12-03T12:51:55Z",
       "contagem": {
         "total": 1325,
@@ -59,10 +59,10 @@
     },
     "focos": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T19:40:01Z",
+      "coletado_em": "2026-12-04T19:41:52Z",
       "dado_mais_recente": "2026-12-04T16:13:00Z",
       "janela": {
-        "desde": "2026-10-05T19:39:59Z",
+        "desde": "2026-10-05T19:41:45Z",
         "dias": 60
       },
       "contagem": {
@@ -95,7 +95,7 @@
     },
     "deter": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T19:40:06Z",
+      "coletado_em": "2026-12-04T19:41:56Z",
       "dado_mais_recente": "2026-11-25",
       "base_atualizada_em": "2026-11-27",
       "desde": "2026-08-01",
@@ -113,5 +113,5 @@
       ]
     }
   },
-  "gerado_em": "2026-12-04T19:40:06Z"
+  "gerado_em": "2026-12-04T19:41:56Z"
 }
