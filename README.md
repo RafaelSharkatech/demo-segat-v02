@@ -1,4 +1,4 @@
-# demo-segat-v2
+# demo-segat-v02
 
 Painel geoespacial de monitoramento com dados públicos reais. Recorte desta versão: **Baixo Tapajós** (Santarém, Belterra e Mojuí dos Campos, no Pará) e cinco áreas críticas.
 
