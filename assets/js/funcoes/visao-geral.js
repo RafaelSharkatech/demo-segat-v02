@@ -22,7 +22,7 @@ export function montarVisaoGeral(areas) {
     return;
   }
 
-  const focos = camadaDoManifesto('focos'), deter = camadaDoManifesto('deter'), emb = camadaDoManifesto('embargos');
+  const focos = camadaDoManifesto('focos'), deter = camadaDoManifesto('deter'), emb = camadaDoManifesto('embargos'), sit = camadaDoManifesto('desembargos');
   const t = ind.total;
   const corte = cfg.embargos.corte_crise;
   // O satélite de referência passa uma vez à tarde: 24 horas corridas dão um número que muda com a hora da coleta.
@@ -42,7 +42,9 @@ export function montarVisaoGeral(areas) {
     ${kpi('Focos · 7 dias', num(t.focos.referencia.d7), 'ember',
       ['satélite de referência', `${num(t.focos.polares.d7)} em todos os de órbita polar`], `INPE · contados até ${quandoCurto(ind.referencia)}`, 'focos')}
     ${kpi(`Embargos desde ${dia(corte).slice(0, 5)}`, num(t.embargos.crise.termos), 'amber',
-      [`${ha(t.embargos.crise.area_ha)} em polígonos`, `${num(t.embargos.crise.sem_poligono)} termo(s) sem polígono`], `Ibama · até ${quandoCurto(emb?.dado_mais_recente)}`, 'embargos')}
+      [`${ha(t.embargos.crise.area_ha)} em polígonos · ${num(t.embargos.crise.sem_poligono)} sem polígono`,
+        ...(t.embargos.crise.com_foco === undefined ? [] : [`${num(t.embargos.crise.com_foco)} com foco dentro depois do embargo`, `${num(t.embargos.crise.com_alerta)} cruzados por alerta DETER posterior`])],
+      `Ibama · até ${quandoCurto(emb?.dado_mais_recente)}${sit ? ` · vigência conferida em ${quandoCurto(sit.dado_mais_recente).slice(0, 5)}` : ''}`, 'embargos')}
     ${kpi(`Alertas DETER desde ${dia(cfg.deter.desde).slice(0, 5)}`, num(t.deter.alertas), '',
       [ha(t.deter.area_ha)], `INPE · até ${quandoCurto(deter?.dado_mais_recente)}`, 'deter')}
   </div>`;

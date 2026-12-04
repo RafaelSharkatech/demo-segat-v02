@@ -2,7 +2,7 @@
 // O rótulo visível no mapa, a janela de explicação e a janela de fontes saem daqui e do manifesto da coleta.
 
 import { camadaDoManifesto, estado } from './dados.js';
-import { dia, ha_tempo, horasDesde, quando, quandoCurto } from './formato.js';
+import { dia, ha_tempo, horasDesde, num, quando, quandoCurto } from './formato.js';
 
 const HORAS_DADO_VELHO = 24;
 
@@ -77,14 +77,36 @@ export const CAMADAS = {
   embargos: {
     nome: 'Embargos do Ibama',
     fonteCurta: 'Ibama',
+    real: (m) => {
+      const t = camadaDoManifesto('desembargos'), c = t?.contagem;
+      const f = estado.cfg.focos, d = estado.cfg.deter;
+      return [
+        'Polígonos dos termos de embargo publicados pelo Ibama, com número do termo, data, tipo de área e área.',
+        `Termo mais recente no recorte: ${quando(m.dado_mais_recente)}. Coleta: ${quando(m.coletado_em)}.`,
+        `A página abre só com os termos vigentes lavrados desde ${dia(m.corte_crise)}. Os anteriores aparecem pelos botões de período, em cinza, com a data real de cada um.`,
+        c ? `Situação de cada termo conferida na tabela de dados abertos do Ibama atualizada em ${quando(t.dado_mais_recente)}: dos ${num(c.termos_na_camada)} termos da camada, ${num(c.vigentes)} constam como vigentes, ${num(c.desembargados_na_camada)} como desembargados e ${num(c.cancelados_na_camada)} como cancelados${c.nao_encontrados ? `; ${num(c.nao_encontrados)} não foram encontrados na tabela` : ''}.`
+          : 'A situação dos termos (vigente, desembargado ou cancelado) não foi conferida nesta coleta.',
+        c ? `A camada de polígonos traz os termos vigentes. Os ${num(c.desembargados_fora_da_camada)} desembargados do recorte estão só na tabela, com coordenada de ponto: entram pelo botão "Desembargados" e nunca na visão inicial.` : null,
+        'Vigilância: para cada polígono, focos de calor do INPE dentro dele em dia posterior ao do embargo, e alertas DETER posteriores que o cruzam, com a área de sobreposição.',
+        `Os focos cobrem os últimos ${f.janela_dias} dias e os alertas, desde ${dia(d.desde)}. Para termo mais antigo, a contagem é a da janela consultada, não a de todo o tempo desde o embargo.`,
+        'Os focos saem em três contagens que não se somam: satélite de referência, sensores de 375 m e demais de órbita polar. Satélites geoestacionários ficam fora: o pixel deles é maior que a maioria dos polígonos embargados.',
+        d.sobreposicao_minima_ha ? `Sobreposição com alerta menor que ${String(d.sobreposicao_minima_ha).replace('.', ',')} ha não é contada: o desenho dos alertas é simplificado em cerca de 20 m.` : null,
+        'Nenhum dado pessoal é lido: da camada e da tabela só vêm número do termo, datas, município, área, tipo de área, situação e coordenada. Nome, CPF, CNPJ e textos livres não são lidos.',
+        'Termo marcado "sem polígono" tem a geometria derivada de um ponto, e não o limite da área embargada; fica fora do cruzamento e das contas de área.',
+      ];
+    },
+    falta: () => ['Confirmação em campo de que o foco dentro do polígono é descumprimento do embargo: o foco indica calor detectado por satélite, com incerteza de posição do tamanho do pixel.'],
+  },
+
+  desembargos: {
+    nome: 'Situação dos embargos (tabela)',
+    fonteCurta: 'Ibama',
     real: (m) => [
-      'Polígonos dos termos de embargo publicados pelo Ibama, com número do termo, data, tipo de área e área.',
-      `Termo mais recente no recorte: ${quando(m.dado_mais_recente)}. Coleta: ${quando(m.coletado_em)}.`,
-      `A página abre só com os termos lavrados desde ${dia(m.corte_crise)}. Os anteriores aparecem pelos botões de período, em cinza, com a data real de cada um.`,
-      'Nenhum dado pessoal é lido: nome, CPF, CNPJ e textos livres não são pedidos ao serviço.',
-      'Termo marcado "sem polígono" tem a geometria derivada de um ponto, e não o limite da área embargada.',
+      'Tabela de termos de embargo dos dados abertos do Ibama, de onde vem a situação de cada termo: vigente, desembargado ou cancelado.',
+      `Tabela atualizada em ${quando(m.dado_mais_recente)}. Lida em ${quando(m.coletado_em)}.`,
+      m.nota,
+      'A tabela traz nome e CPF ou CNPJ nas mesmas linhas. Essas colunas não são lidas nem gravadas.',
     ],
-    falta: () => ['Situação de desembargo de cada termo: a camada publicada não traz esse campo.'],
   },
 };
 

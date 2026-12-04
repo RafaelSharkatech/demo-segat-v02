@@ -179,6 +179,13 @@ function montarDeter() {
 
 // ---------------------------------------------------------------- montagem
 
+/** Põe no mapa os focos de órbita polar de toda a janela coletada. Usado pela vigilância de embargo. */
+export function mostrarJanelaInteira() {
+  document.querySelector(`#focoPeriodos button[data-v="${PERIODOS.at(-1).h}"]`)?.click();
+  document.querySelector('#focoSatelites button[data-v="polares"]')?.click();
+  ligar('focos', true);
+}
+
 export async function montarFogo() {
   adicionarCamada({
     id: 'focos', catalogo: 'focos', nome: 'Focos de calor', amostra: { cor: COR.h24, ponto: true }, camada: camadaFocos, ligada: true,

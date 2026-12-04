@@ -48,10 +48,23 @@
         <h3>Períodos no mapa</h3>
         <div class="mostrando" id="embMostrando"></div>
         <div class="chips" id="embPeriodos"></div>
-        <div class="muted">A página abre só com os termos da crise atual. Os anteriores entram por estes botões e aparecem em cinza, com o ano.</div>
+        <div class="muted">A página abre só com os termos vigentes da crise atual. Os anteriores entram por estes botões e aparecem em cinza, com o ano. Os desembargados têm botão próprio e aparecem como pontos tracejados.</div>
+      </div>
+      <div class="card">
+        <h3>Vigilância dos termos no mapa</h3>
+        <dl class="kv" id="embVigilancia"></dl>
+        <div class="muted">Focos de calor dentro do polígono embargado e alertas DETER que o cruzam, em data posterior à do embargo.</div>
       </div>
       <div class="card">
         <h3>Termos no mapa <span id="embContagem" class="muted"></span></h3>
+        <div class="filtros">
+          <select id="embOrdem" aria-label="Ordem da lista">
+            <option value="recentes">Mais recentes</option>
+            <option value="foco">Com foco posterior</option>
+            <option value="area">Maior área</option>
+          </select>
+          <select id="embTipo" aria-label="Tipo de área"></select>
+        </div>
         <div class="list" id="embLista"></div>
         <div class="muted" id="embNota"></div>
       </div>

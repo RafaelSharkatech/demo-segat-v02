@@ -1,6 +1,6 @@
 // Inicialização do painel.
 
-import { situacaoGeral } from './nucleo/catalogo.js';
+import { CAMADAS, situacaoGeral } from './nucleo/catalogo.js';
 import { estado, iniciar } from './nucleo/dados.js';
 import { esc, hora, quando } from './nucleo/formato.js';
 import { fontes } from './nucleo/janela.js';
@@ -76,7 +76,7 @@ async function comecar() {
       registrar('SISTEMA', `falha em ${nome}: ${e.message}`, 'err');
     }
   }
-  const falhas = Object.entries(manifesto.camadas).filter(([, c]) => c.estado === 'falhou').map(([id]) => id);
+  const falhas = Object.entries(manifesto.camadas).filter(([, c]) => c.estado === 'falhou').map(([id]) => CAMADAS[id]?.nome || id);
   if (falhas.length) avisar('Coleta com falha', `Fontes que falharam na última coleta: ${falhas.join(', ')}. A tela mostra os dados da coleta anterior.`, 'err', 12000);
   setTimeout(() => mapa.invalidateSize(), 60);
 }

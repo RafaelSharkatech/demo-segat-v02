@@ -70,6 +70,7 @@ tr:last-child td{border-bottom:0}
 .selo.aviso{border-color:var(--amber);color:var(--amber)}
 .selo.sim{border-color:var(--mag);color:var(--mag)}
 .selo.falha{border-color:var(--ember);color:var(--ember)}
+.selo.desemb{border-color:var(--river);color:var(--river)}
 button.ajuda{width:20px;height:20px;padding:0;border-radius:50%;font-size:11px;line-height:1;color:var(--ink2);flex:none}
 
 /* listas e botões de escolha */
@@ -79,12 +80,21 @@ button.ajuda{width:20px;height:20px;padding:0;border-radius:50%;font-size:11px;l
 .list .item:last-child{border-bottom:0}
 .list .item.antigo{color:var(--cinza)}
 .list .item .fora{color:var(--ink3)}
+.list .item.fora-de-vigor{color:var(--river)}
+.list .item .cruz{grid-column:1/-1;font-size:10.5px;color:var(--ink2)}
+.list .item .cruz .foco{color:var(--amber)}
+.list .item .cruz .desemb{color:var(--river)}
 .list .vazio{padding:10px;color:var(--ink3);font-size:12px}
+.filtros{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.filtros select{flex:1 1 150px;min-width:0;background:var(--bg2);color:var(--ink);border:1px solid var(--line2);border-radius:4px;padding:4px 6px;font:12px var(--sans)}
+.kv dd.foco{color:var(--amber)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .chips button{padding:4px 9px;font-size:12px;border-radius:99px;background:transparent;color:var(--ink2)}
 .chips button.on{background:var(--amber);border-color:var(--amber);color:#1a1408;font-weight:600}
 .chips button.fixo{background:var(--ember);border-color:var(--ember);color:#fff;font-weight:600;cursor:default}
 .chips button.antigo.on{background:var(--cinza);border-color:var(--cinza);color:#121815}
+.chips button.desemb{border-style:dashed;border-color:var(--river);color:var(--river)}
+.chips button.desemb.on{background:var(--river);border-style:solid;color:#0e1a1d;font-weight:600}
 .mostrando{font-size:13px;margin-bottom:8px}
 .mostrando b{color:var(--amber)}
 label.marcar{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ink2);cursor:pointer;margin:4px 0}
@@ -97,6 +107,11 @@ label.marcar input{accent-color:var(--moss)}
 .leaflet-popup-content-wrapper{background:var(--panel);color:var(--ink);border-radius:6px;border:1px solid var(--line2);font:12px/1.45 var(--mono)}
 .leaflet-popup-content{margin:10px 12px}
 .leaflet-popup-content b.titulo{display:block;font-size:13px;margin-bottom:2px}
+.leaflet-popup-content .selo{display:inline-block;margin:1px 0}
+.leaflet-popup-content .cruz{margin-top:6px;padding-top:6px;border-top:1px solid var(--line2)}
+.leaflet-popup-content .cruz b{color:var(--amber);font-weight:600}
+.leaflet-popup-content a.ver-focos{color:var(--river)}
+.leaflet-popup-content .cruz .nada,.leaflet-popup-content .cruz.vazio{color:var(--ink3)}
 .leaflet-popup-tip{background:var(--panel)}
 .leaflet-container a.leaflet-popup-close-button{color:var(--ink2)}
 .leaflet-control-attribution{background:rgba(18,24,21,.85)!important;color:var(--ink3)!important;font-size:10px}
@@ -110,6 +125,7 @@ label.marcar input{accent-color:var(--moss)}
 .rot-area.faixa{border-color:var(--amber);color:var(--amber)}
 .rot-ano{background:rgba(18,24,21,.85);border:1px solid var(--cinza);box-shadow:none;color:var(--cinza);font:10px var(--mono);padding:0 4px}
 .rot-ano::before{display:none}
+.rot-ano.desemb{border-color:var(--river);color:var(--river);border-style:dashed}
 canvas.pontos{position:absolute;left:0;top:0;pointer-events:none}
 
 .camadas{position:absolute;right:12px;top:12px;z-index:800;background:rgba(24,32,25,.94);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:310px;max-height:calc(100% - 24px);overflow:auto}
@@ -135,7 +151,7 @@ footer .lbl b{display:block;color:var(--ink);font-size:22px;font-weight:600;line
 #log{overflow:auto;padding:6px 14px;font-family:var(--mono);font-size:11.5px}
 #log div{display:grid;grid-template-columns:80px 120px 1fr;gap:12px;padding:3px 0;border-bottom:1px dashed var(--line)}
 #log .t{color:var(--ink3)} #log .k{color:var(--amber)}
-#log .k.ok{color:var(--moss)} #log .k.err{color:var(--ember)} #log .k.info{color:var(--river)}
+#log .k.ok{color:var(--moss)} #log .k.err{color:var(--ember)} #log .k.info{color:var(--river)} #log .k.warn{color:var(--amber)}
 
 /* avisos */
 #toast{position:fixed;right:20px;top:66px;z-index:2000;display:flex;flex-direction:column;gap:8px}
