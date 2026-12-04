@@ -32,7 +32,7 @@
     },
     "embargos": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T19:41:45Z",
+      "coletado_em": "2026-12-04T22:00:11Z",
       "dado_mais_recente": "2026-12-03T12:51:55Z",
       "contagem": {
         "total": 1325,
@@ -59,15 +59,15 @@
     },
     "focos": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T19:41:52Z",
-      "dado_mais_recente": "2026-12-04T16:13:00Z",
+      "coletado_em": "2026-12-04T22:00:21Z",
+      "dado_mais_recente": "2026-12-04T17:56:00Z",
       "janela": {
-        "desde": "2026-10-05T19:41:45Z",
+        "desde": "2026-10-05T22:00:11Z",
         "dias": 60
       },
       "contagem": {
-        "polares_na_janela": 137065,
-        "referencia_na_janela": 4656,
+        "polares_na_janela": 137288,
+        "referencia_na_janela": 4652,
         "geoestacionarios_recentes": 1247
       },
       "satelites": [
@@ -95,7 +95,7 @@
     },
     "deter": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T19:41:56Z",
+      "coletado_em": "2026-12-04T22:00:25Z",
       "dado_mais_recente": "2026-11-25",
       "base_atualizada_em": "2026-11-27",
       "desde": "2026-08-01",
@@ -113,5 +113,5 @@
       ]
     }
   },
-  "gerado_em": "2026-12-04T19:41:56Z"
+  "gerado_em": "2026-12-04T22:00:25Z"
 }
