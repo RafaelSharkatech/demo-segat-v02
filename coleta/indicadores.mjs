@@ -17,7 +17,12 @@ export async function calcular(recorte) {
   const nova = () => ({
     focos: { referencia: { h24: 0, d7: 0, janela: 0 }, polares: { h24: 0, d7: 0, janela: 0 }, pico: null, mais_recente: null },
     deter: { alertas: 0, area_ha: 0, por_classe: {} },
-    embargos: { crise: { termos: 0, area_ha: 0, sem_poligono: 0, por_tipo: {} }, anteriores: { termos: 0, area_ha: 0, sem_poligono: 0 } },
+    embargos: {
+      crise: { termos: 0, area_ha: 0, sem_poligono: 0, com_foco: 0, com_alerta: 0, por_tipo: {} },
+      anteriores: { termos: 0, area_ha: 0, sem_poligono: 0, com_foco: 0, com_alerta: 0 },
+      fora_de_vigor_na_camada: 0, // desembargados ou cancelados que ainda constem na camada de polígonos
+      desembargados: 0,           // desembargados na tabela do Ibama, com ponto dentro da caixa
+    },
   });
   const unidades = { recorte: nova(), municipios: cfg.municipios.map(nova), areas: cfg.areas_criticas.map(nova) };
   const dias = { recorte: new Map(), municipios: cfg.municipios.map(() => new Map()), areas: cfg.areas_criticas.map(() => new Map()) };
@@ -78,19 +83,28 @@ export async function calcular(recorte) {
     });
   }
 
-  // ---- embargos
+  // ---- embargos: só os vigentes entram nas contagens de termos
+  const situacao = (await lerJSON(recorte.arquivo('embargos-situacao.json')))?.situacoes || {};
+  const vigilancia = (await lerJSON(recorte.arquivo('embargos-vigilancia.json')))?.termos || {};
   for (const [arquivo, grupo] of [['embargos-crise.geojson', 'crise'], ['embargos-anteriores.geojson', 'anteriores']]) {
     const dado = await lerJSON(recorte.arquivo(arquivo));
     for (const f of dado?.features || []) {
       const p = f.properties;
+      const s = situacao[p.chave], v = vigilancia[p.chave];
       paraCada(p.m, p.a, (u) => {
+        if (s === 'd' || s === 'c') { u.embargos.fora_de_vigor_na_camada++; return; }
         const g = u.embargos[grupo];
         g.termos++;
+        if (v?.f) g.com_foco++;
+        if (v?.d) g.com_alerta++;
         if (p.sem_poligono) g.sem_poligono++; else g.area_ha += p.area_poligono_ha || 0;
         if (g.por_tipo) g.por_tipo[p.tipo || 'não informado'] = (g.por_tipo[p.tipo || 'não informado'] || 0) + 1;
       });
     }
   }
+
+  const desembargados = await lerJSON(recorte.arquivo('embargos-desembargados.geojson'));
+  for (const f of desembargados?.features || []) paraCada(f.properties.m, f.properties.a, (u) => { u.embargos.desembargados++; });
 
   const arruma = (u) => {
     u.deter.area_ha = arred(u.deter.area_ha, 1);

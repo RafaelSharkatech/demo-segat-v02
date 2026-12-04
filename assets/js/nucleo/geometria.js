@@ -107,6 +107,39 @@ export function* verticesDe(geom) {
   yield* anda(geom.coordinates);
 }
 
+/** Verdadeiro se os segmentos p1-p2 e p3-p4 se cruzam. */
+function segmentosCruzam(p1, p2, p3, p4) {
+  const lado = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  const d1 = lado(p3, p4, p1), d2 = lado(p3, p4, p2), d3 = lado(p1, p2, p3), d4 = lado(p1, p2, p4);
+  return ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0));
+}
+
+/** Verdadeiro se dois polígonos (ou multipolígonos) têm área em comum: vértice de um dentro do outro, ou bordas que se cruzam. */
+export function geometriasCruzam(a, b) {
+  if (!a || !b) return false;
+  const ca = caixaDe(a), cb = caixaDe(b);
+  if (!caixasCruzam(ca, cb)) return false;
+  // só o que toca a caixa comum às duas pode cruzar
+  const c = [Math.max(ca[0], cb[0]), Math.max(ca[1], cb[1]), Math.min(ca[2], cb[2]), Math.min(ca[3], cb[3])];
+  const aneisA = poligonosDe(a).flat(), aneisB = poligonosDe(b).flat();
+  for (const anel of aneisA) for (const v of anel) if (pontoNaCaixa(v[0], v[1], c) && pontoEmGeometria(v[0], v[1], b)) return true;
+  for (const anel of aneisB) for (const v of anel) if (pontoNaCaixa(v[0], v[1], c) && pontoEmGeometria(v[0], v[1], a)) return true;
+  const segmentos = (aneis) => {
+    const s = [];
+    for (const anel of aneis) {
+      for (let i = 1; i < anel.length; i++) {
+        const p = anel[i - 1], q = anel[i];
+        if (Math.max(p[0], q[0]) < c[0] || Math.min(p[0], q[0]) > c[2] || Math.max(p[1], q[1]) < c[1] || Math.min(p[1], q[1]) > c[3]) continue;
+        s.push(p, q);
+      }
+    }
+    return s;
+  };
+  const sa = segmentos(aneisA), sb = segmentos(aneisB);
+  for (let i = 0; i < sa.length; i += 2) for (let j = 0; j < sb.length; j += 2) if (segmentosCruzam(sa[i], sa[i + 1], sb[j], sb[j + 1])) return true;
+  return false;
+}
+
 /** Um ponto que cai dentro da geometria: centro do maior anel externo, ou um vértice se o centro cair fora. */
 export function pontoRepresentativo(geom) {
   if (!geom) return null;

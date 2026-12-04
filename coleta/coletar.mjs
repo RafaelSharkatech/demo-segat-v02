@@ -1,16 +1,20 @@
-// Coleta das camadas que mudam: embargos, focos e alertas DETER, e cálculo dos indicadores.
+// Coleta das camadas que mudam: embargos, focos, alertas DETER e situação dos embargos; depois, cruzamentos e indicadores.
 //   node coletar.mjs                 todas
 //   node coletar.mjs focos deter     só as citadas
 // Cada fonte é independente: se uma falha, as outras seguem e o manifesto registra a falha,
 // mantendo os dados da última coleta boa.
 
 import * as deter from './fontes/deter.mjs';
+import * as desembargos from './fontes/desembargos.mjs';
 import * as embargos from './fontes/embargos.mjs';
 import * as focos from './fontes/focos.mjs';
 import { calcular } from './indicadores.mjs';
 import { carregarClassificador, carregarRecorte, registrar } from './lib/recorte.mjs';
+import { agoraISO } from './lib/util.mjs';
+import { cruzar } from './vigilancia.mjs';
 
-const FONTES = { embargos, focos, deter };
+// a situação dos embargos lê os arquivos gravados pela coleta de embargos, por isso vem depois
+const FONTES = { embargos, focos, deter, desembargos };
 
 const recorte = await carregarRecorte();
 const classificador = await carregarClassificador(recorte);
@@ -33,6 +37,16 @@ for (const id of lista) {
 }
 
 try {
+  const r = await cruzar(recorte);
+  await registrar(recorte, 'vigilancia', { estado: 'ok', coletado_em: agoraISO(), contagem: r, arquivos: ['embargos-vigilancia.json'] });
+  console.log(`ok     vigilância · ${JSON.stringify(r)}`);
+} catch (e) {
+  falhas++;
+  await registrar(recorte, 'vigilancia', { estado: 'falhou', falha: String(e.message || e).slice(0, 300) });
+  console.log(`FALHOU vigilância · ${e.message}`);
+}
+
+try {
   const ind = await calcular(recorte);
   const f = ind.total.focos;
   console.log(`ok     indicadores · focos de referência 24 h/7 d/janela: ${f.referencia.h24}/${f.referencia.d7}/${f.referencia.janela} · DETER ${ind.total.deter.alertas} · embargos da crise ${ind.total.embargos.crise.termos}`);
@@ -41,4 +55,4 @@ try {
   console.log(`FALHOU indicadores · ${e.message}`);
 }
 
-if (falhas === lista.length + 1) process.exit(1);
+if (falhas === lista.length + 2) process.exit(1);

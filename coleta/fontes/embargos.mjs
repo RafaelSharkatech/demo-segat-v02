@@ -32,11 +32,14 @@ export async function coletar(recorte, classificador) {
     const semPoligono = p.origem_geom === 'Ponto';
     const periodo = periodoDe(data, cfg.embargos.periodos);
     porPeriodo[periodo] = (porPeriodo[periodo] || 0) + 1;
+    const termo = [p.num_tad, p.serie_tad].filter((x) => x !== null && x !== undefined && String(x).trim() !== '').join('-') || null;
     const saida = {
       type: 'Feature',
       properties: {
         seq: p.seq_tad,
-        termo: [p.num_tad, p.serie_tad].filter((x) => x !== null && x !== undefined && String(x).trim() !== '').join('-') || null,
+        termo,
+        // chave única do termo: o identificador do Ibama; termo eletrônico vem com identificador zero e usa o número do termo
+        chave: p.seq_tad ? `s${p.seq_tad}` : `t${termo}`,
         data,
         periodo,
         municipio: p.municipio || null,
@@ -65,7 +68,7 @@ export async function coletar(recorte, classificador) {
     fonte: `Ibama, termos de embargo (${meta.credito || 'IBAMA/CENIMA'})`,
     endereco: meta.endereco,
     licenca: 'ODbL (catálogo de dados abertos do Ibama)',
-    nota: 'A camada publicada não informa se o termo foi desembargado.',
+    nota: 'A camada publicada não tem campo de desembargo. A situação de cada termo é conferida na tabela de dados abertos do Ibama.',
     arquivos: ['embargos-crise.geojson', 'embargos-anteriores.geojson'],
   };
 }
