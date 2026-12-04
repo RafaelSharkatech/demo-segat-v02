@@ -4,6 +4,18 @@
 const RAIO_M = 6371008.8;
 const rad = (g) => (g * Math.PI) / 180;
 
+// Área no elipsoide WGS-84: a latitude é convertida em latitude autálica e a conta é feita
+// na esfera de mesma área. Na esfera comum a área sai cerca de 0,45% maior nesta latitude.
+const E2 = 0.00669437999014;
+const RAIO_AUTALICO_M = 6371007.1809;
+const QA = E2 / 3 + (31 * E2 ** 2) / 180 + (59 * E2 ** 3) / 560;
+const QB = (17 * E2 ** 2) / 360 + (61 * E2 ** 3) / 1260;
+const QC = (383 * E2 ** 3) / 45360;
+const senoAutalico = (latGraus) => {
+  const f = rad(latGraus);
+  return Math.sin(f - QA * Math.sin(2 * f) + QB * Math.sin(4 * f) - QC * Math.sin(6 * f));
+};
+
 /** Lista de polígonos (cada um: [anel externo, ...furos]) de um Polygon ou MultiPolygon. */
 export function poligonosDe(geom) {
   if (!geom) return [];
@@ -54,7 +66,7 @@ export function pontoEmGeometria(x, y, geom) {
   return false;
 }
 
-/** Área de um anel na esfera, em m². */
+/** Área de um anel no elipsoide, em m². */
 function areaAnelM2(anel) {
   let n = anel.length;
   if (n > 1 && anel[0][0] === anel[n - 1][0] && anel[0][1] === anel[n - 1][1]) n--;
@@ -62,9 +74,9 @@ function areaAnelM2(anel) {
   let soma = 0;
   for (let i = 0; i < n; i++) {
     const ant = anel[(i + n - 1) % n], atual = anel[i], prox = anel[(i + 1) % n];
-    soma += (rad(prox[0]) - rad(ant[0])) * Math.sin(rad(atual[1]));
+    soma += (rad(prox[0]) - rad(ant[0])) * senoAutalico(atual[1]);
   }
-  return Math.abs((soma * RAIO_M * RAIO_M) / 2);
+  return Math.abs((soma * RAIO_AUTALICO_M * RAIO_AUTALICO_M) / 2);
 }
 
 /** Área em hectares de Polygon ou MultiPolygon, descontados os furos. */
