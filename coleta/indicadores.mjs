@@ -9,7 +9,8 @@ const HORA_MIN = 60, DIA_MIN = 1440;
 export async function calcular(recorte) {
   const { cfg } = recorte;
   const manifesto = await lerJSON(recorte.arquivo('manifesto.json'));
-  const agora = Date.now();
+  // mesma referência que a página usa: a hora da coleta dos focos
+  const agora = Date.parse(manifesto?.camadas?.focos?.coletado_em || '') || Date.now();
   const agoraMin = agora / 60000;
   const nMun = cfg.municipios.length, nAreas = cfg.areas_criticas.length;
 

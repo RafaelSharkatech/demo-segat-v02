@@ -59,9 +59,11 @@ async function comecar() {
   registrar('SISTEMA', `recorte ${cfg.nome} · coleta de ${quando(manifesto.gerado_em)}`, 'ok');
 
   // cada parte é independente: a falha de uma não derruba as outras
+  let areas = null;
   const partes = [
     ['fundo do mapa', () => montarFundo()],
-    ['limites', async () => montarVisaoGeral(await montarLimites())],
+    ['limites', async () => { areas = await montarLimites(); }],
+    ['visão geral', () => montarVisaoGeral(areas)],
     ['embargos', () => montarEmbargos()],
     ['fogo e alertas', () => montarFogo()],
   ];

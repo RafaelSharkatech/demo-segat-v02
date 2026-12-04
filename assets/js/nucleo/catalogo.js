@@ -59,6 +59,7 @@ export const CAMADAS = {
       'Satélites geoestacionários só entram por opção e só nas últimas 72 horas: o pixel deles é bem maior que o dos satélites de órbita polar.',
       'Um foco indica calor detectado pelo sensor. A posição tem a incerteza do tamanho do pixel: 375 m nos sensores VIIRS e cerca de 1 km nos demais.',
       'Os períodos (24 h, 7 dias) são contados até a hora da coleta, não até o momento em que a página é aberta.',
+      'O satélite de referência passa uma vez à tarde e não cobre a área todos os dias. Por isso o indicador do dia usa o último dia completo, e a contagem de 24 horas corridas desse satélite pode ser zero.',
     ],
   },
 
