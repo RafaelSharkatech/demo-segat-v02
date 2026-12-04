@@ -3,7 +3,7 @@
   "camadas": {
     "municipios": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T19:19:52Z",
+      "coletado_em": "2026-12-04T19:29:28Z",
       "contagem": 3,
       "fonte": "IBGE, malha municipal",
       "endereco": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/",
@@ -11,7 +11,7 @@
     },
     "contexto": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T19:19:57Z",
+      "coletado_em": "2026-12-04T19:29:32Z",
       "contagem": {
         "entorno": 17,
         "agua": 482,
@@ -24,7 +24,7 @@
     },
     "areas_criticas": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T19:20:22Z",
+      "coletado_em": "2026-12-04T19:29:47Z",
       "contagem": 5,
       "fonte": "Traçado da rodovia: DNIT, lido no servidor do Ibama. A faixa é cálculo desta página. · CNUC/MMA, versão 08/2025 · Incra, lido no servidor do Ibama · ICMBio, lido no servidor do Ibama · Funai, cópia de 04/12/2026",
       "endereco": "https://pamgia.ibama.gov.br/server/rest/services/01_Publicacoes_Bases · https://dados.mma.gov.br/dataset/unidadesdeconservacao · https://geoserver.funai.gov.br/geoserver/ows",
@@ -32,7 +32,7 @@
     },
     "embargos": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T19:21:50Z",
+      "coletado_em": "2026-12-04T19:39:59Z",
       "dado_mais_recente": "2026-12-03T12:51:55Z",
       "contagem": {
         "total": 1325,
@@ -59,10 +59,10 @@
     },
     "focos": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T19:21:59Z",
+      "coletado_em": "2026-12-04T19:40:01Z",
       "dado_mais_recente": "2026-12-04T16:13:00Z",
       "janela": {
-        "desde": "2026-10-05T19:21:50Z",
+        "desde": "2026-10-05T19:39:59Z",
         "dias": 60
       },
       "contagem": {
@@ -95,22 +95,23 @@
     },
     "deter": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T19:22:03Z",
+      "coletado_em": "2026-12-04T19:40:06Z",
       "dado_mais_recente": "2026-11-25",
       "base_atualizada_em": "2026-11-27",
       "desde": "2026-08-01",
       "contagem": {
-        "total": 2320,
-        "conta": 997
+        "total": 2319,
+        "conta": 997,
+        "descartados_sem_area": 1
       },
       "fonte": "INPE, DETER (TerraBrasilis)",
       "endereco": "https://terrabrasilis.dpi.inpe.br/geoserver/deter-amz/ows",
       "licenca": "CC BY-SA 4.0",
-      "nota": "A camada pública traz alertas de 6,25 ha ou mais.",
+      "nota": "A camada pública traz alertas de 6,25 ha ou mais, divididos pelos limites de município e de unidade de conservação: um alerta que cruza um limite aparece como mais de um polígono, e a contagem é de polígonos.",
       "arquivos": [
         "deter.geojson"
       ]
     }
   },
-  "gerado_em": "2026-12-04T19:22:03Z"
+  "gerado_em": "2026-12-04T19:40:06Z"
 }
