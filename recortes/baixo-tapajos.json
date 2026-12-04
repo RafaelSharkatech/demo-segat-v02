@@ -1,0 +1,116 @@
+{
+  "id": "baixo-tapajos",
+  "nome": "Baixo Tapajós",
+  "uf": "PA",
+  "caixa": { "oeste": -56.40, "sul": -4.15, "leste": -54.00, "norte": -2.00 },
+  "municipios": [
+    { "codigo": "1506807", "nome": "Santarém" },
+    { "codigo": "1501451", "nome": "Belterra" },
+    { "codigo": "1504752", "nome": "Mojuí dos Campos" }
+  ],
+  "referencia": "Áreas críticas listadas na ação civil pública do MPF nº 1080177-92.2026.4.01.3900, de 30/11/2026.",
+  "focos": {
+    "janela_dias": 60,
+    "satelite_referencia": "AQUA_M-T",
+    "geoestacionarios": ["GOES-19", "GOES-16", "MSG-03"],
+    "geoestacionarios_horas": 72
+  },
+  "deter": { "desde": "2026-08-01" },
+  "embargos": {
+    "corte_crise": "2026-10-01",
+    "periodos": [
+      { "id": "crise", "rotulo": "Crise atual", "desde": "2026-10-01" },
+      { "id": "2026", "rotulo": "2026, até setembro", "desde": "2026-01-01", "ate": "2026-09-30" },
+      { "id": "2025", "rotulo": "2025", "desde": "2025-01-01", "ate": "2025-12-31" },
+      { "id": "2020-2024", "rotulo": "2020 a 2024", "desde": "2020-01-01", "ate": "2024-12-31" },
+      { "id": "antes-2020", "rotulo": "Antes de 2020", "ate": "2019-12-31" }
+    ]
+  },
+  "funai": { "copia_de": "2026-12-04" },
+  "areas_criticas": [
+    {
+      "id": "chapadao",
+      "nome": "Chapadão na PA-370",
+      "curto": "Chapadão (PA-370)",
+      "limite": "faixa",
+      "nota": "Faixa de referência: 10 km para cada lado da rodovia PA-370, de Santa Rosa em direção à Transuruará, até o limite leste do recorte. Não há limite oficial publicado para esta área.",
+      "partes": [
+        {
+          "tipo": "faixa-rodovia",
+          "rotulo": "Faixa de 10 km ao longo da PA-370",
+          "codigo_rod": "370",
+          "trechos_excluidos": [{ "local_inic": "Santarém" }],
+          "largura_km": 10,
+          "fonte": "Traçado da rodovia: DNIT, lido no servidor do Ibama. A faixa é cálculo desta página."
+        }
+      ]
+    },
+    {
+      "id": "apa-alter",
+      "nome": "APA Alter do Chão",
+      "curto": "APA Alter do Chão",
+      "limite": "oficial",
+      "partes": [
+        {
+          "tipo": "cnuc",
+          "rotulo": "Área de Proteção Ambiental Alter do Chão",
+          "nome_contem": "ALTER DO CH",
+          "url": "https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/6ba9a557-87e8-4882-acb7-b3e0f0ea192d/download/shp_cnuc_2025_08.zip",
+          "versao": "08/2025",
+          "fonte": "CNUC/MMA"
+        }
+      ]
+    },
+    {
+      "id": "pae-lago-grande",
+      "nome": "PAE Lago Grande",
+      "curto": "PAE Lago Grande",
+      "limite": "oficial",
+      "partes": [
+        {
+          "tipo": "ibama-arcgis",
+          "rotulo": "PAE Lago Grande",
+          "servico": "assentamentos_incra",
+          "where": "cd_sipra='SM0104000'",
+          "fonte": "Incra, lido no servidor do Ibama"
+        }
+      ]
+    },
+    {
+      "id": "pa-moju",
+      "nome": "PAs Moju I e II",
+      "curto": "PAs Moju I e II",
+      "limite": "oficial",
+      "partes": [
+        {
+          "tipo": "ibama-arcgis",
+          "rotulo": "PA Moju I e II",
+          "servico": "assentamentos_incra",
+          "where": "cd_sipra='SM0016000'",
+          "fonte": "Incra, lido no servidor do Ibama"
+        }
+      ]
+    },
+    {
+      "id": "flona-tapajos-tis",
+      "nome": "Flona do Tapajós e TIs Munduruku-Taquara e Bragança-Marituba",
+      "curto": "Flona do Tapajós e TIs",
+      "limite": "oficial",
+      "partes": [
+        {
+          "tipo": "ibama-arcgis",
+          "rotulo": "Floresta Nacional do Tapajós",
+          "servico": "lim_unidade_conservacao_a",
+          "where": "codigocnuc='0000.00.0123'",
+          "fonte": "ICMBio, lido no servidor do Ibama"
+        },
+        {
+          "tipo": "funai-copia",
+          "rotulo": "TIs Munduruku-Taquara e Bragança-Marituba",
+          "nomes": ["Munduruku-Taquara", "Bragança-Marituba"],
+          "fonte": "Funai"
+        }
+      ]
+    }
+  ]
+}

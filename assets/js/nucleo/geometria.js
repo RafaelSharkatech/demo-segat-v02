@@ -1,0 +1,117 @@
+// Funções de geometria sobre GeoJSON, em [longitude, latitude].
+// Usadas pela página e pela coleta.
+
+const RAIO_M = 6371008.8;
+const rad = (g) => (g * Math.PI) / 180;
+
+/** Lista de polígonos (cada um: [anel externo, ...furos]) de um Polygon ou MultiPolygon. */
+export function poligonosDe(geom) {
+  if (!geom) return [];
+  if (geom.type === 'Polygon') return [geom.coordinates];
+  if (geom.type === 'MultiPolygon') return geom.coordinates;
+  if (geom.type === 'GeometryCollection') return geom.geometries.flatMap(poligonosDe);
+  return [];
+}
+
+/** Caixa [oeste, sul, leste, norte] de qualquer geometria. */
+export function caixaDe(geom) {
+  const c = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const v of verticesDe(geom)) {
+    if (v[0] < c[0]) c[0] = v[0];
+    if (v[1] < c[1]) c[1] = v[1];
+    if (v[0] > c[2]) c[2] = v[0];
+    if (v[1] > c[3]) c[3] = v[1];
+  }
+  return c;
+}
+
+export function caixasCruzam(a, b) {
+  return a[0] <= b[2] && a[2] >= b[0] && a[1] <= b[3] && a[3] >= b[1];
+}
+
+export function pontoNaCaixa(x, y, c) {
+  return x >= c[0] && x <= c[2] && y >= c[1] && y <= c[3];
+}
+
+export function pontoEmAnel(x, y, anel) {
+  let dentro = false;
+  for (let i = 0, j = anel.length - 1; i < anel.length; j = i++) {
+    const xi = anel[i][0], yi = anel[i][1], xj = anel[j][0], yj = anel[j][1];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) dentro = !dentro;
+  }
+  return dentro;
+}
+
+/** Polígono com furos: dentro do anel externo e fora de todos os furos. */
+export function pontoEmPoligono(x, y, poligono) {
+  if (!pontoEmAnel(x, y, poligono[0])) return false;
+  for (let i = 1; i < poligono.length; i++) if (pontoEmAnel(x, y, poligono[i])) return false;
+  return true;
+}
+
+export function pontoEmGeometria(x, y, geom) {
+  for (const p of poligonosDe(geom)) if (pontoEmPoligono(x, y, p)) return true;
+  return false;
+}
+
+/** Área de um anel na esfera, em m². */
+function areaAnelM2(anel) {
+  let n = anel.length;
+  if (n > 1 && anel[0][0] === anel[n - 1][0] && anel[0][1] === anel[n - 1][1]) n--;
+  if (n < 3) return 0;
+  let soma = 0;
+  for (let i = 0; i < n; i++) {
+    const ant = anel[(i + n - 1) % n], atual = anel[i], prox = anel[(i + 1) % n];
+    soma += (rad(prox[0]) - rad(ant[0])) * Math.sin(rad(atual[1]));
+  }
+  return Math.abs((soma * RAIO_M * RAIO_M) / 2);
+}
+
+/** Área em hectares de Polygon ou MultiPolygon, descontados os furos. */
+export function areaHa(geom) {
+  let m2 = 0;
+  for (const p of poligonosDe(geom)) {
+    m2 += areaAnelM2(p[0]);
+    for (let i = 1; i < p.length; i++) m2 -= areaAnelM2(p[i]);
+  }
+  return m2 / 10000;
+}
+
+export function distanciaKm(lon1, lat1, lon2, lat2) {
+  const dLat = rad(lat2 - lat1), dLon = rad(lon2 - lon1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return (2 * RAIO_M * Math.asin(Math.sqrt(a))) / 1000;
+}
+
+/** Todos os vértices de uma geometria, como [lon, lat]. */
+export function* verticesDe(geom) {
+  if (!geom) return;
+  if (geom.type === 'Point') { yield geom.coordinates; return; }
+  if (geom.type === 'GeometryCollection') { for (const g of geom.geometries) yield* verticesDe(g); return; }
+  const anda = function* (v) {
+    if (typeof v[0] === 'number') yield v;
+    else for (const x of v) yield* anda(x);
+  };
+  yield* anda(geom.coordinates);
+}
+
+/** Um ponto que cai dentro da geometria: centro do maior anel externo, ou um vértice se o centro cair fora. */
+export function pontoRepresentativo(geom) {
+  if (!geom) return null;
+  if (geom.type === 'Point') return geom.coordinates;
+  const pols = poligonosDe(geom);
+  if (!pols.length) {
+    for (const v of verticesDe(geom)) return v;
+    return null;
+  }
+  let maior = pols[0], maiorArea = -1;
+  for (const p of pols) {
+    const a = areaAnelM2(p[0]);
+    if (a > maiorArea) { maiorArea = a; maior = p; }
+  }
+  const anel = maior[0];
+  let sx = 0, sy = 0, n = 0;
+  for (const v of anel) { sx += v[0]; sy += v[1]; n++; }
+  const c = [sx / n, sy / n];
+  return pontoEmPoligono(c[0], c[1], maior) ? c : anel[0];
+}
