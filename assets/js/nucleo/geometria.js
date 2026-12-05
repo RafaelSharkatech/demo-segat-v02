@@ -107,6 +107,16 @@ export function* verticesDe(geom) {
   yield* anda(geom.coordinates);
 }
 
+/**
+ * Área em hectares de um pixel de ladrilho do mapa (Web Mercator) na latitude e no zoom dados.
+ * O pixel encolhe com o cosseno da latitude; e, como a projeção do mapa trata a Terra como esfera,
+ * no elipsoide WGS-84 ele é um pouco mais curto no sentido norte-sul.
+ */
+export function haDoPixelDoMapa(latGraus, zoom) {
+  const lado = 40075016.685578488 / (256 * 2 ** zoom), f = rad(latGraus), s2 = Math.sin(f) ** 2;
+  return ((lado * Math.cos(f)) ** 2 * (1 - E2)) / (1 - E2 * s2) ** 2 / 10000;
+}
+
 /** Verdadeiro se os segmentos p1-p2 e p3-p4 se cruzam. */
 export function segmentosCruzam(p1, p2, p3, p4) {
   const lado = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);

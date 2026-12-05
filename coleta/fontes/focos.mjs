@@ -11,7 +11,7 @@ const mesDe = (d) => d.toISOString().slice(0, 7);
 const pad = (n) => String(n).padStart(2, '0');
 
 /** Lê um CSV do INPE em fluxo e chama fn(colunas) só para as linhas dentro da caixa. */
-async function lerCSV(url, caixa, fn) {
+export async function lerCSV(url, caixa, fn) {
   const r = await buscar(url, { limiteMs: 900000 });
   const dec = new TextDecoder('utf-8');
   let resto = '', idx = null, linhas = 0;

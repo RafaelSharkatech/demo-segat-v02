@@ -17,6 +17,18 @@
     "geoestacionarios_horas": 72
   },
   "deter": { "desde": "2026-08-01", "sobreposicao_minima_ha": 0.5 },
+  "queimada": {
+    "antes": { "de": "2026-08-18", "ate": "2026-09-09" },
+    "depois": { "de": "2026-11-16", "ate": "2026-11-28" },
+    "cenas_por_quadro": { "antes": 3, "depois": 4 },
+    "nuvem_maxima": 75,
+    "classes_dnbr": [0.27, 0.44, 0.66],
+    "raio_foco_km": 1,
+    "exigir_vegetacao_antes": true,
+    "zoom_indice": 13,
+    "zoom_imagem": 12,
+    "zoom_minimo": 8
+  },
   "embargos": {
     "corte_crise": "2026-10-01",
     "periodos": [
