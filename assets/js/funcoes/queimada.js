@@ -140,7 +140,8 @@ function desenharNumeros() {
   el('qmCenas').innerHTML = `<summary>${num(nCenas)} cenas em ${Object.keys(resumo.cenas).length} quadros · identificador, data, nuvem</summary>`
     + Object.entries(resumo.cenas).sort().map(([quadro, qd]) => `<div class="quadro"><b>${esc(quadro)}</b>${['antes', 'depois'].map((per) => qd[per].map((c) =>
       `<div><span class="selo">${per}</span> ${esc(c.id)} · ${esc(dia(c.data))} · nuvem ${num(c.nuvem, 0)}%${c.sem_dado >= 1 ? ` · ${num(c.sem_dado, 0)}% sem dado` : ''}</div>`).join('')).join('')}</div>`).join('');
-  el('qmRegra').textContent = `${resumo.metodo.regra.replace(/(\d{4})-(\d\d)-(\d\d)/g, '$3/$2/$1')}. Conta feita por esta página sobre as imagens; não é produto oficial de área queimada. `
+  const regra = resumo.metodo.regra.replace(/(\d{4})-(\d\d)-(\d\d)/g, '$3/$2/$1').replace(/(\d)\.(\d)/g, '$1,$2');
+  el('qmRegra').textContent = `${regra.charAt(0).toUpperCase()}${regra.slice(1)}. Conta feita por esta página sobre as imagens; não é produto oficial de área queimada. `
     + `Focos usados: ${num(resumo.focos_usados)}. Imagem com nuvem ou sem dado: ${num(resumo.imagem_com_nuvem_ou_sem_dado_pct.antes, 1)}% antes e ${num(resumo.imagem_com_nuvem_ou_sem_dado_pct.depois, 1)}% depois.`;
 }
 
