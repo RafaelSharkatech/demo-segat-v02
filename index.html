@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="assets/css/painel.css">
 </head>
 <body data-recorte="baixo-tapajos">
+<div id="semCarga" hidden>A página não terminou de carregar. Confira a conexão e recarregue.<br><button type="button" onclick="location.reload()">Recarregar</button></div>
 <div id="entrada" hidden>
   <form id="entradaForm">
     <div class="brand">IA Geoespacial <span>para Preservação</span></div>
@@ -276,6 +277,13 @@
   <div id="janelaCorpo"></div>
 </dialog>
 
+<script>
+  // se os módulos da página não chegarem (rede instável), a tela não pode ficar vazia
+  setTimeout(function () {
+    var b = document.body;
+    if (!b.dataset.estado && document.getElementById('app').hidden && document.getElementById('entrada').hidden) document.getElementById('semCarga').hidden = false;
+  }, 12000);
+</script>
 <script src="assets/vendor/leaflet/leaflet.min.js"></script>
 <script type="module" src="assets/js/principal.js"></script>
 </body>
