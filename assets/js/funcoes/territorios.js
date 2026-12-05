@@ -96,6 +96,9 @@ async function calcularDistancias() {
   distancias = d;
 }
 
+/** Coleções da Funai em uso (ao vivo ou cópia), ou null se nada carregou. */
+export const dadosFunai = () => dados;
+
 const textoDist = (x, casas = 1) => (!x || x.km === null ? 'sem foco' : x.dentro ? `${plural(x.dentro, 'foco', 'focos')} dentro` : `${num(x.km, casas)} km`);
 
 /** Distâncias das terras indígenas com os nomes dados, para o boletim. Devolve também a origem do dado. */

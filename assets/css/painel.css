@@ -140,6 +140,13 @@ details .quadro b{display:block;color:var(--ink)}
 #mapEl.desenhando,#mapEl.desenhando .leaflet-interactive,#mapEl.desenhando .leaflet-grab{cursor:crosshair}
 .rot-inserida{background:rgba(26,19,38,.9);border:1px dashed #C9A7FF;box-shadow:none;color:#C9A7FF;font:10px/1.35 var(--mono);padding:2px 6px;text-align:center;white-space:nowrap}
 .rot-inserida::before{display:none}
+.rot-simulacao{background:rgba(38,19,33,.92);border:1px dashed #C46BB0;box-shadow:none;color:#E9A9DA;font:10px/1.35 var(--mono);padding:2px 6px;text-align:center;white-space:nowrap}
+.rot-simulacao::before{display:none}
+label.ctl{display:grid;grid-template-columns:86px 1fr 62px;gap:8px;align-items:center;font-size:12.5px;color:var(--ink2);margin:4px 0}
+label.ctl input{accent-color:#C46BB0;min-width:0}
+label.ctl output{font-family:var(--mono);text-align:right;color:var(--ink)}
+.campos select{background:var(--bg2);color:var(--ink);border:1px solid var(--line2);border-radius:4px;padding:5px 6px;font:12px var(--sans);min-width:0;width:100%}
+#simResultado .selo{display:inline-block;margin:10px 0 2px}
 .rot-estudo{background:rgba(18,24,21,.85);border:1px dashed #F7D774;box-shadow:none;color:#F7D774;font:10px var(--mono);padding:1px 5px}
 .rot-estudo::before{display:none}
 table.clicavel tr[data-ti],table.clicavel tr[data-estudo]{cursor:pointer}

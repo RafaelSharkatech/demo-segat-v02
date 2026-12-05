@@ -50,6 +50,7 @@ export function fontes() {
       <li>Os arquivos de embargos desta página derivam de base do Ibama sob ODbL e ficam sob a mesma licença.</li>
       <li>O arquivo de alertas deriva do DETER (INPE), sob CC BY-SA 4.0, e fica sob a mesma licença.</li>
       <li>Unidades de conservação: CNUC/MMA, sob CC BY. Terras indígenas: Funai, reprodução permitida com citação da fonte.</li>
+      <li>Previsão de vento e umidade: MET Norway, sob CC BY 4.0 e NLOD 2.0.</li>
       <li>Mapa desenhado com Leaflet (licença BSD de 2 cláusulas).</li>
     </ul></div>
     <div class="meta">Horários no fuso de Brasília. O arquivo FONTES.md do repositório traz a mesma lista.</div>`;

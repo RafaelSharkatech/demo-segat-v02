@@ -25,6 +25,10 @@ Cada camada mostra na tela a fonte e a data do dado mais recente. O botão "?" d
 - **Cobertura do embargo**: a área que o índice classificou como queimada, separada em dentro de polígono embargado antes das imagens, dentro de polígono embargado depois, e fora de polígono embargado. Descreve onde o índice marcou queimada; não diz quem queimou nem se houve descumprimento.
 - **Boletim por área crítica**, na tela e em PDF: texto de modelo fixo preenchido com as contagens da coleta, cada bloco com fonte e data, mapa esquemático e SHA-256 do conteúdo. O hash identifica o conteúdo; não é assinatura digital.
 
+## O que é simulação
+
+- **Simulação de avanço do fogo**. O ponto de partida (um agrupamento de focos do INPE) e a previsão de vento e umidade (MET Norway) são dados reais. A área desenhada é uma elipse calculada só com vento e umidade, sem vegetação nem relevo: leva o rótulo "simulação ilustrativa, não validada" no cartão e sobre o mapa, e não serve para orientar decisão em campo.
+
 ## O que não é dado oficial
 
 - **Chapadão na PA-370**: não há limite oficial publicado. A página desenha uma faixa de 10 km para cada lado do traçado real da rodovia e a rotula como faixa de referência.
@@ -47,7 +51,7 @@ Requer Node 22 ou mais novo.
 cd coleta
 npm ci
 node limites.mjs      # limites e contexto do mapa; roda sob comando (usa o programa unzip)
-node coletar.mjs      # embargos, focos, alertas, situação dos embargos, cruzamentos e indicadores
+node coletar.mjs      # embargos, focos, alertas, situação dos embargos, cruzamentos e indicadores (a previsão do tempo só é coletada no GitHub Actions)
 node queimada.mjs     # imagens Sentinel-2 e índice de queimada; roda sob comando, leva cerca de meia hora
 ```
 

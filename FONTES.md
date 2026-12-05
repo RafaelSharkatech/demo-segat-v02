@@ -9,6 +9,7 @@ Todos os dados desta página são públicos. A data e a hora de cada camada fica
 | Focos de calor | INPE, Programa Queimadas | `dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/` | Não localizada; publicado pelo INPE como dado aberto |
 | Alertas DETER | INPE, TerraBrasilis | `terrabrasilis.dpi.inpe.br/geoserver/deter-amz/ows` | CC BY-SA 4.0 |
 | Imagens de satélite e índice de queimada | Copernicus Sentinel-2 L2A (ESA), lido no Earth Search (Element 84) | `earth-search.aws.element84.com/v1`, coleção `sentinel-2-l2a` | Dado Copernicus: uso livre, com atribuição |
+| Previsão de vento e umidade | MET Norway, Locationforecast 2.0 | `api.met.no/weatherapi/locationforecast/2.0/` | CC BY 4.0 e NLOD 2.0 |
 | Limites municipais | IBGE, malha municipal | `servicodados.ibge.gov.br/api/v3/malhas/municipios/` | Não localizada |
 | APA Alter do Chão | MMA, Cadastro Nacional de Unidades de Conservação (CNUC), versão 08/2025 | `dados.mma.gov.br/dataset/unidadesdeconservacao` | CC BY |
 | Flona do Tapajós | ICMBio, lido no servidor do Ibama | `pamgia.ibama.gov.br/…/lim_unidade_conservacao_a` | Não localizada |
@@ -35,6 +36,7 @@ Todos os dados desta página são públicos. A data e a hora de cada camada fica
 - INPE — focos de calor (Programa Queimadas) e alertas DETER (TerraBrasilis, CC BY-SA 4.0).
 - MMA — Cadastro Nacional de Unidades de Conservação (CC BY).
 - Funai, ICMBio, Incra, IBGE e DNIT — limites e traçados.
+- MET Norway — previsão de vento e umidade (CC BY 4.0 e NLOD 2.0). A previsão é coletada pela rotina de coleta, com o cliente identificado, e não pelo navegador de quem abre a página.
 - ESA, programa Copernicus — imagens Sentinel-2. Contém dados Copernicus Sentinel modificados (2026).
 - Faixas do índice de queimada: classes de dNBR propostas pelo USGS, conforme a tabela publicada pela UN-SPIDER.
 

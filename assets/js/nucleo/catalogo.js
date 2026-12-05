@@ -191,6 +191,33 @@ export const CAMADAS = {
     falta: () => ['Apuração em campo da autoria e da data da queima dentro de cada polígono embargado, e validação do índice.'],
   },
 
+  previsao: {
+    nome: 'Previsão de vento e umidade',
+    fonteCurta: 'MET Norway',
+    real: (m) => [
+      'Previsão de vento (velocidade e direção) e de umidade relativa da MET Norway, o instituto meteorológico da Noruega, para sete pontos do recorte.',
+      `Modelo atualizado em ${quando(m.dado_mais_recente)}. Coletada em ${quando(m.coletado_em)}.`,
+      'A previsão é coletada pela rotina de coleta, não pelo navegador de quem abre a página, como pedem os termos de uso da fonte.',
+      'É usada só como entrada da simulação de avanço.',
+    ],
+  },
+
+  // A área simulada não é dado: o rótulo é fixo.
+  simulacao: {
+    nome: 'Simulação de avanço',
+    rotuloFixo: { classe: 'sim', texto: 'simulação ilustrativa, não validada' },
+    real: () => [
+      `O ponto de partida: o centro de um agrupamento de focos de calor do INPE, de satélites de órbita polar, das ${estado.cfg.simulacao.focos_horas} horas antes da coleta. O agrupamento é feito por esta página, juntando focos a até ${String(estado.cfg.simulacao.agrupamento_km).replace('.', ',')} km um do outro.`,
+      'O vento e a umidade, quando vêm da previsão da MET Norway para o ponto de previsão mais próximo e a hora escolhida. A tela diz a hora, o ponto e a distância. Quando o valor é mexido à mão, a tela diz "valor ajustado à mão".',
+      'As aldeias e terras indígenas listadas como dentro da área simulada são as da Funai; o que é simulado é a área, não elas.',
+    ],
+    simulacao: () => [
+      'A área desenhada. É uma elipse calculada só com vento e umidade: não considera tipo de vegetação, relevo, rios ou estradas que barrem o fogo, e parte de um ponto, não do contorno real do fogo.',
+      'O vento e a umidade de uma única hora são aplicados às 24 e às 48 horas simuladas, sem variação ao longo do dia. A taxa de avanço sai de uma fórmula simples desta página, não de um modelo de propagação validado. A simulação mostra como os dados se encadeiam; não serve para orientar decisão em campo.',
+    ],
+    falta: () => ['Modelo de propagação com combustível, relevo e validação contra incêndios passados.'],
+  },
+
   // Área desenhada ou carregada por quem usa a página. Não vem de fonte nenhuma: o rótulo é fixo e não passa pelo manifesto.
   inseridas: {
     nome: 'Áreas inseridas nesta sessão',

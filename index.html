@@ -131,6 +131,22 @@
         <div class="list" id="reiLista"></div>
         <div class="muted" id="reiNota"></div>
       </div>
+      <div class="card" id="simCartao">
+        <h3>Simulação de avanço <span class="selo sim">simulação ilustrativa, não validada</span></h3>
+        <div class="muted sem-margem">O ponto de partida e a previsão de vento e umidade são dados reais. A área desenhada é uma conta geométrica simples, sem vegetação nem relevo.</div>
+        <div class="campos">
+          <label>Ponto de partida <select id="simPartida"></select></label>
+          <label>Hora da previsão <select id="simHora"></select></label>
+        </div>
+        <div class="muted sem-margem" id="simPartidaNota"></div>
+        <label class="ctl">Vento de <input type="range" id="simDir" min="0" max="359" value="90"><output id="simDirV"></output></label>
+        <label class="ctl">Velocidade <input type="range" id="simVel" min="0" max="60" value="10"><output id="simVelV"></output></label>
+        <label class="ctl">Umidade <input type="range" id="simUmi" min="10" max="100" value="60"><output id="simUmiV"></output></label>
+        <div class="muted sem-margem" id="simOrigem"></div>
+        <div class="erro" id="simAviso"></div>
+        <div class="acoes"><button type="button" id="simSimular" disabled>Simular</button><button type="button" id="simLimpar" disabled>Limpar</button></div>
+        <div id="simResultado"></div>
+      </div>
       <div class="card">
         <h3>Alertas DETER <span id="deterContagem" class="muted"></span></h3>
         <label class="marcar"><input type="checkbox" id="deterLigar"> mostrar no mapa</label>
