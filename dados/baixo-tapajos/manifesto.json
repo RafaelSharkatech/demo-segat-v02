@@ -32,7 +32,7 @@
     },
     "embargos": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T23:03:38Z",
+      "coletado_em": "2026-12-05T03:00:45Z",
       "dado_mais_recente": "2026-12-03T12:51:55Z",
       "contagem": {
         "total": 1325,
@@ -59,16 +59,16 @@
     },
     "focos": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T23:03:45Z",
-      "dado_mais_recente": "2026-12-04T17:56:00Z",
+      "coletado_em": "2026-12-05T03:00:53Z",
+      "dado_mais_recente": "2026-12-05T00:50:00Z",
       "janela": {
-        "desde": "2026-10-05T23:03:38Z",
+        "desde": "2026-10-06T03:00:45Z",
         "dias": 60
       },
       "contagem": {
-        "polares_na_janela": 137288,
+        "polares_na_janela": 136967,
         "referencia_na_janela": 4652,
-        "geoestacionarios_recentes": 1119
+        "geoestacionarios_recentes": 838
       },
       "satelites": [
         "AQUA_M-M",
@@ -95,7 +95,7 @@
     },
     "deter": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T23:03:49Z",
+      "coletado_em": "2026-12-05T03:00:57Z",
       "dado_mais_recente": "2026-11-25",
       "base_atualizada_em": "2026-11-27",
       "desde": "2026-08-01",
@@ -114,7 +114,7 @@
     },
     "desembargos": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T23:04:01Z",
+      "coletado_em": "2026-12-05T03:01:10Z",
       "dado_mais_recente": "2026-12-04T03:57:11Z",
       "contagem": {
         "termos_na_camada": 1325,
@@ -152,7 +152,7 @@
     },
     "vigilancia": {
       "estado": "ok",
-      "coletado_em": "2026-12-04T23:04:04Z",
+      "coletado_em": "2026-12-05T03:01:12Z",
       "contagem": {
         "com_poligono": 986,
         "com_foco": 364,
@@ -229,18 +229,18 @@
     },
     "reincidencia": {
       "estado": "ok",
-      "coletado_em": "2026-12-05T02:52:24Z",
-      "dado_mais_recente": "2026-12-04T17:56:00Z",
+      "coletado_em": "2026-12-05T03:01:12Z",
+      "dado_mais_recente": "2026-12-05T00:50:00Z",
       "contagem": {
-        "celulas_com_foco": 12743,
-        "celulas_com_reincidencia": 4659,
-        "contam": 2026,
-        "focos_na_janela": 137288
+        "celulas_com_foco": 12735,
+        "celulas_com_reincidencia": 4654,
+        "contam": 2023,
+        "focos_na_janela": 136967
       },
       "celula_km": 1,
       "intervalo_min_dias": 3,
       "janela": {
-        "desde": "2026-10-05T23:03:38Z",
+        "desde": "2026-10-06T03:00:45Z",
         "dias": 60
       },
       "fonte": "INPE, Programa Queimadas (focos de calor)",
@@ -251,5 +251,5 @@
       ]
     }
   },
-  "gerado_em": "2026-12-05T02:52:24Z"
+  "gerado_em": "2026-12-05T03:01:12Z"
 }
