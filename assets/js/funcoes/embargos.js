@@ -84,6 +84,8 @@ function htmlSituacao(p) {
     return `<span class="selo desemb">desembargado${d.data ? ` em ${esc(dia(d.data))}` : ''}${d.tipo ? ` · ${esc(d.tipo.toLowerCase())}` : ''}</span><br>`;
   }
   if (s === 'c') return `<span class="selo desemb">cancelado${esc(de)}</span><br>`;
+  // a tabela é atualizada uma vez por dia, depois da camada de polígonos: termo recém-publicado pode ainda não estar nela
+  if (situacao && tabela) return `<span class="selo aviso">ainda não consta${esc(de)} · vigência não conferida</span><br>`;
   return '<span class="selo falha">situação não conferida nesta coleta</span><br>';
 }
 
@@ -362,6 +364,7 @@ function nota() {
   if (situacao && tabela) {
     const c = tabela.contagem;
     partes.push(`Situação conferida na tabela de dados abertos do Ibama de ${quandoCurto(tabela.dado_mais_recente)}: ${num(c.vigentes)} de ${num(c.termos_na_camada)} termos da camada constam como vigentes.`);
+    if (c.nao_encontrados) partes.push(`${num(c.nao_encontrados)} ${c.nao_encontrados === 1 ? 'ainda não consta' : 'ainda não constam'} na tabela, que é atualizada uma vez por dia, depois da camada de polígonos; ${c.nao_encontrados === 1 ? 'aparece' : 'aparecem'} no mapa com a vigência não conferida.`);
     if (tabela.estado === 'falhou') partes.push('A última leitura da tabela falhou; vale a conferência anterior.');
   } else {
     partes.push('A situação dos termos (vigente ou desembargado) não foi conferida nesta coleta.');
