@@ -1,0 +1,818 @@
+{
+  "recorte": "baixo-tapajos",
+  "calculado_em": "2026-12-05T00:57:35Z",
+  "metodo": {
+    "indice": "dNBR = NBR antes − NBR depois, com NBR = (B8A − B12) / (B8A + B12), bandas de 20 m do Sentinel-2 L2A",
+    "regra": "conta como queimado o pixel com dNBR de 0.27 ou mais, válido nas duas datas, classificado como vegetação na imagem de antes e com foco de calor de satélite de órbita polar a até 1 km, entre 2026-08-20 e 2026-11-28",
+    "classes_dnbr": [
+      0.27,
+      0.44,
+      0.66
+    ],
+    "raio_foco_km": 1,
+    "exigir_vegetacao_antes": true,
+    "mascara_de_cena": "antes: vegetação, sem vegetação, área escura e não classificado; água fica fora. Depois: as mesmas, mais água. Nuvem, sombra de nuvem, cirro e saturado ficam sem dado",
+    "composicao": "primeiro pixel válido entre as cenas escolhidas de cada quadro, na ordem da lista",
+    "grade": "Web Mercator, zoom 13, pixel de cerca de 19 m",
+    "embargo_anterior": "termo com data anterior a 2026-08-20, a primeira imagem \"antes\""
+  },
+  "periodo": {
+    "antes": [
+      "2026-08-20",
+      "2026-09-09"
+    ],
+    "depois": [
+      "2026-11-16",
+      "2026-11-28"
+    ]
+  },
+  "focos_usados": 146673,
+  "focos_origem": [
+    "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202608.csv",
+    "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202609.csv",
+    "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202610.csv",
+    "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202611.csv"
+  ],
+  "cenas": {
+    "21MXR": {
+      "antes": [
+        {
+          "id": "S2B_21MXR_20260826_0_L2A",
+          "data": "2026-08-26",
+          "nuvem": 7.8,
+          "sem_dado": 6.6
+        },
+        {
+          "id": "S2A_21MXR_20260830_0_L2A",
+          "data": "2026-08-30",
+          "nuvem": 2.7,
+          "sem_dado": 74
+        },
+        {
+          "id": "S2C_21MXR_20260831_0_L2A",
+          "data": "2026-08-31",
+          "nuvem": 8.6,
+          "sem_dado": 7.1
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2A_21MXR_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 7.1,
+          "sem_dado": 7.3
+        },
+        {
+          "id": "S2B_21MXR_20261121_1_L2A",
+          "data": "2026-11-21",
+          "nuvem": 10.7,
+          "sem_dado": 74.2
+        },
+        {
+          "id": "S2B_21MXR_20261124_0_L2A",
+          "data": "2026-11-24",
+          "nuvem": 16.6,
+          "sem_dado": 7.2
+        },
+        {
+          "id": "S2C_21MXR_20261126_0_L2A",
+          "data": "2026-11-26",
+          "nuvem": 23.3,
+          "sem_dado": 74.5
+        }
+      ]
+    },
+    "21MYR": {
+      "antes": [
+        {
+          "id": "S2A_21MYR_20260830_0_L2A",
+          "data": "2026-08-30",
+          "nuvem": 4.7,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2C_21MYR_20260821_0_L2A",
+          "data": "2026-08-21",
+          "nuvem": 12.3,
+          "sem_dado": 95.4
+        },
+        {
+          "id": "S2A_21MYR_20260909_0_L2A",
+          "data": "2026-09-09",
+          "nuvem": 28.8,
+          "sem_dado": 0
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2B_21MYR_20261121_1_L2A",
+          "data": "2026-11-21",
+          "nuvem": 35.9,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2B_21MYR_20261124_0_L2A",
+          "data": "2026-11-24",
+          "nuvem": 1,
+          "sem_dado": 96
+        },
+        {
+          "id": "S2A_21MYR_20261128_0_L2A",
+          "data": "2026-11-28",
+          "nuvem": 47.7,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2A_21MYR_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 0.5,
+          "sem_dado": 96.1
+        }
+      ]
+    },
+    "21MZR": {
+      "antes": [
+        {
+          "id": "S2A_21MZR_20260820_0_L2A",
+          "data": "2026-08-20",
+          "nuvem": 12.4,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2C_21MZR_20260828_0_L2A",
+          "data": "2026-08-28",
+          "nuvem": 16.5,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2A_21MZR_20260830_0_L2A",
+          "data": "2026-08-30",
+          "nuvem": 28,
+          "sem_dado": 0
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2A_21MZR_20261128_0_L2A",
+          "data": "2026-11-28",
+          "nuvem": 50.3,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2B_21MZR_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 60.4,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2C_21MZR_20261116_0_L2A",
+          "data": "2026-11-16",
+          "nuvem": 63.8,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2C_21MZR_20261126_0_L2A",
+          "data": "2026-11-26",
+          "nuvem": 69.6,
+          "sem_dado": 0
+        }
+      ]
+    },
+    "21MXS": {
+      "antes": [
+        {
+          "id": "S2B_21MXS_20260826_0_L2A",
+          "data": "2026-08-26",
+          "nuvem": 17.2,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2A_21MXS_20260830_0_L2A",
+          "data": "2026-08-30",
+          "nuvem": 0.8,
+          "sem_dado": 93.8
+        },
+        {
+          "id": "S2B_21MXS_20260905_0_L2A",
+          "data": "2026-09-05",
+          "nuvem": 18,
+          "sem_dado": 0
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2B_21MXS_20261124_0_L2A",
+          "data": "2026-11-24",
+          "nuvem": 4.5,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2B_21MXS_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 2.9,
+          "sem_dado": 93.9
+        },
+        {
+          "id": "S2A_21MXS_20261121_1_L2A",
+          "data": "2026-11-21",
+          "nuvem": 20.8,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2A_21MXS_20261128_0_L2A",
+          "data": "2026-11-28",
+          "nuvem": 45.8,
+          "sem_dado": 93.5
+        }
+      ]
+    },
+    "21MYS": {
+      "antes": [
+        {
+          "id": "S2A_21MYS_20260830_0_L2A",
+          "data": "2026-08-30",
+          "nuvem": 5.5,
+          "sem_dado": 4.8
+        },
+        {
+          "id": "S2C_21MYS_20260831_0_L2A",
+          "data": "2026-08-31",
+          "nuvem": 22.4,
+          "sem_dado": 77.4
+        },
+        {
+          "id": "S2B_21MYS_20260902_0_L2A",
+          "data": "2026-09-02",
+          "nuvem": 13,
+          "sem_dado": 5.2
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2B_21MYS_20261121_1_L2A",
+          "data": "2026-11-21",
+          "nuvem": 14,
+          "sem_dado": 5
+        },
+        {
+          "id": "S2B_21MYS_20261124_0_L2A",
+          "data": "2026-11-24",
+          "nuvem": 5.3,
+          "sem_dado": 77.6
+        },
+        {
+          "id": "S2A_21MYS_20261128_0_L2A",
+          "data": "2026-11-28",
+          "nuvem": 50.5,
+          "sem_dado": 4.6
+        },
+        {
+          "id": "S2A_21MYS_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 10.3,
+          "sem_dado": 77.7
+        }
+      ]
+    },
+    "21MZS": {
+      "antes": [
+        {
+          "id": "S2B_21MZS_20260902_0_L2A",
+          "data": "2026-09-02",
+          "nuvem": 10.5,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2C_21MZS_20260907_0_L2A",
+          "data": "2026-09-07",
+          "nuvem": 34.4,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2A_21MZS_20260830_0_L2A",
+          "data": "2026-08-30",
+          "nuvem": 36,
+          "sem_dado": 0
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2B_21MZS_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 38.4,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2C_21MZS_20261116_0_L2A",
+          "data": "2026-11-16",
+          "nuvem": 41.8,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2A_21MZS_20261128_0_L2A",
+          "data": "2026-11-28",
+          "nuvem": 68.8,
+          "sem_dado": 0
+        }
+      ]
+    },
+    "21MYT": {
+      "antes": [
+        {
+          "id": "S2A_21MYT_20260830_0_L2A",
+          "data": "2026-08-30",
+          "nuvem": 1.4,
+          "sem_dado": 23.9
+        },
+        {
+          "id": "S2B_21MYT_20260826_0_L2A",
+          "data": "2026-08-26",
+          "nuvem": 2.9,
+          "sem_dado": 56.5
+        },
+        {
+          "id": "S2A_21MYT_20260902_2_L2A",
+          "data": "2026-09-02",
+          "nuvem": 6.3,
+          "sem_dado": 83
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2B_21MYT_20261121_1_L2A",
+          "data": "2026-11-21",
+          "nuvem": 19.2,
+          "sem_dado": 24.2
+        },
+        {
+          "id": "S2B_21MYT_20261124_0_L2A",
+          "data": "2026-11-24",
+          "nuvem": 6.1,
+          "sem_dado": 57.3
+        },
+        {
+          "id": "S2A_21MYT_20261128_0_L2A",
+          "data": "2026-11-28",
+          "nuvem": 24,
+          "sem_dado": 23.6
+        },
+        {
+          "id": "S2A_21MYT_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 18.9,
+          "sem_dado": 57.5
+        }
+      ]
+    },
+    "21MZT": {
+      "antes": [
+        {
+          "id": "S2A_21MZT_20260830_0_L2A",
+          "data": "2026-08-30",
+          "nuvem": 8.6,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2B_21MZT_20260902_0_L2A",
+          "data": "2026-09-02",
+          "nuvem": 11.9,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2C_21MZT_20260907_0_L2A",
+          "data": "2026-09-07",
+          "nuvem": 22.2,
+          "sem_dado": 0
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2B_21MZT_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 32.3,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2C_21MZT_20261116_0_L2A",
+          "data": "2026-11-16",
+          "nuvem": 37.2,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2A_21MZT_20261128_0_L2A",
+          "data": "2026-11-28",
+          "nuvem": 61.4,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2C_21MZT_20261126_0_L2A",
+          "data": "2026-11-26",
+          "nuvem": 62.3,
+          "sem_dado": 0
+        }
+      ]
+    },
+    "21MWR": {
+      "antes": [
+        {
+          "id": "S2B_21MWR_20260826_0_L2A",
+          "data": "2026-08-26",
+          "nuvem": 6.4,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2C_21MWR_20260831_0_L2A",
+          "data": "2026-08-31",
+          "nuvem": 9.7,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2C_21MWR_20260821_0_L2A",
+          "data": "2026-08-21",
+          "nuvem": 13.1,
+          "sem_dado": 0
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2C_21MWR_20261119_0_L2A",
+          "data": "2026-11-19",
+          "nuvem": 14.4,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2A_21MWR_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 18.5,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2B_21MWR_20261124_0_L2A",
+          "data": "2026-11-24",
+          "nuvem": 28.7,
+          "sem_dado": 0
+        }
+      ]
+    },
+    "21MWS": {
+      "antes": [
+        {
+          "id": "S2C_21MWS_20260831_0_L2A",
+          "data": "2026-08-31",
+          "nuvem": 5.2,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2B_21MWS_20260905_0_L2A",
+          "data": "2026-09-05",
+          "nuvem": 6.7,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2B_21MWS_20260826_0_L2A",
+          "data": "2026-08-26",
+          "nuvem": 12.1,
+          "sem_dado": 0
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2A_21MWS_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 12.9,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2B_21MWS_20261124_0_L2A",
+          "data": "2026-11-24",
+          "nuvem": 17.5,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2C_21MWS_20261119_0_L2A",
+          "data": "2026-11-19",
+          "nuvem": 23.5,
+          "sem_dado": 0
+        }
+      ]
+    },
+    "21MWT": {
+      "antes": [
+        {
+          "id": "S2B_21MWT_20260905_0_L2A",
+          "data": "2026-09-05",
+          "nuvem": 0.8,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2A_21MWT_20260902_1_L2A",
+          "data": "2026-09-02",
+          "nuvem": 9.4,
+          "sem_dado": 17.8
+        },
+        {
+          "id": "S2A_21MWT_20260902_0_L2A",
+          "data": "2026-09-02",
+          "nuvem": 2.4,
+          "sem_dado": 64.2
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2B_21MWT_20261124_0_L2A",
+          "data": "2026-11-24",
+          "nuvem": 5.5,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2A_21MWT_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 27.8,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2C_21MWT_20261119_0_L2A",
+          "data": "2026-11-19",
+          "nuvem": 49.8,
+          "sem_dado": 0
+        }
+      ]
+    },
+    "21MXT": {
+      "antes": [
+        {
+          "id": "S2B_21MXT_20260905_0_L2A",
+          "data": "2026-09-05",
+          "nuvem": 1.3,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2A_21MXT_20260902_0_L2A",
+          "data": "2026-09-02",
+          "nuvem": 4.7,
+          "sem_dado": 43.7
+        },
+        {
+          "id": "S2B_21MXT_20260826_0_L2A",
+          "data": "2026-08-26",
+          "nuvem": 5.2,
+          "sem_dado": 0
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2B_21MXT_20261124_0_L2A",
+          "data": "2026-11-24",
+          "nuvem": 5.6,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2A_21MXT_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 19,
+          "sem_dado": 0
+        },
+        {
+          "id": "S2C_21MXT_20261119_0_L2A",
+          "data": "2026-11-19",
+          "nuvem": 31.1,
+          "sem_dado": 0
+        }
+      ]
+    }
+  },
+  "imagem_com_nuvem_ou_sem_dado_pct": {
+    "antes": 3.1,
+    "depois": 6
+  },
+  "comparacao_com_cicatrizes_do_deter": {
+    "poligonos": 1748,
+    "na_grade_ha": 184955.2,
+    "valida_ha": 159283,
+    "queimada_ha": 86952.9,
+    "indice_alto_sem_foco_ha": 71.3,
+    "indice_alto_sem_vegetacao_antes_ha": 226.5,
+    "de": "2026-09-09",
+    "ate": "2026-11-28"
+  },
+  "total": {
+    "total_ha": 3076007.9,
+    "valida_ha": 2490888.5,
+    "sem_dado_ha": 185527.7,
+    "agua_ha": 399591.7,
+    "queimada_ha": 156852.7,
+    "por_classe_ha": [
+      85934.8,
+      57064,
+      13853.9
+    ],
+    "indice_alto_sem_foco_ha": 26842.2,
+    "indice_alto_sem_vegetacao_antes_ha": 3950.2,
+    "queimada_em_embargo_anterior_ha": 17105.2,
+    "queimada_em_embargo_posterior_ha": 841.4,
+    "embargo_anterior_valida_ha": 32059.3,
+    "embargo_posterior_valida_ha": 3275.3
+  },
+  "municipios": [
+    {
+      "codigo": "1506807",
+      "nome": "Santarém",
+      "total_ha": 1789915.1,
+      "valida_ha": 1339917.6,
+      "sem_dado_ha": 114169.8,
+      "agua_ha": 335827.8,
+      "queimada_ha": 59226,
+      "por_classe_ha": [
+        32673.5,
+        21303.9,
+        5248.6
+      ],
+      "indice_alto_sem_foco_ha": 16404.3,
+      "indice_alto_sem_vegetacao_antes_ha": 1927.6,
+      "queimada_em_embargo_anterior_ha": 6510.6,
+      "queimada_em_embargo_posterior_ha": 320.9,
+      "embargo_anterior_valida_ha": 11975.2,
+      "embargo_posterior_valida_ha": 676.7
+    },
+    {
+      "codigo": "1501451",
+      "nome": "Belterra",
+      "total_ha": 439839.9,
+      "valida_ha": 374991.4,
+      "sem_dado_ha": 7561.5,
+      "agua_ha": 57287,
+      "queimada_ha": 8009.8,
+      "por_classe_ha": [
+        4705.8,
+        2682.3,
+        621.7
+      ],
+      "indice_alto_sem_foco_ha": 2980,
+      "indice_alto_sem_vegetacao_antes_ha": 420.8,
+      "queimada_em_embargo_anterior_ha": 315.7,
+      "queimada_em_embargo_posterior_ha": 408.9,
+      "embargo_anterior_valida_ha": 2036.5,
+      "embargo_posterior_valida_ha": 601.8
+    },
+    {
+      "codigo": "1504752",
+      "nome": "Mojuí dos Campos",
+      "total_ha": 498831.7,
+      "valida_ha": 446952.9,
+      "sem_dado_ha": 45428,
+      "agua_ha": 6450.7,
+      "queimada_ha": 65890.5,
+      "por_classe_ha": [
+        35561.1,
+        23704.6,
+        6624.8
+      ],
+      "indice_alto_sem_foco_ha": 7349.4,
+      "indice_alto_sem_vegetacao_antes_ha": 1256.3,
+      "queimada_em_embargo_anterior_ha": 8614.5,
+      "queimada_em_embargo_posterior_ha": 91.9,
+      "embargo_anterior_valida_ha": 15439.6,
+      "embargo_posterior_valida_ha": 1961.2
+    }
+  ],
+  "areas": [
+    {
+      "id": "chapadao",
+      "nome": "Chapadão na PA-370",
+      "total_ha": 168269.5,
+      "valida_ha": 138220.3,
+      "sem_dado_ha": 28612.6,
+      "agua_ha": 1436.6,
+      "queimada_ha": 29255.1,
+      "por_classe_ha": [
+        16062.8,
+        11429.5,
+        1762.8
+      ],
+      "indice_alto_sem_foco_ha": 1692.4,
+      "indice_alto_sem_vegetacao_antes_ha": 238.1,
+      "queimada_em_embargo_anterior_ha": 3468.4,
+      "queimada_em_embargo_posterior_ha": 123.5,
+      "embargo_anterior_valida_ha": 6468.3,
+      "embargo_posterior_valida_ha": 175.5
+    },
+    {
+      "id": "apa-alter",
+      "nome": "APA Alter do Chão",
+      "total_ha": 16115.4,
+      "valida_ha": 16018,
+      "sem_dado_ha": 3.1,
+      "agua_ha": 94.3,
+      "queimada_ha": 611.6,
+      "por_classe_ha": [
+        541.8,
+        63.2,
+        6.6
+      ],
+      "indice_alto_sem_foco_ha": 58.2,
+      "indice_alto_sem_vegetacao_antes_ha": 64.7,
+      "queimada_em_embargo_anterior_ha": 96.9,
+      "queimada_em_embargo_posterior_ha": 13,
+      "embargo_anterior_valida_ha": 745.8,
+      "embargo_posterior_valida_ha": 97
+    },
+    {
+      "id": "pae-lago-grande",
+      "nome": "PAE Lago Grande",
+      "total_ha": 282163.9,
+      "valida_ha": 271436.2,
+      "sem_dado_ha": 1314.8,
+      "agua_ha": 9413,
+      "queimada_ha": 5808.3,
+      "por_classe_ha": [
+        3736.6,
+        1536.5,
+        535.2
+      ],
+      "indice_alto_sem_foco_ha": 1988.6,
+      "indice_alto_sem_vegetacao_antes_ha": 298.1,
+      "queimada_em_embargo_anterior_ha": 0,
+      "queimada_em_embargo_posterior_ha": 0,
+      "embargo_anterior_valida_ha": 283.3,
+      "embargo_posterior_valida_ha": 0
+    },
+    {
+      "id": "pa-moju",
+      "nome": "PAs Moju I e II",
+      "total_ha": 134928.5,
+      "valida_ha": 119701.5,
+      "sem_dado_ha": 15217.1,
+      "agua_ha": 9.8,
+      "queimada_ha": 33108.9,
+      "por_classe_ha": [
+        18121.7,
+        12183.7,
+        2803.5
+      ],
+      "indice_alto_sem_foco_ha": 460.9,
+      "indice_alto_sem_vegetacao_antes_ha": 510.2,
+      "queimada_em_embargo_anterior_ha": 713.7,
+      "queimada_em_embargo_posterior_ha": 0,
+      "embargo_anterior_valida_ha": 1209.3,
+      "embargo_posterior_valida_ha": 0
+    },
+    {
+      "id": "flona-tapajos-tis",
+      "nome": "Flona do Tapajós e TIs Munduruku-Taquara e Bragança-Marituba",
+      "total_ha": 531382.8,
+      "valida_ha": 521778,
+      "sem_dado_ha": 9287.9,
+      "agua_ha": 316.9,
+      "queimada_ha": 711.7,
+      "por_classe_ha": [
+        448.1,
+        208.9,
+        54.7
+      ],
+      "indice_alto_sem_foco_ha": 496.4,
+      "indice_alto_sem_vegetacao_antes_ha": 41.9,
+      "queimada_em_embargo_anterior_ha": 0.7,
+      "queimada_em_embargo_posterior_ha": 0,
+      "embargo_anterior_valida_ha": 76.3,
+      "embargo_posterior_valida_ha": 0
+    }
+  ],
+  "ladrilhos": {
+    "mascara": {
+      "zoom": [
+        8,
+        13
+      ],
+      "n": 3792,
+      "mb": 25.3
+    },
+    "imagens": {
+      "zoom": [
+        8,
+        12
+      ],
+      "antes-natural": {
+        "ladrilhos": 992,
+        "mb": 14.6
+      },
+      "antes-falsa": {
+        "ladrilhos": 992,
+        "mb": 20.7
+      },
+      "depois-natural": {
+        "ladrilhos": 992,
+        "mb": 15
+      },
+      "depois-falsa": {
+        "ladrilhos": 992,
+        "mb": 19.7
+      }
+    }
+  },
+  "limites_dos_ladrilhos": {
+    "oeste": -56.4,
+    "sul": -4.15,
+    "leste": -54,
+    "norte": -2
+  }
+}

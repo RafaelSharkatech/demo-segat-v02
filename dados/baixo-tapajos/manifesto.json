@@ -162,7 +162,71 @@
       "arquivos": [
         "embargos-vigilancia.json"
       ]
+    },
+    "queimada": {
+      "estado": "ok",
+      "coletado_em": "2026-12-05T00:57:36Z",
+      "dado_mais_recente": "2026-11-28T23:59:59Z",
+      "periodo": {
+        "antes": [
+          "2026-08-20",
+          "2026-09-09"
+        ],
+        "depois": [
+          "2026-11-16",
+          "2026-11-28"
+        ]
+      },
+      "contagem": {
+        "quadros": 12,
+        "cenas": 79,
+        "focos": 146673
+      },
+      "fonte": "Copernicus Sentinel-2 L2A (ESA), lido no Earth Search (Element 84)",
+      "endereco": "https://earth-search.aws.element84.com/v1/search",
+      "licenca": "Dado Copernicus: uso livre, com atribuição",
+      "arquivos": [
+        "queimada/resumo.json",
+        "queimada/embargos.json",
+        "queimada/cenas.json"
+      ]
+    },
+    "imagem": {
+      "estado": "ok",
+      "coletado_em": "2026-12-05T00:57:36Z",
+      "dado_mais_recente": "2026-09-09T23:59:59Z",
+      "periodo": {
+        "antes": [
+          "2026-08-20",
+          "2026-09-09"
+        ],
+        "depois": [
+          "2026-11-16",
+          "2026-11-28"
+        ]
+      },
+      "contagem": {
+        "antes-natural": {
+          "ladrilhos": 992,
+          "mb": 14.6
+        },
+        "antes-falsa": {
+          "ladrilhos": 992,
+          "mb": 20.7
+        },
+        "depois-natural": {
+          "ladrilhos": 992,
+          "mb": 15
+        },
+        "depois-falsa": {
+          "ladrilhos": 992,
+          "mb": 19.7
+        }
+      },
+      "fonte": "Copernicus Sentinel-2 L2A (ESA), lido no Earth Search (Element 84)",
+      "endereco": "https://earth-search.aws.element84.com/v1/search",
+      "licenca": "Dado Copernicus: uso livre, com atribuição"
     }
   },
-  "gerado_em": "2026-12-04T23:04:04Z"
+  "gerado_em": "2026-12-05T00:57:36Z"
 }

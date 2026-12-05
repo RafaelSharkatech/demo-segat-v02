@@ -1,0 +1,1493 @@
+{
+  "escolhido_em": "2026-12-05T00:20:20Z",
+  "criterio": "até 3 cenas antes e 4 depois por quadro, nuvem de até 75%, a melhor de cada órbita primeiro",
+  "quadros": {
+    "21MXR": {
+      "epsg": 32721,
+      "origem": [
+        600000,
+        9600040
+      ],
+      "passo": 20,
+      "antes": [
+        {
+          "id": "S2B_21MXR_20260826_0_L2A",
+          "data": "2026-08-26",
+          "nuvem": 7.8,
+          "sem_dado": 6.6,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/8/S2B_21MXR_20260826_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/8/S2B_21MXR_20260826_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/8/S2B_21MXR_20260826_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/8/S2B_21MXR_20260826_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/8/S2B_21MXR_20260826_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2A_21MXR_20260830_0_L2A",
+          "data": "2026-08-30",
+          "nuvem": 2.7,
+          "sem_dado": 74,
+          "orbita": "sd4",
+          "satelite": "sentinel-2a",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/8/S2A_21MXR_20260830_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/8/S2A_21MXR_20260830_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/8/S2A_21MXR_20260830_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/8/S2A_21MXR_20260830_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/8/S2A_21MXR_20260830_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2C_21MXR_20260831_0_L2A",
+          "data": "2026-08-31",
+          "nuvem": 8.6,
+          "sem_dado": 7.1,
+          "orbita": "sd0",
+          "satelite": "sentinel-2c",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/8/S2C_21MXR_20260831_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/8/S2C_21MXR_20260831_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/8/S2C_21MXR_20260831_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/8/S2C_21MXR_20260831_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/8/S2C_21MXR_20260831_0_L2A/TCI.tif"
+          }
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2A_21MXR_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 7.1,
+          "sem_dado": 7.3,
+          "orbita": "sd0",
+          "satelite": "sentinel-2a",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/11/S2A_21MXR_20261121_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/11/S2A_21MXR_20261121_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/11/S2A_21MXR_20261121_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/11/S2A_21MXR_20261121_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/11/S2A_21MXR_20261121_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2B_21MXR_20261121_1_L2A",
+          "data": "2026-11-21",
+          "nuvem": 10.7,
+          "sem_dado": 74.2,
+          "orbita": "sd4",
+          "satelite": "sentinel-2b",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/11/S2B_21MXR_20261121_1_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/11/S2B_21MXR_20261121_1_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/11/S2B_21MXR_20261121_1_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/11/S2B_21MXR_20261121_1_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/11/S2B_21MXR_20261121_1_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2B_21MXR_20261124_0_L2A",
+          "data": "2026-11-24",
+          "nuvem": 16.6,
+          "sem_dado": 7.2,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/11/S2B_21MXR_20261124_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/11/S2B_21MXR_20261124_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/11/S2B_21MXR_20261124_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/11/S2B_21MXR_20261124_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/11/S2B_21MXR_20261124_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2C_21MXR_20261126_0_L2A",
+          "data": "2026-11-26",
+          "nuvem": 23.3,
+          "sem_dado": 74.5,
+          "orbita": "sd4",
+          "satelite": "sentinel-2c",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/11/S2C_21MXR_20261126_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/11/S2C_21MXR_20261126_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/11/S2C_21MXR_20261126_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/11/S2C_21MXR_20261126_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XR/2026/11/S2C_21MXR_20261126_0_L2A/TCI.tif"
+          }
+        }
+      ]
+    },
+    "21MYR": {
+      "epsg": 32721,
+      "origem": [
+        699960,
+        9600040
+      ],
+      "passo": 20,
+      "antes": [
+        {
+          "id": "S2A_21MYR_20260830_0_L2A",
+          "data": "2026-08-30",
+          "nuvem": 4.7,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2a",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/8/S2A_21MYR_20260830_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/8/S2A_21MYR_20260830_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/8/S2A_21MYR_20260830_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/8/S2A_21MYR_20260830_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/8/S2A_21MYR_20260830_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2C_21MYR_20260821_0_L2A",
+          "data": "2026-08-21",
+          "nuvem": 12.3,
+          "sem_dado": 95.4,
+          "orbita": "sd5",
+          "satelite": "sentinel-2c",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/8/S2C_21MYR_20260821_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/8/S2C_21MYR_20260821_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/8/S2C_21MYR_20260821_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/8/S2C_21MYR_20260821_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/8/S2C_21MYR_20260821_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2A_21MYR_20260909_0_L2A",
+          "data": "2026-09-09",
+          "nuvem": 28.8,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2a",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/9/S2A_21MYR_20260909_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/9/S2A_21MYR_20260909_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/9/S2A_21MYR_20260909_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/9/S2A_21MYR_20260909_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/9/S2A_21MYR_20260909_0_L2A/TCI.tif"
+          }
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2B_21MYR_20261121_1_L2A",
+          "data": "2026-11-21",
+          "nuvem": 35.9,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/11/S2B_21MYR_20261121_1_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/11/S2B_21MYR_20261121_1_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/11/S2B_21MYR_20261121_1_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/11/S2B_21MYR_20261121_1_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/11/S2B_21MYR_20261121_1_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2B_21MYR_20261124_0_L2A",
+          "data": "2026-11-24",
+          "nuvem": 1,
+          "sem_dado": 96,
+          "orbita": "sd5",
+          "satelite": "sentinel-2b",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/11/S2B_21MYR_20261124_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/11/S2B_21MYR_20261124_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/11/S2B_21MYR_20261124_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/11/S2B_21MYR_20261124_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/11/S2B_21MYR_20261124_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2A_21MYR_20261128_0_L2A",
+          "data": "2026-11-28",
+          "nuvem": 47.7,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2a",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/11/S2A_21MYR_20261128_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/11/S2A_21MYR_20261128_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/11/S2A_21MYR_20261128_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/11/S2A_21MYR_20261128_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/11/S2A_21MYR_20261128_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2A_21MYR_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 0.5,
+          "sem_dado": 96.1,
+          "orbita": "sd5",
+          "satelite": "sentinel-2a",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/11/S2A_21MYR_20261121_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/11/S2A_21MYR_20261121_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/11/S2A_21MYR_20261121_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/11/S2A_21MYR_20261121_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YR/2026/11/S2A_21MYR_20261121_0_L2A/TCI.tif"
+          }
+        }
+      ]
+    },
+    "21MZR": {
+      "epsg": 32721,
+      "origem": [
+        799980,
+        9600040
+      ],
+      "passo": 20,
+      "antes": [
+        {
+          "id": "S2A_21MZR_20260820_0_L2A",
+          "data": "2026-08-20",
+          "nuvem": 12.4,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2a",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/8/S2A_21MZR_20260820_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/8/S2A_21MZR_20260820_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/8/S2A_21MZR_20260820_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/8/S2A_21MZR_20260820_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/8/S2A_21MZR_20260820_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2C_21MZR_20260828_0_L2A",
+          "data": "2026-08-28",
+          "nuvem": 16.5,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2c",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/8/S2C_21MZR_20260828_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/8/S2C_21MZR_20260828_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/8/S2C_21MZR_20260828_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/8/S2C_21MZR_20260828_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/8/S2C_21MZR_20260828_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2A_21MZR_20260830_0_L2A",
+          "data": "2026-08-30",
+          "nuvem": 28,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2a",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/8/S2A_21MZR_20260830_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/8/S2A_21MZR_20260830_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/8/S2A_21MZR_20260830_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/8/S2A_21MZR_20260830_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/8/S2A_21MZR_20260830_0_L2A/TCI.tif"
+          }
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2A_21MZR_20261128_0_L2A",
+          "data": "2026-11-28",
+          "nuvem": 50.3,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2a",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/11/S2A_21MZR_20261128_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/11/S2A_21MZR_20261128_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/11/S2A_21MZR_20261128_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/11/S2A_21MZR_20261128_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/11/S2A_21MZR_20261128_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2B_21MZR_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 60.4,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/11/S2B_21MZR_20261121_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/11/S2B_21MZR_20261121_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/11/S2B_21MZR_20261121_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/11/S2B_21MZR_20261121_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/11/S2B_21MZR_20261121_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2C_21MZR_20261116_0_L2A",
+          "data": "2026-11-16",
+          "nuvem": 63.8,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2c",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/11/S2C_21MZR_20261116_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/11/S2C_21MZR_20261116_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/11/S2C_21MZR_20261116_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/11/S2C_21MZR_20261116_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/11/S2C_21MZR_20261116_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2C_21MZR_20261126_0_L2A",
+          "data": "2026-11-26",
+          "nuvem": 69.6,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2c",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/11/S2C_21MZR_20261126_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/11/S2C_21MZR_20261126_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/11/S2C_21MZR_20261126_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/11/S2C_21MZR_20261126_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZR/2026/11/S2C_21MZR_20261126_0_L2A/TCI.tif"
+          }
+        }
+      ]
+    },
+    "21MXS": {
+      "epsg": 32721,
+      "origem": [
+        600000,
+        9700000
+      ],
+      "passo": 20,
+      "antes": [
+        {
+          "id": "S2B_21MXS_20260826_0_L2A",
+          "data": "2026-08-26",
+          "nuvem": 17.2,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/8/S2B_21MXS_20260826_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/8/S2B_21MXS_20260826_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/8/S2B_21MXS_20260826_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/8/S2B_21MXS_20260826_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/8/S2B_21MXS_20260826_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2A_21MXS_20260830_0_L2A",
+          "data": "2026-08-30",
+          "nuvem": 0.8,
+          "sem_dado": 93.8,
+          "orbita": "sd5",
+          "satelite": "sentinel-2a",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/8/S2A_21MXS_20260830_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/8/S2A_21MXS_20260830_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/8/S2A_21MXS_20260830_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/8/S2A_21MXS_20260830_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/8/S2A_21MXS_20260830_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2B_21MXS_20260905_0_L2A",
+          "data": "2026-09-05",
+          "nuvem": 18,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/9/S2B_21MXS_20260905_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/9/S2B_21MXS_20260905_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/9/S2B_21MXS_20260905_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/9/S2B_21MXS_20260905_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/9/S2B_21MXS_20260905_0_L2A/TCI.tif"
+          }
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2B_21MXS_20261124_0_L2A",
+          "data": "2026-11-24",
+          "nuvem": 4.5,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/11/S2B_21MXS_20261124_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/11/S2B_21MXS_20261124_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/11/S2B_21MXS_20261124_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/11/S2B_21MXS_20261124_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/11/S2B_21MXS_20261124_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2B_21MXS_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 2.9,
+          "sem_dado": 93.9,
+          "orbita": "sd5",
+          "satelite": "sentinel-2b",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/11/S2B_21MXS_20261121_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/11/S2B_21MXS_20261121_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/11/S2B_21MXS_20261121_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/11/S2B_21MXS_20261121_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/11/S2B_21MXS_20261121_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2A_21MXS_20261121_1_L2A",
+          "data": "2026-11-21",
+          "nuvem": 20.8,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2a",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/11/S2A_21MXS_20261121_1_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/11/S2A_21MXS_20261121_1_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/11/S2A_21MXS_20261121_1_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/11/S2A_21MXS_20261121_1_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/11/S2A_21MXS_20261121_1_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2A_21MXS_20261128_0_L2A",
+          "data": "2026-11-28",
+          "nuvem": 45.8,
+          "sem_dado": 93.5,
+          "orbita": "sd5",
+          "satelite": "sentinel-2a",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/11/S2A_21MXS_20261128_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/11/S2A_21MXS_20261128_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/11/S2A_21MXS_20261128_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/11/S2A_21MXS_20261128_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XS/2026/11/S2A_21MXS_20261128_0_L2A/TCI.tif"
+          }
+        }
+      ]
+    },
+    "21MYS": {
+      "epsg": 32721,
+      "origem": [
+        699960,
+        9700000
+      ],
+      "passo": 20,
+      "antes": [
+        {
+          "id": "S2A_21MYS_20260830_0_L2A",
+          "data": "2026-08-30",
+          "nuvem": 5.5,
+          "sem_dado": 4.8,
+          "orbita": "sd0",
+          "satelite": "sentinel-2a",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/8/S2A_21MYS_20260830_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/8/S2A_21MYS_20260830_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/8/S2A_21MYS_20260830_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/8/S2A_21MYS_20260830_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/8/S2A_21MYS_20260830_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2C_21MYS_20260831_0_L2A",
+          "data": "2026-08-31",
+          "nuvem": 22.4,
+          "sem_dado": 77.4,
+          "orbita": "sd4",
+          "satelite": "sentinel-2c",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/8/S2C_21MYS_20260831_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/8/S2C_21MYS_20260831_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/8/S2C_21MYS_20260831_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/8/S2C_21MYS_20260831_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/8/S2C_21MYS_20260831_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2B_21MYS_20260902_0_L2A",
+          "data": "2026-09-02",
+          "nuvem": 13,
+          "sem_dado": 5.2,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/9/S2B_21MYS_20260902_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/9/S2B_21MYS_20260902_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/9/S2B_21MYS_20260902_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/9/S2B_21MYS_20260902_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/9/S2B_21MYS_20260902_0_L2A/TCI.tif"
+          }
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2B_21MYS_20261121_1_L2A",
+          "data": "2026-11-21",
+          "nuvem": 14,
+          "sem_dado": 5,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/11/S2B_21MYS_20261121_1_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/11/S2B_21MYS_20261121_1_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/11/S2B_21MYS_20261121_1_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/11/S2B_21MYS_20261121_1_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/11/S2B_21MYS_20261121_1_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2B_21MYS_20261124_0_L2A",
+          "data": "2026-11-24",
+          "nuvem": 5.3,
+          "sem_dado": 77.6,
+          "orbita": "sd4",
+          "satelite": "sentinel-2b",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/11/S2B_21MYS_20261124_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/11/S2B_21MYS_20261124_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/11/S2B_21MYS_20261124_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/11/S2B_21MYS_20261124_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/11/S2B_21MYS_20261124_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2A_21MYS_20261128_0_L2A",
+          "data": "2026-11-28",
+          "nuvem": 50.5,
+          "sem_dado": 4.6,
+          "orbita": "sd0",
+          "satelite": "sentinel-2a",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/11/S2A_21MYS_20261128_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/11/S2A_21MYS_20261128_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/11/S2A_21MYS_20261128_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/11/S2A_21MYS_20261128_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/11/S2A_21MYS_20261128_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2A_21MYS_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 10.3,
+          "sem_dado": 77.7,
+          "orbita": "sd4",
+          "satelite": "sentinel-2a",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/11/S2A_21MYS_20261121_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/11/S2A_21MYS_20261121_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/11/S2A_21MYS_20261121_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/11/S2A_21MYS_20261121_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2026/11/S2A_21MYS_20261121_0_L2A/TCI.tif"
+          }
+        }
+      ]
+    },
+    "21MZS": {
+      "epsg": 32721,
+      "origem": [
+        799980,
+        9700000
+      ],
+      "passo": 20,
+      "antes": [
+        {
+          "id": "S2B_21MZS_20260902_0_L2A",
+          "data": "2026-09-02",
+          "nuvem": 10.5,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/9/S2B_21MZS_20260902_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/9/S2B_21MZS_20260902_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/9/S2B_21MZS_20260902_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/9/S2B_21MZS_20260902_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/9/S2B_21MZS_20260902_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2C_21MZS_20260907_0_L2A",
+          "data": "2026-09-07",
+          "nuvem": 34.4,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2c",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/9/S2C_21MZS_20260907_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/9/S2C_21MZS_20260907_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/9/S2C_21MZS_20260907_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/9/S2C_21MZS_20260907_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/9/S2C_21MZS_20260907_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2A_21MZS_20260830_0_L2A",
+          "data": "2026-08-30",
+          "nuvem": 36,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2a",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/8/S2A_21MZS_20260830_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/8/S2A_21MZS_20260830_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/8/S2A_21MZS_20260830_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/8/S2A_21MZS_20260830_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/8/S2A_21MZS_20260830_0_L2A/TCI.tif"
+          }
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2B_21MZS_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 38.4,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/11/S2B_21MZS_20261121_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/11/S2B_21MZS_20261121_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/11/S2B_21MZS_20261121_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/11/S2B_21MZS_20261121_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/11/S2B_21MZS_20261121_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2C_21MZS_20261116_0_L2A",
+          "data": "2026-11-16",
+          "nuvem": 41.8,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2c",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/11/S2C_21MZS_20261116_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/11/S2C_21MZS_20261116_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/11/S2C_21MZS_20261116_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/11/S2C_21MZS_20261116_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/11/S2C_21MZS_20261116_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2A_21MZS_20261128_0_L2A",
+          "data": "2026-11-28",
+          "nuvem": 68.8,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2a",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/11/S2A_21MZS_20261128_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/11/S2A_21MZS_20261128_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/11/S2A_21MZS_20261128_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/11/S2A_21MZS_20261128_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZS/2026/11/S2A_21MZS_20261128_0_L2A/TCI.tif"
+          }
+        }
+      ]
+    },
+    "21MYT": {
+      "epsg": 32721,
+      "origem": [
+        699960,
+        9800020
+      ],
+      "passo": 20,
+      "antes": [
+        {
+          "id": "S2A_21MYT_20260830_0_L2A",
+          "data": "2026-08-30",
+          "nuvem": 1.4,
+          "sem_dado": 23.9,
+          "orbita": "sd1",
+          "satelite": "sentinel-2a",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/8/S2A_21MYT_20260830_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/8/S2A_21MYT_20260830_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/8/S2A_21MYT_20260830_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/8/S2A_21MYT_20260830_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/8/S2A_21MYT_20260830_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2B_21MYT_20260826_0_L2A",
+          "data": "2026-08-26",
+          "nuvem": 2.9,
+          "sem_dado": 56.5,
+          "orbita": "sd3",
+          "satelite": "sentinel-2b",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/8/S2B_21MYT_20260826_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/8/S2B_21MYT_20260826_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/8/S2B_21MYT_20260826_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/8/S2B_21MYT_20260826_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/8/S2B_21MYT_20260826_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2A_21MYT_20260902_2_L2A",
+          "data": "2026-09-02",
+          "nuvem": 6.3,
+          "sem_dado": 83,
+          "orbita": "sd4",
+          "satelite": "sentinel-2a",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/9/S2A_21MYT_20260902_2_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/9/S2A_21MYT_20260902_2_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/9/S2A_21MYT_20260902_2_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/9/S2A_21MYT_20260902_2_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/9/S2A_21MYT_20260902_2_L2A/TCI.tif"
+          }
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2B_21MYT_20261121_1_L2A",
+          "data": "2026-11-21",
+          "nuvem": 19.2,
+          "sem_dado": 24.2,
+          "orbita": "sd1",
+          "satelite": "sentinel-2b",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/11/S2B_21MYT_20261121_1_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/11/S2B_21MYT_20261121_1_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/11/S2B_21MYT_20261121_1_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/11/S2B_21MYT_20261121_1_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/11/S2B_21MYT_20261121_1_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2B_21MYT_20261124_0_L2A",
+          "data": "2026-11-24",
+          "nuvem": 6.1,
+          "sem_dado": 57.3,
+          "orbita": "sd3",
+          "satelite": "sentinel-2b",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/11/S2B_21MYT_20261124_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/11/S2B_21MYT_20261124_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/11/S2B_21MYT_20261124_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/11/S2B_21MYT_20261124_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/11/S2B_21MYT_20261124_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2A_21MYT_20261128_0_L2A",
+          "data": "2026-11-28",
+          "nuvem": 24,
+          "sem_dado": 23.6,
+          "orbita": "sd1",
+          "satelite": "sentinel-2a",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/11/S2A_21MYT_20261128_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/11/S2A_21MYT_20261128_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/11/S2A_21MYT_20261128_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/11/S2A_21MYT_20261128_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/11/S2A_21MYT_20261128_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2A_21MYT_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 18.9,
+          "sem_dado": 57.5,
+          "orbita": "sd3",
+          "satelite": "sentinel-2a",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/11/S2A_21MYT_20261121_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/11/S2A_21MYT_20261121_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/11/S2A_21MYT_20261121_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/11/S2A_21MYT_20261121_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YT/2026/11/S2A_21MYT_20261121_0_L2A/TCI.tif"
+          }
+        }
+      ]
+    },
+    "21MZT": {
+      "epsg": 32721,
+      "origem": [
+        799980,
+        9800020
+      ],
+      "passo": 20,
+      "antes": [
+        {
+          "id": "S2A_21MZT_20260830_0_L2A",
+          "data": "2026-08-30",
+          "nuvem": 8.6,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2a",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/8/S2A_21MZT_20260830_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/8/S2A_21MZT_20260830_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/8/S2A_21MZT_20260830_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/8/S2A_21MZT_20260830_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/8/S2A_21MZT_20260830_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2B_21MZT_20260902_0_L2A",
+          "data": "2026-09-02",
+          "nuvem": 11.9,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/9/S2B_21MZT_20260902_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/9/S2B_21MZT_20260902_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/9/S2B_21MZT_20260902_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/9/S2B_21MZT_20260902_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/9/S2B_21MZT_20260902_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2C_21MZT_20260907_0_L2A",
+          "data": "2026-09-07",
+          "nuvem": 22.2,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2c",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/9/S2C_21MZT_20260907_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/9/S2C_21MZT_20260907_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/9/S2C_21MZT_20260907_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/9/S2C_21MZT_20260907_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/9/S2C_21MZT_20260907_0_L2A/TCI.tif"
+          }
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2B_21MZT_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 32.3,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/11/S2B_21MZT_20261121_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/11/S2B_21MZT_20261121_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/11/S2B_21MZT_20261121_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/11/S2B_21MZT_20261121_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/11/S2B_21MZT_20261121_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2C_21MZT_20261116_0_L2A",
+          "data": "2026-11-16",
+          "nuvem": 37.2,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2c",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/11/S2C_21MZT_20261116_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/11/S2C_21MZT_20261116_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/11/S2C_21MZT_20261116_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/11/S2C_21MZT_20261116_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/11/S2C_21MZT_20261116_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2A_21MZT_20261128_0_L2A",
+          "data": "2026-11-28",
+          "nuvem": 61.4,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2a",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/11/S2A_21MZT_20261128_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/11/S2A_21MZT_20261128_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/11/S2A_21MZT_20261128_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/11/S2A_21MZT_20261128_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/11/S2A_21MZT_20261128_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2C_21MZT_20261126_0_L2A",
+          "data": "2026-11-26",
+          "nuvem": 62.3,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2c",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/11/S2C_21MZT_20261126_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/11/S2C_21MZT_20261126_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/11/S2C_21MZT_20261126_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/11/S2C_21MZT_20261126_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/ZT/2026/11/S2C_21MZT_20261126_0_L2A/TCI.tif"
+          }
+        }
+      ]
+    },
+    "21MWR": {
+      "epsg": 32721,
+      "origem": [
+        499980,
+        9600040
+      ],
+      "passo": 20,
+      "antes": [
+        {
+          "id": "S2B_21MWR_20260826_0_L2A",
+          "data": "2026-08-26",
+          "nuvem": 6.4,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/8/S2B_21MWR_20260826_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/8/S2B_21MWR_20260826_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/8/S2B_21MWR_20260826_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/8/S2B_21MWR_20260826_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/8/S2B_21MWR_20260826_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2C_21MWR_20260831_0_L2A",
+          "data": "2026-08-31",
+          "nuvem": 9.7,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2c",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/8/S2C_21MWR_20260831_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/8/S2C_21MWR_20260831_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/8/S2C_21MWR_20260831_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/8/S2C_21MWR_20260831_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/8/S2C_21MWR_20260831_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2C_21MWR_20260821_0_L2A",
+          "data": "2026-08-21",
+          "nuvem": 13.1,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2c",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/8/S2C_21MWR_20260821_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/8/S2C_21MWR_20260821_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/8/S2C_21MWR_20260821_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/8/S2C_21MWR_20260821_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/8/S2C_21MWR_20260821_0_L2A/TCI.tif"
+          }
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2C_21MWR_20261119_0_L2A",
+          "data": "2026-11-19",
+          "nuvem": 14.4,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2c",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/11/S2C_21MWR_20261119_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/11/S2C_21MWR_20261119_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/11/S2C_21MWR_20261119_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/11/S2C_21MWR_20261119_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/11/S2C_21MWR_20261119_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2A_21MWR_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 18.5,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2a",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/11/S2A_21MWR_20261121_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/11/S2A_21MWR_20261121_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/11/S2A_21MWR_20261121_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/11/S2A_21MWR_20261121_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/11/S2A_21MWR_20261121_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2B_21MWR_20261124_0_L2A",
+          "data": "2026-11-24",
+          "nuvem": 28.7,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/11/S2B_21MWR_20261124_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/11/S2B_21MWR_20261124_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/11/S2B_21MWR_20261124_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/11/S2B_21MWR_20261124_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WR/2026/11/S2B_21MWR_20261124_0_L2A/TCI.tif"
+          }
+        }
+      ]
+    },
+    "21MWS": {
+      "epsg": 32721,
+      "origem": [
+        499980,
+        9700000
+      ],
+      "passo": 20,
+      "antes": [
+        {
+          "id": "S2C_21MWS_20260831_0_L2A",
+          "data": "2026-08-31",
+          "nuvem": 5.2,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2c",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/8/S2C_21MWS_20260831_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/8/S2C_21MWS_20260831_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/8/S2C_21MWS_20260831_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/8/S2C_21MWS_20260831_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/8/S2C_21MWS_20260831_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2B_21MWS_20260905_0_L2A",
+          "data": "2026-09-05",
+          "nuvem": 6.7,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/9/S2B_21MWS_20260905_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/9/S2B_21MWS_20260905_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/9/S2B_21MWS_20260905_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/9/S2B_21MWS_20260905_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/9/S2B_21MWS_20260905_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2B_21MWS_20260826_0_L2A",
+          "data": "2026-08-26",
+          "nuvem": 12.1,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/8/S2B_21MWS_20260826_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/8/S2B_21MWS_20260826_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/8/S2B_21MWS_20260826_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/8/S2B_21MWS_20260826_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/8/S2B_21MWS_20260826_0_L2A/TCI.tif"
+          }
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2A_21MWS_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 12.9,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2a",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/11/S2A_21MWS_20261121_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/11/S2A_21MWS_20261121_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/11/S2A_21MWS_20261121_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/11/S2A_21MWS_20261121_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/11/S2A_21MWS_20261121_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2B_21MWS_20261124_0_L2A",
+          "data": "2026-11-24",
+          "nuvem": 17.5,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/11/S2B_21MWS_20261124_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/11/S2B_21MWS_20261124_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/11/S2B_21MWS_20261124_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/11/S2B_21MWS_20261124_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/11/S2B_21MWS_20261124_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2C_21MWS_20261119_0_L2A",
+          "data": "2026-11-19",
+          "nuvem": 23.5,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2c",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/11/S2C_21MWS_20261119_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/11/S2C_21MWS_20261119_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/11/S2C_21MWS_20261119_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/11/S2C_21MWS_20261119_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WS/2026/11/S2C_21MWS_20261119_0_L2A/TCI.tif"
+          }
+        }
+      ]
+    },
+    "21MWT": {
+      "epsg": 32721,
+      "origem": [
+        499980,
+        9800020
+      ],
+      "passo": 20,
+      "antes": [
+        {
+          "id": "S2B_21MWT_20260905_0_L2A",
+          "data": "2026-09-05",
+          "nuvem": 0.8,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/9/S2B_21MWT_20260905_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/9/S2B_21MWT_20260905_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/9/S2B_21MWT_20260905_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/9/S2B_21MWT_20260905_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/9/S2B_21MWT_20260905_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2A_21MWT_20260902_1_L2A",
+          "data": "2026-09-02",
+          "nuvem": 9.4,
+          "sem_dado": 17.8,
+          "orbita": "sd1",
+          "satelite": "sentinel-2a",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/9/S2A_21MWT_20260902_1_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/9/S2A_21MWT_20260902_1_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/9/S2A_21MWT_20260902_1_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/9/S2A_21MWT_20260902_1_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/9/S2A_21MWT_20260902_1_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2A_21MWT_20260902_0_L2A",
+          "data": "2026-09-02",
+          "nuvem": 2.4,
+          "sem_dado": 64.2,
+          "orbita": "sd3",
+          "satelite": "sentinel-2a",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/9/S2A_21MWT_20260902_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/9/S2A_21MWT_20260902_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/9/S2A_21MWT_20260902_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/9/S2A_21MWT_20260902_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/9/S2A_21MWT_20260902_0_L2A/TCI.tif"
+          }
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2B_21MWT_20261124_0_L2A",
+          "data": "2026-11-24",
+          "nuvem": 5.5,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/11/S2B_21MWT_20261124_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/11/S2B_21MWT_20261124_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/11/S2B_21MWT_20261124_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/11/S2B_21MWT_20261124_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/11/S2B_21MWT_20261124_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2A_21MWT_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 27.8,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2a",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/11/S2A_21MWT_20261121_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/11/S2A_21MWT_20261121_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/11/S2A_21MWT_20261121_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/11/S2A_21MWT_20261121_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/11/S2A_21MWT_20261121_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2C_21MWT_20261119_0_L2A",
+          "data": "2026-11-19",
+          "nuvem": 49.8,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2c",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/11/S2C_21MWT_20261119_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/11/S2C_21MWT_20261119_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/11/S2C_21MWT_20261119_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/11/S2C_21MWT_20261119_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/WT/2026/11/S2C_21MWT_20261119_0_L2A/TCI.tif"
+          }
+        }
+      ]
+    },
+    "21MXT": {
+      "epsg": 32721,
+      "origem": [
+        600000,
+        9800020
+      ],
+      "passo": 20,
+      "antes": [
+        {
+          "id": "S2B_21MXT_20260905_0_L2A",
+          "data": "2026-09-05",
+          "nuvem": 1.3,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/9/S2B_21MXT_20260905_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/9/S2B_21MXT_20260905_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/9/S2B_21MXT_20260905_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/9/S2B_21MXT_20260905_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/9/S2B_21MXT_20260905_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2A_21MXT_20260902_0_L2A",
+          "data": "2026-09-02",
+          "nuvem": 4.7,
+          "sem_dado": 43.7,
+          "orbita": "sd2",
+          "satelite": "sentinel-2a",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/9/S2A_21MXT_20260902_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/9/S2A_21MXT_20260902_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/9/S2A_21MXT_20260902_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/9/S2A_21MXT_20260902_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/9/S2A_21MXT_20260902_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2B_21MXT_20260826_0_L2A",
+          "data": "2026-08-26",
+          "nuvem": 5.2,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.12",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/8/S2B_21MXT_20260826_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/8/S2B_21MXT_20260826_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/8/S2B_21MXT_20260826_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/8/S2B_21MXT_20260826_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/8/S2B_21MXT_20260826_0_L2A/TCI.tif"
+          }
+        }
+      ],
+      "depois": [
+        {
+          "id": "S2B_21MXT_20261124_0_L2A",
+          "data": "2026-11-24",
+          "nuvem": 5.6,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2b",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/11/S2B_21MXT_20261124_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/11/S2B_21MXT_20261124_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/11/S2B_21MXT_20261124_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/11/S2B_21MXT_20261124_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/11/S2B_21MXT_20261124_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2A_21MXT_20261121_0_L2A",
+          "data": "2026-11-21",
+          "nuvem": 19,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2a",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/11/S2A_21MXT_20261121_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/11/S2A_21MXT_20261121_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/11/S2A_21MXT_20261121_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/11/S2A_21MXT_20261121_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/11/S2A_21MXT_20261121_0_L2A/TCI.tif"
+          }
+        },
+        {
+          "id": "S2C_21MXT_20261119_0_L2A",
+          "data": "2026-11-19",
+          "nuvem": 31.1,
+          "sem_dado": 0,
+          "orbita": "sd0",
+          "satelite": "sentinel-2c",
+          "versao": "05.13",
+          "deslocamento_ja_aplicado": true,
+          "bandas": {
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/11/S2C_21MXT_20261119_0_L2A/B8A.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/11/S2C_21MXT_20261119_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/11/S2C_21MXT_20261119_0_L2A/SCL.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/11/S2C_21MXT_20261119_0_L2A/B04.tif",
+            "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/XT/2026/11/S2C_21MXT_20261119_0_L2A/TCI.tif"
+          }
+        }
+      ]
+    }
+  }
+}
