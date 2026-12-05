@@ -213,7 +213,13 @@ export async function queimadaNaArea(geom) {
   const tela = document.createElement('canvas'); tela.width = tela.height = 256;
   const ctx = tela.getContext('2d', { willReadFrequently: true });
   const r = { queimada_ha: 0, sem_dado_ha: 0, na_grade_ha: 0, periodo: res.periodo };
-  const ladrilho = (tx, ty) => new Promise((ok, falha) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => falha(new Error('ladrilho do índice não carregou')); im.src = `${estado.base}/queimada/mascara/${z}/${tx}/${ty}.png`; });
+  // um ladrilho que falha é pedido mais uma vez antes de a conta ser dada como indisponível
+  const ladrilho = (tx, ty, vez = 0) => new Promise((ok, falha) => {
+    const im = new Image();
+    im.onload = () => ok(im);
+    im.onerror = () => (vez ? falha(new Error('ladrilho do índice não carregou')) : setTimeout(() => ladrilho(tx, ty, 1).then(ok, falha), 500));
+    im.src = `${estado.base}/queimada/mascara/${z}/${tx}/${ty}.png${vez ? '?de-novo' : ''}`;
+  });
   const pedidos = [];
   for (let ty = ty0; ty <= ty1; ty++) {
     for (let tx = tx0; tx <= tx1; tx++) {
@@ -235,7 +241,9 @@ export async function queimadaNaArea(geom) {
         linhas.push(trechos);
       }
       if (linhas.every((t) => !t.length)) continue;
-      pedidos.push({ ty, linhas, imagem: ladrilho(tx, ty) }); // os ladrilhos são pedidos todos de uma vez
+      const imagem = ladrilho(tx, ty); // os ladrilhos são pedidos todos de uma vez
+      imagem.catch(() => {});          // a falha é tratada abaixo, quando chega a vez deste ladrilho
+      pedidos.push({ ty, linhas, imagem });
     }
   }
   for (const { ty, linhas, imagem } of pedidos) {
