@@ -32,7 +32,7 @@
     },
     "embargos": {
       "estado": "ok",
-      "coletado_em": "2026-12-05T03:00:45Z",
+      "coletado_em": "2026-12-05T04:03:11Z",
       "dado_mais_recente": "2026-12-03T12:51:55Z",
       "contagem": {
         "total": 1325,
@@ -59,16 +59,16 @@
     },
     "focos": {
       "estado": "ok",
-      "coletado_em": "2026-12-05T03:00:53Z",
-      "dado_mais_recente": "2026-12-05T00:50:00Z",
+      "coletado_em": "2026-12-05T04:03:17Z",
+      "dado_mais_recente": "2026-12-05T02:20:00Z",
       "janela": {
-        "desde": "2026-10-06T03:00:45Z",
+        "desde": "2026-10-06T04:03:11Z",
         "dias": 60
       },
       "contagem": {
-        "polares_na_janela": 136967,
+        "polares_na_janela": 136983,
         "referencia_na_janela": 4652,
-        "geoestacionarios_recentes": 838
+        "geoestacionarios_recentes": 741
       },
       "satelites": [
         "AQUA_M-M",
@@ -95,7 +95,7 @@
     },
     "deter": {
       "estado": "ok",
-      "coletado_em": "2026-12-05T03:00:57Z",
+      "coletado_em": "2026-12-05T04:03:21Z",
       "dado_mais_recente": "2026-11-25",
       "base_atualizada_em": "2026-11-27",
       "desde": "2026-08-01",
@@ -114,7 +114,7 @@
     },
     "desembargos": {
       "estado": "ok",
-      "coletado_em": "2026-12-05T03:01:10Z",
+      "coletado_em": "2026-12-05T04:03:32Z",
       "dado_mais_recente": "2026-12-04T03:57:11Z",
       "contagem": {
         "termos_na_camada": 1325,
@@ -152,7 +152,7 @@
     },
     "vigilancia": {
       "estado": "ok",
-      "coletado_em": "2026-12-05T03:01:12Z",
+      "coletado_em": "2026-12-05T04:03:39Z",
       "contagem": {
         "com_poligono": 986,
         "com_foco": 364,
@@ -229,18 +229,18 @@
     },
     "reincidencia": {
       "estado": "ok",
-      "coletado_em": "2026-12-05T03:01:12Z",
-      "dado_mais_recente": "2026-12-05T00:50:00Z",
+      "coletado_em": "2026-12-05T04:03:39Z",
+      "dado_mais_recente": "2026-12-05T02:20:00Z",
       "contagem": {
-        "celulas_com_foco": 12735,
+        "celulas_com_foco": 12741,
         "celulas_com_reincidencia": 4654,
         "contam": 2023,
-        "focos_na_janela": 136967
+        "focos_na_janela": 136983
       },
       "celula_km": 1,
       "intervalo_min_dias": 3,
       "janela": {
-        "desde": "2026-10-06T03:00:45Z",
+        "desde": "2026-10-06T04:03:11Z",
         "dias": 60
       },
       "fonte": "INPE, Programa Queimadas (focos de calor)",
@@ -270,7 +270,25 @@
         "funai/tis_pontos.geojson",
         "funai/aldeias_pontos.geojson"
       ]
+    },
+    "previsao": {
+      "estado": "ok",
+      "coletado_em": "2026-12-05T04:03:35Z",
+      "dado_mais_recente": "2026-12-05T01:17:19Z",
+      "contagem": {
+        "pontos": 7,
+        "chamadas": 7,
+        "novas": 7,
+        "sem_mudanca": 0,
+        "dentro_do_prazo": 0
+      },
+      "fonte": "MET Norway, Locationforecast 2.0 (previsão do Instituto Meteorológico da Noruega)",
+      "endereco": "https://api.met.no/weatherapi/locationforecast/2.0/compact",
+      "licenca": "CC BY 4.0 e NLOD 2.0",
+      "arquivos": [
+        "previsao.json"
+      ]
     }
   },
-  "gerado_em": "2026-12-05T03:41:00Z"
+  "gerado_em": "2026-12-05T04:03:39Z"
 }
