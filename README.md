@@ -4,6 +4,8 @@ Painel geoespacial de monitoramento com dados públicos reais. Recorte desta ver
 
 Página estática: HTML, CSS e JavaScript em módulos, sem servidor de aplicação. Os dados são coletados por scripts e gravados em `dados/`.
 
+Cada camada mostra na tela a fonte e a data do dado mais recente. O botão "?" de cada camada abre a explicação em três blocos: o que é real, o que é simulação e o que falta para ser real.
+
 ## O que é real
 
 - **Embargos do Ibama**, com número do termo, data, tipo de área e polígono. A página abre só com os termos vigentes lavrados desde 01/10/2026; os anteriores entram por botões de período, em cinza, com a data real.
@@ -13,21 +15,15 @@ Página estática: HTML, CSS e JavaScript em módulos, sem servidor de aplicaç�
 - **Alertas DETER do INPE**, desde 01/08/2026.
 - **Reincidência de focos**: células de cerca de 1 km que tiveram foco, ficaram pelo menos 3 dias sem nenhum e voltaram a ter, nos 60 dias da janela. Mostra as datas de cada sequência. Sem dado de combate, não distingue fogo que voltou de fogo que o satélite não viu.
 - **Imagens Sentinel-2** (Copernicus) de antes e de depois do fogo, em cor natural e em falsa cor, com comparador de arrastar. A imagem de antes é o fundo do mapa.
-- **Limites**: municípios (IBGE), APA Alter do Chão (CNUC/MMA), PAE Lago Grande e PA Moju I e II (Incra), Flona do Tapajós (ICMBio), terras indígenas (Funai).
-- **Área inserida por quem usa a página**: desenhada no mapa, colada como coordenadas ou carregada de arquivo GeoJSON ou KML. Recebe o mesmo cruzamento com focos e alertas. A área em si não é dado oficial: fica rotulada no mapa como inserida pelo usuário, não é salva e não entra nos indicadores.
-
-Cada camada mostra na tela a fonte e a data do dado mais recente. O botão "?" de cada camada abre a explicação em três blocos: o que é real, o que é simulação e o que falta para ser real.
-- **Terras indígenas, áreas em estudo e aldeias** da Funai, consultadas ao vivo pelo navegador a cada abertura, com cópia datada para quando a consulta falha (o rótulo diz qual das duas vale). Para cada uma, a distância até o foco de calor mais próximo. Área em estudo aparece como ponto, sem limite desenhado. A coordenada das aldeias aparece arredondada.
+- **Terras indígenas, áreas em estudo e aldeias** da Funai, consultadas ao vivo pelo navegador a cada abertura, com cópia datada para quando a consulta falha (o rótulo diz qual das duas vale). Para cada uma, a distância até o foco de calor mais próximo. Área em estudo aparece como ponto, sem limite desenhado.
+- **Limites**: municípios (IBGE), APA Alter do Chão (CNUC/MMA), PAE Lago Grande e PA Moju I e II (Incra), Flona do Tapajós (ICMBio).
+- **Área inserida por quem usa a página**: desenhada no mapa, colada como coordenadas ou carregada de arquivo GeoJSON ou KML. Recebe o mesmo cruzamento com focos, alertas e índice de queimada. A área em si não é dado oficial: fica rotulada no mapa como inserida pelo usuário, não é salva e não entra nos indicadores.
 
 ## O que é cálculo desta página sobre dado real
 
-- **Índice espectral de queimada** (dNBR), calculado das bandas B8A e B12 do Sentinel-2. Conta como queimado o pixel com dNBR de 0,27 ou mais, válido nas duas datas e com foco de calor do INPE a até 1 km entre as duas datas. As faixas são as propostas pelo USGS, na tabela publicada pela UN-SPIDER. Não é produto oficial de área queimada, e não foi validado em campo.
+- **Índice espectral de queimada** (dNBR), calculado das bandas B8A e B12 do Sentinel-2. Conta como queimado o pixel com dNBR de 0,27 ou mais, válido nas duas datas, classificado como vegetação na imagem de antes e com foco de calor do INPE a até 1 km entre as duas datas. As faixas são as propostas pelo USGS, na tabela publicada pela UN-SPIDER. Não é produto oficial de área queimada, e não foi validado em campo.
 - **Cobertura do embargo**: a área que o índice classificou como queimada, separada em dentro de polígono embargado antes das imagens, dentro de polígono embargado depois, e fora de polígono embargado. Descreve onde o índice marcou queimada; não diz quem queimou nem se houve descumprimento.
 - **Boletim por área crítica**, na tela e em PDF: texto de modelo fixo preenchido com as contagens da coleta, cada bloco com fonte e data, mapa esquemático e SHA-256 do conteúdo. O hash identifica o conteúdo; não é assinatura digital.
-
-## Perfis
-
-Quatro perfis, cada um com a sua visão: Associação indígena, Brigada territorial, Sala de situação e Visualização pública. A visão pública traz só as contagens por área. A aba Governança mostra o que cada perfil vê e a trilha das ações da sessão.
 
 ## O que é simulação
 
@@ -37,6 +33,32 @@ Quatro perfis, cada um com a sua visão: Associação indígena, Brigada territo
 ## O que não é dado oficial
 
 - **Chapadão na PA-370**: não há limite oficial publicado. A página desenha uma faixa de 10 km para cada lado do traçado real da rodovia e a rotula como faixa de referência.
+
+## Perfis
+
+Quatro perfis, cada um com a sua visão: Associação indígena, Brigada territorial, Sala de situação e Visualização pública. A visão pública traz só as contagens por área. A coordenada das aldeias aparece completa, arredondada ou não aparece, conforme o perfil. A aba Governança mostra o que cada perfil vê e a trilha das ações da sessão.
+
+## Limitações conhecidas
+
+- **Nuvem.** O índice de queimada só existe onde as duas datas de imagem têm dado válido. O cinza no mapa marca onde não há. Não foi usada imagem posterior a 28/11/2026: as seguintes estavam cobertas.
+- **Funai.** O servidor da Funai não envia a cadeia completa do certificado. Navegadores que não a completam sozinhos recusam a conexão, e a página mostra a cópia datada, dizendo isso.
+- **Reincidência.** Dias sem foco podem ser céu encoberto ou horário sem passagem de satélite.
+- **Focos.** Um foco indica calor detectado por satélite, com incerteza de posição do tamanho do pixel (375 m a 1 km).
+- **Licenças não localizadas.** Para algumas fontes públicas a licença não foi encontrada nas páginas consultadas; estão marcadas em [FONTES.md](FONTES.md).
+
+## Estrutura
+
+```
+index.html                  página
+assets/js/nucleo/           estado, carga de dados, geometria, catálogo de camadas, janelas
+assets/js/mapa/             mapa e painel de camadas
+assets/js/funcoes/          uma função da página por arquivo
+assets/vendor/              bibliotecas em cópia local, com as licenças
+recortes/                   configuração de cada recorte
+dados/<recorte>/            tudo que a coleta grava; manifesto.json diz fonte, data e estado de cada camada
+coleta/                     scripts de coleta (Node)
+.github/workflows/          rotina de coleta
+```
 
 ## Como abrir
 
@@ -56,11 +78,12 @@ Requer Node 22 ou mais novo.
 cd coleta
 npm ci
 node limites.mjs      # limites e contexto do mapa; roda sob comando (usa o programa unzip)
-node coletar.mjs      # embargos, focos, alertas, situação dos embargos, cruzamentos e indicadores (a previsão do tempo só é coletada no GitHub Actions)
+node coletar.mjs      # embargos, focos, alertas, situação dos embargos, cruzamentos e indicadores
 node queimada.mjs     # imagens Sentinel-2 e índice de queimada; roda sob comando, leva cerca de meia hora
+node funai.mjs        # registra a cópia datada da Funai que está em dados/<recorte>/funai/
 ```
 
-A coleta também roda no GitHub Actions, sob comando (`.github/workflows/coleta.yml`), e grava os dados no repositório. Se uma fonte falha, as outras seguem; a página mostra os dados da última coleta boa e avisa da falha.
+A coleta também roda no GitHub Actions, sob comando (`.github/workflows/coleta.yml`), e grava os dados no repositório. A previsão de vento e umidade só é coletada lá. Se uma fonte falha, as outras seguem; a página mostra os dados da última coleta boa e avisa da falha.
 
 ## Outro recorte
 

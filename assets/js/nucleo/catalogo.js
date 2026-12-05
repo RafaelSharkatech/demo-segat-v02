@@ -213,7 +213,7 @@ export const CAMADAS = {
     ],
     simulacao: () => [
       'A área desenhada. É uma elipse calculada só com vento e umidade: não considera tipo de vegetação, relevo, rios ou estradas que barrem o fogo, e parte de um ponto, não do contorno real do fogo.',
-      'O vento e a umidade de uma única hora são aplicados às 24 e às 48 horas simuladas, sem variação ao longo do dia. A taxa de avanço sai de uma fórmula simples desta página, não de um modelo de propagação validado. A simulação mostra como os dados se encadeiam; não serve para orientar decisão em campo.',
+      'O vento e a umidade de uma só hora são aplicados às 24 e às 48 horas simuladas, sem variação ao longo do dia. A taxa de avanço sai de uma fórmula simples desta página, não de um modelo de propagação validado. A simulação mostra como os dados se encadeiam; não serve para orientar decisão em campo.',
     ],
     falta: () => ['Modelo de propagação com combustível, relevo e validação contra incêndios passados.'],
   },
