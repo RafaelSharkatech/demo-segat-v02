@@ -18,6 +18,19 @@
     "reincidencia": { "celula_km": 1, "intervalo_min_dias": 3 }
   },
   "deter": { "desde": "2026-08-01", "sobreposicao_minima_ha": 0.5 },
+  "previsao": {
+    "horas": 72,
+    "pontos": [
+      { "nome": "Chapadão (PA-370)", "lat": -2.78, "lon": -54.39 },
+      { "nome": "APA Alter do Chão", "lat": -2.49, "lon": -54.94 },
+      { "nome": "PAE Lago Grande", "lat": -2.37, "lon": -55.31 },
+      { "nome": "PAs Moju I e II", "lat": -3.37, "lon": -54.54 },
+      { "nome": "Flona do Tapajós e TIs", "lat": -3.47, "lon": -55.14 },
+      { "nome": "Sede de Santarém", "lat": -2.44, "lon": -54.73 },
+      { "nome": "Sede de Mojuí dos Campos", "lat": -2.68, "lon": -54.64 }
+    ]
+  },
+  "simulacao": { "agrupamento_km": 1.5, "focos_horas": 48 },
   "queimada": {
     "antes": { "de": "2026-08-18", "ate": "2026-09-09" },
     "depois": { "de": "2026-11-16", "ate": "2026-11-28" },

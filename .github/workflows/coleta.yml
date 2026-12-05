@@ -26,7 +26,7 @@ jobs:
       - name: Instalar bibliotecas da coleta
         working-directory: coleta
         run: npm ci --no-audit --no-fund
-      - name: Coletar embargos, focos e alertas
+      - name: Coletar embargos, focos, alertas e previsão
         working-directory: coleta
         run: node coletar.mjs
       - name: Gravar os dados no repositório
