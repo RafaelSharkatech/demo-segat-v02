@@ -50,6 +50,7 @@ async function comecar() {
     document.getElementById('pillDados').className = 'pill err';
     document.getElementById('geralSub').textContent = `Não foi possível carregar os dados do recorte: ${e.message}`;
     registrar('SISTEMA', `falha ao carregar o recorte: ${e.message}`, 'err');
+    document.body.dataset.estado = 'sem-dados';
     return;
   }
 
@@ -85,6 +86,7 @@ async function comecar() {
   const falhas = Object.entries(manifesto.camadas).filter(([, c]) => c.estado === 'falhou').map(([id]) => CAMADAS[id]?.nome || id);
   if (falhas.length) avisar('Coleta com falha', `Fontes que falharam na última coleta: ${falhas.join(', ')}. A tela mostra os dados da coleta anterior.`, 'err', 12000);
   setTimeout(() => mapa.invalidateSize(), 60);
+  document.body.dataset.estado = 'pronto'; // todas as partes foram montadas (com ou sem falha de alguma)
 }
 
 comecar().catch((e) => {
