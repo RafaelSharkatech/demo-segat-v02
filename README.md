@@ -11,18 +11,19 @@ Página estática: HTML, CSS e JavaScript em módulos, sem servidor de aplicaç�
 - **Vigilância de embargo**: para cada polígono embargado, os focos de calor dentro dele em dia posterior ao do embargo e os alertas DETER posteriores que o cruzam, com a área de sobreposição.
 - **Focos de calor do INPE**, janela de 60 dias, com o satélite de referência separado dos demais.
 - **Alertas DETER do INPE**, desde 01/08/2026.
+- **Imagens Sentinel-2** (Copernicus) de antes e de depois do fogo, em cor natural e em falsa cor, com comparador de arrastar. A imagem de antes é o fundo do mapa.
 - **Limites**: municípios (IBGE), APA Alter do Chão (CNUC/MMA), PAE Lago Grande e PA Moju I e II (Incra), Flona do Tapajós (ICMBio), terras indígenas (Funai).
 - **Área inserida por quem usa a página**: desenhada no mapa, colada como coordenadas ou carregada de arquivo GeoJSON ou KML. Recebe o mesmo cruzamento com focos e alertas. A área em si não é dado oficial: fica rotulada no mapa como inserida pelo usuário, não é salva e não entra nos indicadores.
 
 Cada camada mostra na tela a fonte e a data do dado mais recente. O botão "?" de cada camada abre a explicação em três blocos: o que é real, o que é simulação e o que falta para ser real.
 
+## O que é cálculo desta página sobre dado real
+
+- **Índice espectral de queimada** (dNBR), calculado das bandas B8A e B12 do Sentinel-2. Conta como queimado o pixel com dNBR de 0,27 ou mais, válido nas duas datas e com foco de calor do INPE a até 1 km entre as duas datas. As faixas são as propostas pelo USGS, na tabela publicada pela UN-SPIDER. Não é produto oficial de área queimada, e não foi validado em campo.
+
 ## O que não é dado oficial
 
 - **Chapadão na PA-370**: não há limite oficial publicado. A página desenha uma faixa de 10 km para cada lado do traçado real da rodovia e a rotula como faixa de referência.
-
-## O que ainda não está nesta versão
-
-- Índice de queimada em imagem Sentinel-2 e imagem de fundo.
 
 ## Como abrir
 
@@ -43,6 +44,7 @@ cd coleta
 npm ci
 node limites.mjs      # limites e contexto do mapa; roda sob comando (usa o programa unzip)
 node coletar.mjs      # embargos, focos, alertas, situação dos embargos, cruzamentos e indicadores
+node queimada.mjs     # imagens Sentinel-2 e índice de queimada; roda sob comando, leva cerca de meia hora
 ```
 
 A coleta também roda no GitHub Actions, sob comando (`.github/workflows/coleta.yml`), e grava os dados no repositório. Se uma fonte falha, as outras seguem; a página mostra os dados da última coleta boa e avisa da falha.
