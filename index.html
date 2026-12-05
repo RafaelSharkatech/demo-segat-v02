@@ -24,6 +24,7 @@
       <button class="active" data-tab="geral" type="button">Visão geral</button>
       <button data-tab="embargos" type="button">Embargos</button>
       <button data-tab="fogo" type="button">Fogo e alertas</button>
+      <button data-tab="queimada" type="button">Queimada</button>
     </nav>
 
     <section class="tab active" id="tab-geral">
@@ -120,6 +121,33 @@
         <table id="deterClasses"></table>
         <div class="list" id="deterLista"></div>
         <div class="muted" id="deterNota"></div>
+      </div>
+    </section>
+    <section class="tab" id="tab-queimada">
+      <h2>Índice espectral de queimada</h2>
+      <div class="sub" id="qmPeriodo"></div>
+      <div class="card" id="qmImagens">
+        <h3>Imagem no mapa</h3>
+        <div class="chips" id="qmModos"></div>
+        <div class="chips" id="qmComposicoes"></div>
+        <div class="muted sem-margem" id="qmImagemTexto"></div>
+        <div class="muted sem-margem">Em "Comparar", arraste a barra sobre o mapa: antes à esquerda, depois à direita. A falsa cor atravessa melhor a fumaça e mostra a cicatriz de queimada em tons de vermelho escuro.</div>
+      </div>
+      <div class="card" id="qmIndice">
+        <h3>Índice no recorte</h3>
+        <label class="marcar"><input type="checkbox" id="qmLigar"> mostrar o índice no mapa</label>
+        <dl class="kv" id="qmNumeros"></dl>
+        <div class="muted" id="qmRegra"></div>
+        <div class="muted" id="qmDeter"></div>
+      </div>
+      <div class="card" id="qmPorUnidade">
+        <h3>Por área crítica e município</h3>
+        <table id="qmUnidades"></table>
+        <div class="muted">"Da área válida": parte da área com dado válido nas duas datas que foi classificada como queimada. "Sem dado": parte da unidade em que o índice não pôde ser calculado.</div>
+      </div>
+      <div class="card" id="qmFontes">
+        <h3>Cenas usadas</h3>
+        <details id="qmCenas"></details>
       </div>
     </section>
   </aside>

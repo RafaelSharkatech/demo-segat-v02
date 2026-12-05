@@ -2,9 +2,12 @@
 // O rótulo visível no mapa, a janela de explicação e a janela de fontes saem daqui e do manifesto da coleta.
 
 import { camadaDoManifesto, estado } from './dados.js';
-import { dia, ha_tempo, horasDesde, num, quando, quandoCurto } from './formato.js';
+import { dia, diaCurto, ha_tempo, horasDesde, num, quando, quandoCurto } from './formato.js';
 
 const HORAS_DADO_VELHO = 24;
+
+/** Intervalo de datas curto: "30/08 a 09/09". */
+export const intervalo = (par) => (par ? (par[0] === par[1] ? diaCurto(par[0]) : `${diaCurto(par[0])} a ${diaCurto(par[1])}`) : '—');
 
 const nomesDosMunicipios = () => {
   const n = estado.cfg.municipios.map((m) => m.nome);
@@ -98,6 +101,40 @@ export const CAMADAS = {
     falta: () => ['Confirmação em campo de que o foco dentro do polígono é descumprimento do embargo: o foco indica calor detectado por satélite, com incerteza de posição do tamanho do pixel.'],
   },
 
+  imagem: {
+    nome: 'Imagem de satélite',
+    fonteCurta: 'Sentinel-2 (Copernicus)',
+    // imagem gerada sob comando, com data própria: o rótulo mostra as datas das cenas, e não a idade da coleta
+    textoData: (m) => `cenas de ${intervalo(m.periodo?.antes)} e de ${intervalo(m.periodo?.depois)}`,
+    real: (m) => [
+      'Imagens do satélite Sentinel-2, do programa Copernicus (ESA), nível L2A, lidas no catálogo Earth Search.',
+      `"Antes": cenas de ${dia(m.periodo.antes[0])} a ${dia(m.periodo.antes[1])}. "Depois": cenas de ${dia(m.periodo.depois[0])} a ${dia(m.periodo.depois[1])}. A lista das cenas, com identificador e data, está na aba Queimada.`,
+      'Cada ponto da imagem vem da primeira cena sem nuvem naquele ponto. Onde nenhuma cena estava limpa, fica a melhor disponível, com nuvem ou fumaça.',
+      'Cor natural: composição pronta do Copernicus, com uma curva fixa de brilho para clarear a floresta. Falsa cor: infravermelho de ondas curtas (B12), infravermelho próximo (B8A) e vermelho (B04); atravessa melhor a fumaça e destaca a cicatriz de queimada.',
+      'Na tela a imagem tem cerca de 38 m por pixel. O dado original tem 10 m e 20 m.',
+      `Não foi usada imagem posterior a ${dia(m.periodo.depois[1])}: as cenas seguintes disponíveis estavam cobertas de nuvem.`,
+    ],
+  },
+
+  queimada: {
+    nome: 'Índice de queimada',
+    fonteCurta: 'Sentinel-2 e focos do INPE',
+    textoData: (m) => `índice calculado nesta página · imagens de ${intervalo([m.periodo?.antes?.[0], m.periodo?.depois?.[1]])}`,
+    real: (m) => {
+      const q = estado.cfg.queimada;
+      return [
+        'Índice espectral de queimada (dNBR): diferença entre o índice NBR de antes e de depois do fogo, com NBR = (B8A − B12) / (B8A + B12), nas bandas de 20 m do Sentinel-2.',
+        `Imagens de antes: ${dia(m.periodo.antes[0])} a ${dia(m.periodo.antes[1])}. De depois: ${dia(m.periodo.depois[0])} a ${dia(m.periodo.depois[1])}.`,
+        `Um pixel conta como queimado quando: o dNBR é de ${String(q.classes_dnbr[0]).replace('.', ',')} ou mais; o pixel é válido nas duas datas (sem nuvem, sombra de nuvem ou faixa sem imagem);${q.exigir_vegetacao_antes ? ' era vegetação na imagem de antes, pela máscara de cena do próprio Sentinel-2;' : ''} e há foco de calor do INPE, de satélite de órbita polar, a até ${q.raio_foco_km} km, entre as duas datas.`,
+        'As duas últimas condições existem porque colheita, preparo de solo e corte raso também derrubam o índice. O que tem índice alto sem foco próximo, ou em solo que já estava exposto, é informado à parte e não entra na área queimada.',
+        `As faixas (${q.classes_dnbr.map((v) => String(v).replace('.', ',')).join('; ')}) são as classes de dNBR propostas pelo USGS, na tabela publicada pela UN-SPIDER: moderada-baixa, moderada-alta e alta. A faixa "baixa" (0,10 a 0,27) fica fora.`,
+        'Água na imagem de antes fica fora do índice. O cinza no mapa marca onde não houve dado válido nas duas datas.',
+        'O índice é uma conta desta página sobre dado real. Não é produto oficial de área queimada de nenhum órgão.',
+      ];
+    },
+    falta: () => ['Validação do índice contra verificação em campo ou contra produto de área queimada de referência; as faixas do USGS não foram calibradas para a vegetação do recorte.'],
+  },
+
   // Área desenhada ou carregada por quem usa a página. Não vem de fonte nenhuma: o rótulo é fixo e não passa pelo manifesto.
   inseridas: {
     nome: 'Áreas inseridas nesta sessão',
@@ -131,11 +168,11 @@ export function rotulo(id) {
   if (def?.rotuloFixo) return def.rotuloFixo;
   const m = camadaDoManifesto(id);
   if (!m) return { classe: 'falha', texto: 'indisponível · sem registro de coleta' };
-  const atualizado = m.dado_mais_recente ? `até ${quandoCurto(m.dado_mais_recente)}` : `lido em ${quandoCurto(m.coletado_em).slice(0, 5)}`;
+  const atualizado = def.textoData ? def.textoData(m) : m.dado_mais_recente ? `até ${quandoCurto(m.dado_mais_recente)}` : `lido em ${quandoCurto(m.coletado_em).slice(0, 5)}`;
   if (m.estado === 'falhou') {
     return { classe: 'falha', texto: `dado real · ${def.fonteCurta} · ${atualizado} · a coleta de ${quandoCurto(m.falha_em)} falhou` };
   }
-  const velho = m.dado_mais_recente !== undefined && horasDesde(m.coletado_em) > HORAS_DADO_VELHO;
+  const velho = !def.textoData && m.dado_mais_recente !== undefined && horasDesde(m.coletado_em) > HORAS_DADO_VELHO;
   return {
     classe: velho ? 'aviso' : 'real',
     texto: `dado real · ${def.fonteCurta} · ${atualizado}${velho ? ` · coletado ${ha_tempo(m.coletado_em)}` : ''}`,

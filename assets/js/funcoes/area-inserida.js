@@ -4,7 +4,7 @@
 
 import { arquivo, camadaDoManifesto, estado } from '../nucleo/dados.js';
 import { dia, esc, ha, num, quandoCurto } from '../nucleo/formato.js';
-import { anelSeCruza, areaHa, caixaDe, caixasCruzam, geometriasCruzam, poligonosDe, pontoEmPoligono, pontoNaCaixa, pontoRepresentativo } from '../nucleo/geometria.js';
+import { anelSeCruza, areaHa, caixaDe, caixasCruzam, geometriasCruzam, haDoPixelDoMapa, poligonosDe, pontoEmPoligono, pontoNaCaixa, pontoRepresentativo } from '../nucleo/geometria.js';
 import { avisar, registrar } from '../nucleo/registro.js';
 import { FOLGA, adicionarCamada, camadaPorId, desenharPainel, ligar, mapa, telaVetores } from '../mapa/mapa.js';
 import { mostrarJanelaInteira } from './fogo.js';
@@ -12,6 +12,7 @@ import { mostrarJanelaInteira } from './fogo.js';
 const L = window.L;
 const COR = '#C9A7FF';
 const ROTULO = 'inserido pelo usuário nesta sessão · não é termo de embargo do Ibama';
+const MAX_LADRILHOS_INDICE = 120;
 const MAX_AREAS = 10, MAX_VERTICES = 20000, MAX_ARQUIVO = 5 * 1024 * 1024, MAX_VERTICES_TESTE_BORDA = 2000;
 const DIA_MS = 86400e3, FUSO_MS = 3 * 3600e3;
 
@@ -188,6 +189,71 @@ export async function cruzar(geom, data) {
   return { f: n, uf: ultimo, d, focosDesde: new Date(desde - FUSO_MS).toISOString().slice(0, 10), deterDesde: md?.desde || cfg.deter.desde };
 }
 
+/**
+ * Área classificada como queimada dentro da geometria, lida dos ladrilhos do índice no último nível de zoom.
+ * A transparência de cada pixel do ladrilho guarda a classe: 235, 240 e 245 são as três faixas de queimada; 110 é "sem dado válido".
+ * Devolve null se o índice não existe, { grande } se a área pede ladrilhos demais, ou as áreas em hectares.
+ */
+export async function queimadaNaArea(geom) {
+  const res = await arquivo('queimada/resumo.json').catch(() => null);
+  if (!res) return null;
+  const z = res.ladrilhos.mascara.zoom[1], N = 256 * 2 ** z, lim = res.limites_dos_ladrilhos;
+  const X = (lon) => ((lon + 180) / 360) * N;
+  const Y = (lat) => { const s = Math.sin((lat * Math.PI) / 180); return (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * N; };
+  const latDe = (y) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / N))) * 180) / Math.PI;
+  const cx = caixaDe(geom);
+  const o = Math.max(cx[0], lim.oeste), l = Math.min(cx[2], lim.leste), s = Math.max(cx[1], lim.sul), n = Math.min(cx[3], lim.norte);
+  if (o >= l || s >= n) return { queimada_ha: 0, sem_dado_ha: 0, na_grade_ha: 0 };
+  const tx0 = Math.floor(X(o) / 256), tx1 = Math.floor(X(l) / 256), ty0 = Math.floor(Y(n) / 256), ty1 = Math.floor(Y(s) / 256);
+  const total = (tx1 - tx0 + 1) * (ty1 - ty0 + 1);
+  if (total > MAX_LADRILHOS_INDICE) return { grande: true, ladrilhos: total };
+  // pixels cujo centro cai na caixa do recorte
+  const px0 = Math.ceil(X(lim.oeste) - 0.5), px1 = Math.floor(X(lim.leste) - 0.5), py0 = Math.ceil(Y(lim.norte) - 0.5), py1 = Math.floor(Y(lim.sul) - 0.5);
+  const aneis = poligonosDe(geom).map((pl) => pl.map((anel) => anel.map((p) => [X(p[0]), Y(p[1])])));
+  const tela = document.createElement('canvas'); tela.width = tela.height = 256;
+  const ctx = tela.getContext('2d', { willReadFrequently: true });
+  const r = { queimada_ha: 0, sem_dado_ha: 0, na_grade_ha: 0, periodo: res.periodo };
+  const ladrilho = (tx, ty) => new Promise((ok, falha) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => falha(new Error('ladrilho do índice não carregou')); im.src = `${estado.base}/queimada/mascara/${z}/${tx}/${ty}.png`; });
+  for (let ty = ty0; ty <= ty1; ty++) {
+    for (let tx = tx0; tx <= tx1; tx++) {
+      // trechos de cada linha do ladrilho que ficam dentro do polígono (regra par-ímpar, furos descontados)
+      const linhas = [];
+      for (let py = 0; py < 256; py++) {
+        const y = ty * 256 + py, yc = y + 0.5, trechos = [];
+        if (y >= py0 && y <= py1) {
+          for (const pol of aneis) {
+            const xs = [];
+            for (const anel of pol) for (let i = 1; i < anel.length; i++) { const a = anel[i - 1], b = anel[i]; if (a[1] > yc !== b[1] > yc) xs.push(a[0] + ((yc - a[1]) * (b[0] - a[0])) / (b[1] - a[1])); }
+            xs.sort((p, q2) => p - q2);
+            for (let k = 0; k + 1 < xs.length; k += 2) {
+              const xa = Math.max(tx * 256, px0, Math.ceil(xs[k] - 0.5)), xb = Math.min(tx * 256 + 255, px1, Math.floor(xs[k + 1] - 0.5));
+              if (xa <= xb) trechos.push(xa - tx * 256, xb - tx * 256);
+            }
+          }
+        }
+        linhas.push(trechos);
+      }
+      if (linhas.every((t) => !t.length)) continue;
+      ctx.clearRect(0, 0, 256, 256);
+      ctx.drawImage(await ladrilho(tx, ty), 0, 0);
+      const d = ctx.getImageData(0, 0, 256, 256).data;
+      for (let py = 0; py < 256; py++) {
+        const t = linhas[py];
+        if (!t.length) continue;
+        const ha = haDoPixelDoMapa(latDe(ty * 256 + py + 0.5), z);
+        for (let k = 0; k < t.length; k += 2) {
+          for (let px = t[k]; px <= t[k + 1]; px++) {
+            const a = d[(py * 256 + px) * 4 + 3];
+            r.na_grade_ha += ha;
+            if (a === 235 || a === 240 || a === 245) r.queimada_ha += ha; else if (a === 110) r.sem_dado_ha += ha;
+          }
+        }
+      }
+    }
+  }
+  return r;
+}
+
 // ------------------------------------------------------------------ tela
 
 function textoCruzamento(a) {
@@ -205,6 +271,14 @@ function textoCruzamento(a) {
   if (!c.d) h += '<span class="nada">Alertas DETER indisponíveis nesta coleta.</span>';
   else if (c.d[0]) h += `<b>Alertas DETER que cruzam a área, ${esc(jd)}</b>${sep}${plural(c.d[0], 'alerta', 'alertas')}${c.d[1] === null ? ' · área sobreposta não calculada' : ` · ${esc(ha(c.d[1]))} sobrepostos`}`;
   else h += `<span class="nada">Nenhum alerta DETER cruzando a área, ${esc(jd)}.</span>`;
+  const q = a.queimada;
+  if (q?.grande) h += `${sep}<span class="nada">Índice de queimada: a área é grande demais para esta conta na página (${num(q.ladrilhos)} ladrilhos; o limite é ${MAX_LADRILHOS_INDICE}).</span>`;
+  else if (q?.falha) h += `${sep}<span class="nada">Índice de queimada indisponível para esta área.</span>`;
+  else if (q) {
+    h += `${sep}<b>Índice de queimada, imagens de ${esc(dia(q.periodo.antes[0]))} a ${esc(dia(q.periodo.depois[1]))}</b>${sep}`
+      + `${esc(ha(q.queimada_ha))} classificados como queimados · ${esc(ha(q.sem_dado_ha))} sem dado válido, de ${esc(ha(q.na_grade_ha))}${sep}`
+      + '<span class="nada">O índice compara duas datas fixas de imagem; não depende da data informada.</span>';
+  }
   return h;
 }
 
@@ -283,6 +357,7 @@ async function inserir({ poligonos, aviso }, origem) {
 
   try {
     a.cruz = await cruzar(geom, data);
+    a.queimada = await queimadaNaArea(geom).catch(() => ({ falha: true }));
     a.estado = 'pronto';
     const f = a.cruz.f;
     registrar('ÁREA INSERIDA', `${a.nome}: focos ${num(f[0])} ref. · ${num(f[1])} de 375 m · ${num(f[2])} demais · ${a.cruz.d ? plural(a.cruz.d[0], 'alerta DETER', 'alertas DETER') : 'alertas indisponíveis'}`, 'ok');

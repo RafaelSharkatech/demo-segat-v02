@@ -35,6 +35,12 @@ export function criarMapa() {
   return mapa;
 }
 
+let camadaAgua = null;
+/** Com imagem de satélite no fundo, a água desenhada some para não cobrir a imagem. */
+export function aguaDesenhada(sim) {
+  camadaAgua?.setStyle({ fillOpacity: sim ? 1 : 0 });
+}
+
 export function caixaDoRecorte() {
   const c = estado.cfg.caixa;
   return L.latLngBounds([c.sul, c.oeste], [c.norte, c.leste]);
@@ -49,7 +55,7 @@ export async function montarFundo() {
   );
   const grupo = L.layerGroup();
   const base = { renderer: svg, interactive: false };
-  if (agua) L.geoJSON(agua, { ...base, style: { stroke: false, fillColor: '#1d3d49', fillOpacity: 1 } }).addTo(grupo);
+  if (agua) camadaAgua = L.geoJSON(agua, { ...base, style: { stroke: false, fillColor: '#1d3d49', fillOpacity: 1 } }).addTo(grupo);
   if (entorno) L.geoJSON(entorno, { ...base, style: { color: '#2c3a32', weight: 1, fill: false } }).addTo(grupo);
   if (rodovias) {
     L.geoJSON(rodovias, {
@@ -119,7 +125,7 @@ export function ligar(id, sim) {
 }
 
 /** Ordem de exibição no painel: o que muda primeiro, o fundo por último. */
-const ORDEM = ['embargos', 'inseridas', 'focos', 'deter', 'areas', 'municipios', 'contexto'];
+const ORDEM = ['embargos', 'inseridas', 'queimada', 'focos', 'deter', 'areas', 'municipios', 'contexto', 'imagem'];
 
 export function desenharPainel() {
   const el = document.getElementById('camadas');

@@ -9,6 +9,7 @@ import { criarMapa, ligarPainel, mapa, montarFundo, montarLimites } from './mapa
 import { montarAreaInserida } from './funcoes/area-inserida.js';
 import { montarEmbargos } from './funcoes/embargos.js';
 import { montarFogo } from './funcoes/fogo.js';
+import { montarQueimada } from './funcoes/queimada.js';
 import { montarVisaoGeral } from './funcoes/visao-geral.js';
 
 function relogio() {
@@ -68,6 +69,7 @@ async function comecar() {
     ['embargos', () => montarEmbargos()],
     ['área inserida', () => montarAreaInserida()],
     ['fogo e alertas', () => montarFogo()],
+    ['imagens e índice de queimada', () => montarQueimada()],
   ];
   for (const [nome, monta] of partes) {
     try {
