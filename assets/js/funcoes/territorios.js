@@ -96,6 +96,15 @@ async function calcularDistancias() {
   distancias = d;
 }
 
+/** Muda como as aldeias aparecem ('completa', 'arredondada' ou 'oculta') e redesenha. */
+export function definirNivelAldeias(nivel) {
+  if (nivel === nivelAldeias) return;
+  nivelAldeias = nivel;
+  if (nivel === 'oculta') ligar('aldeias', false);
+  if (dados) { mapa.closePopup(); desenharMapa(); desenharAba(); }
+  desenharPainel();
+}
+
 /** Coleções da Funai em uso (ao vivo ou cópia), ou null se nada carregou. */
 export const dadosFunai = () => dados;
 
@@ -175,7 +184,7 @@ function desenharAba() {
     : aldeias.map(({ x, i }) => { const p = x.properties; return `<div class="item" data-aldeia="${i}"><span>${esc(dist(chaveAldeia(p), 'd7', nivelAldeias === 'completa' ? 1 : 0))}</span><span>${esc(p.nome_aldeia)} · ${esc(p.nommunic || '')}</span><span>${esc(p.data_cadastro || '')}</span></div>`; }).join('');
   const recente = dados.aldeias.features.map((x) => isoDe(x.properties.data_cadastro)).filter(Boolean).sort().at(-1);
   el('terAldeiasNota').textContent = `Ordenadas pela distância até o foco de calor mais próximo nos últimos 7 dias. ${recente ? `O cadastro mais recente é de ${dia(recente)}: a camada de aldeias da Funai não é atualizada com frequência. ` : ''}`
-    + (nivelAldeias === 'arredondada' ? 'A coordenada é pública na Funai; nesta visão ela aparece arredondada a duas casas (cerca de 1 km), e a distância, em quilômetros inteiros.' : '');
+    + (nivelAldeias === 'arredondada' ? 'A coordenada é pública na Funai; nesta visão ela aparece arredondada a duas casas (cerca de 1 km), e a distância, em quilômetros inteiros.' : nivelAldeias === 'completa' ? 'Nesta visão a coordenada aparece completa, como a Funai publica.' : '');
 }
 
 async function usar(colecoes, origem) {
@@ -217,17 +226,19 @@ export async function montarTerritorios() {
   });
   el('terAldeiasLigar').addEventListener('change', (e) => { ligar('aldeias', e.target.checked); registrar('CAMADA', `Aldeias: ${e.target.checked ? 'ligada' : 'desligada'}`, 'info'); });
   el('terConsultar').addEventListener('click', () => consultarFunai());
-  const ir = (f, raio) => {
+  // `pega` devolve a feição na hora de abrir o balão: se o dado ao vivo chegar no meio do caminho, as camadas são redesenhadas
+  const ir = (pega, raio) => {
+    const f = pega();
     const alvo = f.geometry.type === 'Point' ? L.latLng(f._camada.getLatLng()).toBounds(raio) : (() => { const c = caixaDe(f.geometry), cx = estado.cfg.caixa; return L.latLngBounds([Math.max(c[1], cx.sul), Math.max(c[0], cx.oeste)], [Math.min(c[3], cx.norte), Math.min(c[2], cx.leste)]); })();
     mapa.flyToBounds(alvo.pad(0.3), { ...FOLGA, duration: 0.7, maxZoom: 13 });
-    if (f.geometry.type === 'Point') mapa.once('moveend', () => f._camada.openPopup());
+    if (f.geometry.type === 'Point') mapa.once('moveend', () => pega()?._camada?.openPopup());
   };
   el('tab-territorios').addEventListener('click', (e) => {
     if (!dados) return;
     const ti = e.target.closest('[data-ti]'), es = e.target.closest('[data-estudo]'), al = e.target.closest('[data-aldeia]');
-    if (ti) { ligar('territorios', true); ir(dados.tis.features[+ti.dataset.ti]); registrar('TERRITÓRIO', dados.tis.features[+ti.dataset.ti].properties.terrai_nome, 'info'); }
-    if (es) { ligar('territorios', true); ir(dados.estudo.features[+es.dataset.estudo], 8000); registrar('TERRITÓRIO', `${dados.estudo.features[+es.dataset.estudo].properties.terrai_nome} · área em estudo`, 'info'); }
-    if (al && nivelAldeias !== 'oculta') { ligar('aldeias', true); ir(dados.aldeias.features[+al.dataset.aldeia], 8000); registrar('ALDEIA', dados.aldeias.features[+al.dataset.aldeia].properties.nome_aldeia, 'info'); }
+    if (ti) { ligar('territorios', true); ir(() => dados.tis.features[+ti.dataset.ti]); registrar('TERRITÓRIO', dados.tis.features[+ti.dataset.ti].properties.terrai_nome, 'info'); }
+    if (es) { ligar('territorios', true); ir(() => dados.estudo.features[+es.dataset.estudo], 8000); registrar('TERRITÓRIO', `${dados.estudo.features[+es.dataset.estudo].properties.terrai_nome} · área em estudo`, 'info'); }
+    if (al && nivelAldeias !== 'oculta') { ligar('aldeias', true); ir(() => dados.aldeias.features[+al.dataset.aldeia], 8000); registrar('ALDEIA', dados.aldeias.features[+al.dataset.aldeia].properties.nome_aldeia, 'info'); }
   });
 
   // primeiro a cópia datada, para a tela não esperar a Funai; depois a consulta ao vivo, sem travar o resto da página

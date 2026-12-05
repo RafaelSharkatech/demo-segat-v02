@@ -168,7 +168,7 @@ export const CAMADAS = {
     real: (m) => textoFunai(m, [
       'Aldeias cadastradas pela Funai dentro do recorte, com nome, município e data do cadastro.',
       m?.aldeia_mais_recente ? `O cadastro de aldeia mais recente no recorte é de ${dia(m.aldeia_mais_recente)}: a camada da Funai não é atualizada com frequência.` : null,
-      'A coordenada de cada aldeia é pública na Funai. Nesta visão a página mostra a coordenada arredondada a duas casas decimais (cerca de 1 km) e desenha o ponto na posição arredondada.',
+      'A coordenada de cada aldeia é pública na Funai. Conforme o perfil, a página mostra a coordenada completa, ou arredondada a duas casas decimais (cerca de 1 km, com o ponto desenhado na posição arredondada), ou não mostra as aldeias.',
     ]),
     simulacao: () => ['Nada no dado é simulado. O arredondamento da coordenada é um comportamento desta tela, não uma mudança no dado da Funai.'],
   },
@@ -216,6 +216,18 @@ export const CAMADAS = {
       'O vento e a umidade de uma única hora são aplicados às 24 e às 48 horas simuladas, sem variação ao longo do dia. A taxa de avanço sai de uma fórmula simples desta página, não de um modelo de propagação validado. A simulação mostra como os dados se encadeiam; não serve para orientar decisão em campo.',
     ],
     falta: () => ['Modelo de propagação com combustível, relevo e validação contra incêndios passados.'],
+  },
+
+  // Travas da aba Governança: interruptores de tela, com rótulo fixo de simulação.
+  travas: {
+    nome: 'Travas de governança',
+    rotuloFixo: { classe: 'sim', texto: 'simulação · interruptores desta tela' },
+    real: () => ['Nada nesta lista é dado ou controle em funcionamento.'],
+    simulacao: () => [
+      'As travas são interruptores desta tela. Ligar ou desligar uma delas muda só o que a tela mostra e gera uma linha na trilha; nada é bloqueado, retido ou enviado.',
+      'Elas mostram os controles previstos para um serviço em operação.',
+    ],
+    falta: () => ['Aplicação das travas onde os dados são guardados e processados.'],
   },
 
   // Área desenhada ou carregada por quem usa a página. Não vem de fonte nenhuma: o rótulo é fixo e não passa pelo manifesto.

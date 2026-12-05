@@ -4,6 +4,7 @@
 import { arquivo, camadaDoManifesto, estado, referencia } from '../nucleo/dados.js';
 import { dia, esc, ha, num, quando } from '../nucleo/formato.js';
 import { caixaDe, poligonosDe } from '../nucleo/geometria.js';
+import { regras } from '../nucleo/perfil.js';
 import { mostrar } from '../nucleo/janela.js';
 import { avisar, registrar } from '../nucleo/registro.js';
 import { distanciasDasTerras } from './territorios.js';
@@ -319,6 +320,7 @@ export async function gerarPDF(c, { salvar = true } = {}) {
 // ------------------------------------------------------------------ tela
 
 export async function abrirBoletim(idArea) {
+  if (!regras().boletim) { avisar('Boletim indisponível', 'Esta visão não inclui o boletim por área.', 'err'); registrar('BOLETIM', 'pedido recusado: a visão não inclui boletim', 'warn'); return; }
   let c;
   try { c = await conteudoDoBoletim(idArea); } catch (e) {
     avisar('Boletim indisponível', String(e.message || e), 'err');

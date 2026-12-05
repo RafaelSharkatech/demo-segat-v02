@@ -108,6 +108,7 @@ export async function montarLimites() {
 
 export function adicionarCamada(def) {
   camadas.push(def);
+  if (permitidas && !permitidas.includes(def.id) && def.ligada) { antesDaRestricao.set(def.id, true); def.ligada = false; }
   if (def.ligada) def.camada.addTo(mapa);
   desenharPainel();
   return def;
@@ -115,9 +116,26 @@ export function adicionarCamada(def) {
 
 export const camadaPorId = (id) => camadas.find((c) => c.id === id);
 
+let permitidas = null; // null: todas; senão, só as camadas desta lista aparecem no painel e no mapa
+const antesDaRestricao = new Map();
+/** Restringe o mapa a algumas camadas (visão agregada) ou libera todas. As demais saem do mapa e do painel. */
+export function restringirCamadas(ids) {
+  if (ids) {
+    for (const c of camadas) if (!ids.includes(c.id)) { if (!antesDaRestricao.has(c.id)) antesDaRestricao.set(c.id, c.ligada); if (c.ligada) ligar(c.id, false); }
+    permitidas = ids;
+  } else {
+    permitidas = null;
+    for (const [id, estava] of antesDaRestricao) if (estava) ligar(id, true);
+    antesDaRestricao.clear();
+  }
+  mapa?.closePopup();
+  desenharPainel();
+}
+
 export function ligar(id, sim) {
   const c = camadaPorId(id);
   if (!c || c.ligada === sim) return;
+  if (sim && permitidas && !permitidas.includes(id)) return;
   c.ligada = sim;
   if (sim) c.camada.addTo(mapa); else mapa.removeLayer(c.camada);
   c.aoLigar?.(sim);
@@ -131,7 +149,7 @@ export function desenharPainel() {
   const el = document.getElementById('camadas');
   if (!el) return;
   const fechado = el.classList.contains('fechado');
-  const lista = [...camadas].sort((a, b) => ORDEM.indexOf(a.id) - ORDEM.indexOf(b.id));
+  const lista = camadas.filter((c) => !permitidas || permitidas.includes(c.id)).sort((a, b) => ORDEM.indexOf(a.id) - ORDEM.indexOf(b.id));
   el.innerHTML = `<h4><span>Camadas</span><span>${fechado ? '▸' : '▾'}</span></h4><div class="linhas">${lista.map((c) => {
     const r = rotulo(c.catalogo);
     const a = c.amostra || {};

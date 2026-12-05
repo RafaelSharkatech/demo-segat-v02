@@ -9,14 +9,27 @@
 <link rel="stylesheet" href="assets/css/painel.css">
 </head>
 <body data-recorte="baixo-tapajos">
-<div id="app">
+<div id="entrada" hidden>
+  <form id="entradaForm">
+    <div class="brand">IA Geoespacial <span>para Preservação</span></div>
+    <div class="recorte">Recorte Baixo Tapajós · PA</div>
+    <label>Usuário <input id="entradaUsuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label>Senha <input id="entradaSenha" type="password" autocomplete="current-password" required></label>
+    <div class="erro" id="entradaErro" role="alert"></div>
+    <button type="submit">Entrar</button>
+  </form>
+</div>
+<div id="app" hidden>
   <header>
     <div class="brand">IA Geoespacial <span>para Preservação</span></div>
     <div class="recorte" id="recorteNome">—</div>
     <div class="grow"></div>
     <button class="pill" id="pillDados" type="button">dados: carregando</button>
     <button class="plano" id="btnFontes" type="button">Fontes e licenças</button>
+    <span class="pill" id="perfilAtual"></span>
+    <select id="perfilVer" aria-label="Ver o painel como outro perfil" hidden></select>
     <span id="clock">--:--:--</span>
+    <button class="plano" id="btnSair" type="button">Sair</button>
   </header>
 
   <aside>
@@ -26,6 +39,7 @@
       <button data-tab="fogo" type="button">Fogo e alertas</button>
       <button data-tab="queimada" type="button">Queimada</button>
       <button data-tab="territorios" type="button">Territórios</button>
+      <button data-tab="governanca" type="button">Governança</button>
     </nav>
 
     <section class="tab active" id="tab-geral">
@@ -155,6 +169,40 @@
         <div class="muted" id="deterNota"></div>
       </div>
     </section>
+    <section class="tab" id="tab-governanca">
+      <h2>Governança de dados</h2>
+      <div class="sub">Quem vê o quê neste painel, as travas previstas e a trilha das ações desta sessão.</div>
+      <div class="card">
+        <h3>Perfil</h3>
+        <div id="govPerfil"></div>
+      </div>
+      <div class="card">
+        <h3>O que cada perfil vê</h3>
+        <table id="govPerfis"></table>
+        <div class="muted">"Contagens por área": só a visão geral, com os números por área crítica e município, sem pontos de foco, sem polígonos de embargo e sem aldeias.</div>
+      </div>
+      <div class="card">
+        <h3>Princípios CARE</h3>
+        <div class="muted sem-margem">Princípios para a governança de dados de povos indígenas (Global Indigenous Data Alliance), usados como referência para as regras desta aba.</div>
+        <dl class="care">
+          <dt>C</dt><dd>Benefício coletivo: os dados servem primeiro ao povo do território.</dd>
+          <dt>A</dt><dd>Autoridade de controle: a comunidade decide quem acessa e para quê.</dd>
+          <dt>R</dt><dd>Responsabilidade: toda consulta deixa registro.</dd>
+          <dt>E</dt><dd>Ética: uso restrito à proteção territorial e ambiental.</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>Travas <span class="selo sim">simulação</span> <button class="ajuda" data-ajuda="travas" type="button" aria-label="Explicar as travas">?</button></h3>
+        <div id="govTravas"></div>
+        <div class="muted">Interruptores desta tela: mostram os controles previstos, não bloqueiam nem retêm nada.</div>
+      </div>
+      <div class="card">
+        <h3>Trilha de auditoria desta sessão <span class="muted" id="govTrilhaN"></span></h3>
+        <div class="rolagem"><table id="govTrilha"></table></div>
+        <div class="muted">Cada ação na tela gera uma linha, com a hora e o perfil. A trilha vale enquanto a página estiver aberta.</div>
+      </div>
+    </section>
+
     <section class="tab" id="tab-territorios">
       <h2>Territórios indígenas</h2>
       <div class="sub">Terras indígenas, áreas em estudo e aldeias publicadas pela Funai dentro do recorte, com a distância até o foco de calor mais próximo.</div>

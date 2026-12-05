@@ -25,9 +25,14 @@ Cada camada mostra na tela a fonte e a data do dado mais recente. O botão "?" d
 - **Cobertura do embargo**: a área que o índice classificou como queimada, separada em dentro de polígono embargado antes das imagens, dentro de polígono embargado depois, e fora de polígono embargado. Descreve onde o índice marcou queimada; não diz quem queimou nem se houve descumprimento.
 - **Boletim por área crítica**, na tela e em PDF: texto de modelo fixo preenchido com as contagens da coleta, cada bloco com fonte e data, mapa esquemático e SHA-256 do conteúdo. O hash identifica o conteúdo; não é assinatura digital.
 
+## Perfis
+
+Quatro perfis, cada um com a sua visão: Associação indígena, Brigada territorial, Sala de situação e Visualização pública. A visão pública traz só as contagens por área. A aba Governança mostra o que cada perfil vê e a trilha das ações da sessão.
+
 ## O que é simulação
 
 - **Simulação de avanço do fogo**. O ponto de partida (um agrupamento de focos do INPE) e a previsão de vento e umidade (MET Norway) são dados reais. A área desenhada é uma elipse calculada só com vento e umidade, sem vegetação nem relevo: leva o rótulo "simulação ilustrativa, não validada" no cartão e sobre o mapa, e não serve para orientar decisão em campo.
+- **Travas da aba Governança**: são interruptores de tela, rotulados como simulação. Não bloqueiam nem retêm nada.
 
 ## O que não é dado oficial
 

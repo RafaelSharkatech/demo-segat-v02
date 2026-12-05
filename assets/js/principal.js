@@ -1,14 +1,17 @@
 // Inicialização do painel.
 
+import { conferir, esquecer, guardada, guardar } from './nucleo/acesso/entrada.js';
 import { CAMADAS, situacaoGeral } from './nucleo/catalogo.js';
 import { estado, iniciar } from './nucleo/dados.js';
 import { esc, hora, quando } from './nucleo/formato.js';
 import { fontes } from './nucleo/janela.js';
+import { PERFIS, entrarComo } from './nucleo/perfil.js';
 import { avisar, registrar } from './nucleo/registro.js';
 import { criarMapa, ligarPainel, mapa, montarFundo, montarLimites } from './mapa/mapa.js';
 import { montarAreaInserida } from './funcoes/area-inserida.js';
 import { montarEmbargos } from './funcoes/embargos.js';
 import { montarFogo } from './funcoes/fogo.js';
+import { montarGovernanca } from './funcoes/governanca.js';
 import { montarQueimada } from './funcoes/queimada.js';
 import { montarReincidencia } from './funcoes/reincidencia.js';
 import { montarSimulacao } from './funcoes/simulacao.js';
@@ -39,7 +42,38 @@ function selo() {
   el.title = 'Abrir fontes e licenças';
 }
 
-async function comecar() {
+function pedirEntrada() {
+  const tela = document.getElementById('entrada'), form = document.getElementById('entradaForm'), erro = document.getElementById('entradaErro');
+  tela.hidden = false;
+  document.getElementById('entradaUsuario').focus();
+  document.body.dataset.estado = 'entrada';
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    erro.textContent = '';
+    const id = await conferir(document.getElementById('entradaUsuario').value, document.getElementById('entradaSenha').value);
+    if (!id) { erro.textContent = 'Usuário ou senha não conferem.'; document.getElementById('entradaSenha').select(); return; }
+    guardar(id);
+    tela.hidden = true;
+    form.reset();
+    delete document.body.dataset.estado;
+    abrirPainel(id).catch(falhaGeral);
+  });
+}
+
+const falhaGeral = (e) => {
+  console.error(e);
+  document.getElementById('geralSub').innerHTML = `Erro ao iniciar: ${esc(e.message)}`;
+};
+
+function comecar() {
+  const id = guardada();
+  if (id) abrirPainel(id).catch(falhaGeral); else pedirEntrada();
+}
+
+async function abrirPainel(perfil) {
+  document.getElementById('app').hidden = false;
+  entrarComo(perfil);
+  document.getElementById('btnSair').addEventListener('click', () => { esquecer(); location.reload(); });
   relogio();
   abas();
   document.getElementById('btnFontes').addEventListener('click', fontes);
@@ -62,6 +96,7 @@ async function comecar() {
   selo();
   criarMapa();
   ligarPainel();
+  registrar('ACESSO', `entrada como ${PERFIS[perfil].nome}`, 'ok');
   registrar('SISTEMA', `recorte ${cfg.nome} · coleta de ${quando(manifesto.gerado_em)}`, 'ok');
 
   // cada parte é independente: a falha de uma não derruba as outras
@@ -76,6 +111,7 @@ async function comecar() {
     ['reincidência de focos', () => montarReincidencia()],
     ['territórios indígenas', () => montarTerritorios()],
     ['simulação de avanço', () => montarSimulacao()],
+    ['governança', () => montarGovernanca()],
     ['imagens e índice de queimada', () => montarQueimada()],
   ];
   for (const [nome, monta] of partes) {
@@ -93,7 +129,4 @@ async function comecar() {
   document.body.dataset.estado = 'pronto'; // todas as partes foram montadas (com ou sem falha de alguma)
 }
 
-comecar().catch((e) => {
-  console.error(e);
-  document.getElementById('geralSub').innerHTML = `Erro ao iniciar: ${esc(e.message)}`;
-});
+comecar();

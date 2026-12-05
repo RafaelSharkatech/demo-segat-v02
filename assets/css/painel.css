@@ -140,6 +140,42 @@ details .quadro b{display:block;color:var(--ink)}
 #mapEl.desenhando,#mapEl.desenhando .leaflet-interactive,#mapEl.desenhando .leaflet-grab{cursor:crosshair}
 .rot-inserida{background:rgba(26,19,38,.9);border:1px dashed #C9A7FF;box-shadow:none;color:#C9A7FF;font:10px/1.35 var(--mono);padding:2px 6px;text-align:center;white-space:nowrap}
 .rot-inserida::before{display:none}
+#entrada{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;background:var(--bg);padding:16px}
+#entrada[hidden],#app[hidden]{display:none}
+#entrada form{width:min(360px,100%);background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:26px 24px;display:flex;flex-direction:column;gap:12px}
+#entrada .brand{font-family:var(--cond);font-size:21px;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+#entrada .brand span{color:var(--moss)}
+#entrada .recorte{font-family:var(--mono);font-size:12px;color:var(--ink2);margin-bottom:6px}
+#entrada label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink2)}
+#entrada input{background:var(--bg2);color:var(--ink);border:1px solid var(--line2);border-radius:4px;padding:8px 10px;font:14px var(--sans)}
+#entrada button{margin-top:4px;background:var(--moss);border-color:var(--moss);color:#0f1512;font-weight:600;padding:9px 12px}
+header select{background:var(--bg2);color:var(--ink);border:1px solid var(--amber);border-radius:99px;padding:3px 8px;font:11px var(--mono);max-width:210px;min-width:0}
+header{min-width:0}
+header .pill{overflow:hidden;text-overflow:ellipsis;min-width:0}
+header select[hidden]{display:none}
+body[data-agregado="sim"] nav button:not([data-tab="geral"]){display:none}
+body[data-agregado="sim"] nav{grid-template-columns:1fr}
+body[data-pode-boletim="nao"] [data-boletim]{display:none}
+body[data-pode-inserir="nao"] #cardInserir{display:none}
+@media (max-width:1560px){#clock{display:none} #perfilVer:not([hidden])~#perfilAtual,#perfilAtual:has(~#perfilVer:not([hidden])){display:none}}
+@media (max-width:1400px){header .recorte{display:none}}
+#govPerfil{font-size:13px;line-height:1.5}
+#govPerfis tr.ativo td{color:var(--amber)}
+dl.care{display:grid;grid-template-columns:22px 1fr;gap:5px 8px;font-size:12.5px;margin-top:6px}
+dl.care dt{font-family:var(--cond);font-size:18px;font-weight:600;color:var(--moss);line-height:1}
+.trava{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.trava:last-child{border-bottom:0}
+.trava small{display:block;color:var(--ink3);font-size:11.5px}
+.chave{flex:none;width:38px;height:20px;border-radius:99px;padding:0;position:relative;background:var(--bg2);border:1px solid var(--line2)}
+.chave::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--ink3)}
+.chave.on{border-color:var(--mag)}
+.chave.on::after{left:20px;background:var(--mag)}
+.rolagem{max-height:300px;overflow:auto}
+#govTrilha td{font-size:11.5px;vertical-align:top}
+#govTrilha td:first-child,#govTrilha td:nth-child(2){white-space:nowrap;color:var(--ink2);font-family:var(--mono);font-size:10.5px}
+#govTrilha td:nth-child(2){white-space:normal;max-width:90px}
+#govTrilha b{font-family:var(--mono);font-size:10.5px;color:var(--river);font-weight:400;margin-right:4px}
+.card h3 .ajuda{float:right}
 .rot-simulacao{background:rgba(38,19,33,.92);border:1px dashed #C46BB0;box-shadow:none;color:#E9A9DA;font:10px/1.35 var(--mono);padding:2px 6px;text-align:center;white-space:nowrap}
 .rot-simulacao::before{display:none}
 label.ctl{display:grid;grid-template-columns:86px 1fr 62px;gap:8px;align-items:center;font-size:12.5px;color:var(--ink2);margin:4px 0}
