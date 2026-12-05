@@ -11,6 +11,7 @@ Página estática: HTML, CSS e JavaScript em módulos, sem servidor de aplicaç�
 - **Vigilância de embargo**: para cada polígono embargado, os focos de calor dentro dele em dia posterior ao do embargo e os alertas DETER posteriores que o cruzam, com a área de sobreposição.
 - **Focos de calor do INPE**, janela de 60 dias, com o satélite de referência separado dos demais.
 - **Alertas DETER do INPE**, desde 01/08/2026.
+- **Reincidência de focos**: células de cerca de 1 km que tiveram foco, ficaram pelo menos 3 dias sem nenhum e voltaram a ter, nos 60 dias da janela. Mostra as datas de cada sequência. Sem dado de combate, não distingue fogo que voltou de fogo que o satélite não viu.
 - **Imagens Sentinel-2** (Copernicus) de antes e de depois do fogo, em cor natural e em falsa cor, com comparador de arrastar. A imagem de antes é o fundo do mapa.
 - **Limites**: municípios (IBGE), APA Alter do Chão (CNUC/MMA), PAE Lago Grande e PA Moju I e II (Incra), Flona do Tapajós (ICMBio), terras indígenas (Funai).
 - **Área inserida por quem usa a página**: desenhada no mapa, colada como coordenadas ou carregada de arquivo GeoJSON ou KML. Recebe o mesmo cruzamento com focos e alertas. A área em si não é dado oficial: fica rotulada no mapa como inserida pelo usuário, não é salva e não entra nos indicadores.

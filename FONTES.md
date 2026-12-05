@@ -26,6 +26,7 @@ Todos os dados desta página são públicos. A data e a hora de cada camada fica
 - `dados/*/queimada/` traz o índice espectral de queimada calculado por esta página sobre as cenas Sentinel-2 e os focos do INPE. Não é produto oficial de área queimada.
 - `dados/*/deter.geojson` deriva do DETER (INPE) e fica sob **CC BY-SA 4.0**. O desenho dos polígonos foi simplificado em cerca de 20 m; a área informada é a do polígono original.
 - `dados/*/focos/*.json` derivam dos arquivos de focos do INPE, filtrados pela caixa do recorte.
+- `dados/*/reincidencia.json` deriva dos focos do INPE: células com foco, intervalo sem foco e foco de novo, calculadas por esta página.
 - `dados/*/limites/areas-criticas.geojson` reúne os limites citados acima. A área "Chapadão na PA-370" não tem limite oficial publicado: o polígono é uma faixa de 10 km para cada lado do traçado da rodovia, calculada por esta página.
 
 ## Atribuição

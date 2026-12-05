@@ -10,6 +10,7 @@ import { montarAreaInserida } from './funcoes/area-inserida.js';
 import { montarEmbargos } from './funcoes/embargos.js';
 import { montarFogo } from './funcoes/fogo.js';
 import { montarQueimada } from './funcoes/queimada.js';
+import { montarReincidencia } from './funcoes/reincidencia.js';
 import { montarVisaoGeral } from './funcoes/visao-geral.js';
 
 function relogio() {
@@ -69,6 +70,7 @@ async function comecar() {
     ['embargos', () => montarEmbargos()],
     ['área inserida', () => montarAreaInserida()],
     ['fogo e alertas', () => montarFogo()],
+    ['reincidência de focos', () => montarReincidencia()],
     ['imagens e índice de queimada', () => montarQueimada()],
   ];
   for (const [nome, monta] of partes) {

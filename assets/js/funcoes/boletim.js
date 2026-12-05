@@ -65,6 +65,20 @@ export async function conteudoDoBoletim(idArea, agora = new Date()) {
       aviso: ressalva(mFocos),
     });
 
+    const mRei = camadaDoManifesto('reincidencia');
+    if (mRei && a.reincidencia) {
+      secoes.push({
+        titulo: 'Reincidência de focos',
+        linhas: [
+          a.reincidencia.celulas ? `Células de cerca de ${num(mRei.celula_km)} km com foco, pelo menos ${mRei.intervalo_min_dias} dias inteiros sem foco e foco de novo, nos últimos ${dias} dias: ${num(a.reincidencia.celulas)}. Com retorno nos 7 dias anteriores à coleta: ${num(a.reincidencia.com_retorno_7d)}.`
+            : `Nenhuma célula com reincidência de focos na área nos últimos ${dias} dias.`,
+          'Dias sem foco podem ser céu encoberto ou horário sem passagem de satélite: sem dado de combate, não se distingue fogo que voltou de fogo contínuo que o satélite não viu.',
+        ],
+        fonte: `INPE, Programa Queimadas, satélites de órbita polar · células calculadas por esta página · dado até ${quando(mRei.dado_mais_recente)} · cálculo de ${quando(mRei.coletado_em)}`,
+        aviso: ressalva(mRei),
+      });
+    }
+
     const d = a.deter;
     secoes.push({
       titulo: 'Alertas DETER',

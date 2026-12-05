@@ -66,6 +66,20 @@ export const CAMADAS = {
     ],
   },
 
+  reincidencia: {
+    nome: 'Reincidência de focos',
+    fonteCurta: 'INPE',
+    real: (m) => [
+      `Células de cerca de ${m.celula_km} km que tiveram foco de calor, ficaram pelo menos ${m.intervalo_min_dias} dias inteiros sem nenhum foco e voltaram a ter, nos ${m.janela?.dias ?? estado.cfg.focos.janela_dias} dias da janela de focos.`,
+      'Só satélites de órbita polar. Os dias são contados no horário de Brasília. A tela mostra as datas de cada sequência e os dias sem foco entre elas.',
+      `Das ${num(m.contagem.celulas_com_foco)} células com foco na caixa do recorte, ${num(m.contagem.celulas_com_reincidencia)} tiveram reincidência; ${num(m.contagem.contam)} delas ficam nos municípios e áreas que contam.`,
+      `Foco mais recente: ${quando(m.dado_mais_recente)}. Cálculo de ${quando(m.coletado_em)}.`,
+      'O tamanho da célula e o intervalo mínimo são escolhas desta página, sobre os focos publicados pelo INPE. A posição de um foco tem a incerteza do pixel (375 m a 1 km), então um fogo na borda de uma célula pode aparecer na vizinha.',
+      'Dias sem foco não provam que o fogo acabou: podem ser céu encoberto ou horário sem passagem de satélite.',
+    ],
+    falta: () => ['Dado de combate ao fogo: sem ele não se distingue fogo que voltou de fogo contínuo que o satélite não viu.'],
+  },
+
   deter: {
     nome: 'Alertas DETER',
     fonteCurta: 'INPE',
