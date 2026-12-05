@@ -135,6 +135,24 @@ export const CAMADAS = {
     falta: () => ['Validação do índice contra verificação em campo ou contra produto de área queimada de referência; as faixas do USGS não foram calibradas para a vegetação do recorte.'],
   },
 
+  // Conta derivada do índice de queimada e dos embargos: usa o registro de geração do índice.
+  cobertura: {
+    nome: 'Cobertura do embargo',
+    fonteCurta: 'Sentinel-2, focos do INPE e embargos do Ibama',
+    manifesto: 'queimada',
+    textoData: (m) => `conta desta página · imagens de ${intervalo([m.periodo?.antes?.[0], m.periodo?.depois?.[1]])}`,
+    real: (m) => [
+      'A área que o índice de queimada classificou como queimada, separada pela posição em relação aos polígonos de embargo vigentes do Ibama: dentro de polígono embargado antes das imagens, dentro de polígono embargado depois, ou fora de polígono embargado.',
+      `Imagens de ${dia(m.periodo.antes[0])} a ${dia(m.periodo.depois[1])}. "Embargado antes": termo com data anterior a ${dia(m.periodo.antes[0])}, a primeira imagem. Onde dois termos se sobrepõem, vale o mais antigo.`,
+      'As porcentagens usam só a área com dado válido nas duas datas. Onde havia nuvem, sombra ou faixa sem imagem, não há conta.',
+      'Entram os termos vigentes com polígono. Termo sem polígono e termo desembargado ficam de fora.',
+      'Para cada termo, o balão e a lista mostram a área classificada como queimada dentro do polígono e a área com dado válido.',
+      'A regra do índice (limiar, focos, vegetação na imagem de antes) está na janela da camada "Índice de queimada". A conta é desta página; não é método oficial de nenhum órgão.',
+      'Os números descrevem onde o índice marcou queimada. Não dizem quem queimou, nem em que dia, nem se houve descumprimento de embargo.',
+    ],
+    falta: () => ['Apuração em campo da autoria e da data da queima dentro de cada polígono embargado, e validação do índice.'],
+  },
+
   // Área desenhada ou carregada por quem usa a página. Não vem de fonte nenhuma: o rótulo é fixo e não passa pelo manifesto.
   inseridas: {
     nome: 'Áreas inseridas nesta sessão',
@@ -166,7 +184,7 @@ export const CAMADAS = {
 export function rotulo(id) {
   const def = CAMADAS[id];
   if (def?.rotuloFixo) return def.rotuloFixo;
-  const m = camadaDoManifesto(id);
+  const m = camadaDoManifesto(def?.manifesto || id);
   if (!m) return { classe: 'falha', texto: 'indisponível · sem registro de coleta' };
   const atualizado = def.textoData ? def.textoData(m) : m.dado_mais_recente ? `até ${quandoCurto(m.dado_mais_recente)}` : `lido em ${quandoCurto(m.coletado_em).slice(0, 5)}`;
   if (m.estado === 'falhou') {
@@ -182,7 +200,7 @@ export function rotulo(id) {
 /** Os três blocos da janela de explicação de uma camada. */
 export function blocos(id) {
   const def = CAMADAS[id];
-  const m = camadaDoManifesto(id) || {};
+  const m = camadaDoManifesto(def.manifesto || id) || {};
   const lista = (f) => (f ? f(m).filter(Boolean) : []);
   return { nome: def.nome, real: lista(def.real), simulacao: lista(def.simulacao), falta: lista(def.falta), manifesto: m };
 }

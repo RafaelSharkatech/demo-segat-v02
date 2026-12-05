@@ -56,6 +56,13 @@
         <dl class="kv" id="embVigilancia"></dl>
         <div class="muted">Focos de calor dentro do polígono embargado e alertas DETER que o cruzam, em data posterior à do embargo.</div>
       </div>
+      <div class="card" id="cardCobertura">
+        <h3>Cobertura do embargo <button class="ajuda" data-ajuda="cobertura" type="button" aria-label="Explicar a cobertura do embargo">?</button></h3>
+        <div class="muted sem-margem" id="cobPeriodo"></div>
+        <dl class="kv" id="cobNumeros"></dl>
+        <table id="cobUnidades"></table>
+        <div class="muted" id="cobNota"></div>
+      </div>
       <div class="card">
         <h3>Termos no mapa <span id="embContagem" class="muted"></span></h3>
         <div class="filtros">
@@ -63,6 +70,7 @@
             <option value="recentes">Mais recentes</option>
             <option value="foco">Com foco posterior</option>
             <option value="area">Maior área</option>
+            <option value="queimada">Maior área queimada</option>
           </select>
           <select id="embTipo" aria-label="Tipo de área"></select>
         </div>

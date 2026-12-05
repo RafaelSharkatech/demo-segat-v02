@@ -20,6 +20,7 @@ Cada camada mostra na tela a fonte e a data do dado mais recente. O botão "?" d
 ## O que é cálculo desta página sobre dado real
 
 - **Índice espectral de queimada** (dNBR), calculado das bandas B8A e B12 do Sentinel-2. Conta como queimado o pixel com dNBR de 0,27 ou mais, válido nas duas datas e com foco de calor do INPE a até 1 km entre as duas datas. As faixas são as propostas pelo USGS, na tabela publicada pela UN-SPIDER. Não é produto oficial de área queimada, e não foi validado em campo.
+- **Cobertura do embargo**: a área que o índice classificou como queimada, separada em dentro de polígono embargado antes das imagens, dentro de polígono embargado depois, e fora de polígono embargado. Descreve onde o índice marcou queimada; não diz quem queimou nem se houve descumprimento.
 
 ## O que não é dado oficial
 

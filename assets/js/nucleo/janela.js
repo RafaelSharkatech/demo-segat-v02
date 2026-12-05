@@ -34,7 +34,7 @@ export function explicar(id) {
 
 /** Janela com todas as fontes, licenças e datas. */
 export function fontes() {
-  const linhas = Object.keys(CAMADAS).filter((id) => !CAMADAS[id].rotuloFixo).map((id) => {
+  const linhas = Object.keys(CAMADAS).filter((id) => !CAMADAS[id].rotuloFixo && !CAMADAS[id].manifesto).map((id) => {
     const m = camadaDoManifesto(id);
     if (!m) return `<tr><td>${esc(CAMADAS[id].nome)}</td><td colspan="4">sem registro de coleta</td></tr>`;
     return `<tr><td>${esc(CAMADAS[id].nome)}</td><td>${esc(m.fonte || '')}</td><td>${esc(m.licenca || 'não localizada')}</td>`

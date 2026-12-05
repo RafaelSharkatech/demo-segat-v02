@@ -4,6 +4,7 @@
 
 import { arquivo, camadaDoManifesto, estado } from '../nucleo/dados.js';
 import { dia, esc, ha, num, quandoCurto } from '../nucleo/formato.js';
+import { explicar } from '../nucleo/janela.js';
 import { caixaDe, pontoRepresentativo } from '../nucleo/geometria.js';
 import { avisar, registrar } from '../nucleo/registro.js';
 import { FOLGA, adicionarCamada, desenharPainel, mapa, telaVetores } from '../mapa/mapa.js';
@@ -21,6 +22,7 @@ const rotulosAno = L.layerGroup();
 let anteriores = null; // promessa da carga dos termos anteriores
 let situacao = null;   // embargos-situacao.json: situação de cada termo na tabela do Ibama
 let vigilancia = null; // embargos-vigilancia.json: focos e alertas posteriores, por termo
+let indice = null;     // queimada/embargos.json e queimada/resumo.json: índice de queimada dentro de cada polígono
 let ordem = 'recentes', tipoEscolhido = '';
 
 const periodos = () => estado.cfg.embargos.periodos;
@@ -34,6 +36,8 @@ const nomesDe = (p) => {
 const situacaoDe = (p) => (p.desembargo_data !== undefined ? 'd' : situacao?.situacoes?.[p.chave] || null);
 const detalheDe = (p) => (p.desembargo_data !== undefined ? { data: p.desembargo_data, tipo: p.desembargo_tipo } : situacao?.detalhes?.[p.chave] || {});
 const cruzamentoDe = (p) => vigilancia?.termos?.[p.chave] || null;
+const queimadaDe = (p) => indice?.termos?.[p.chave] || null; // [ha queimados, ha com dado válido, ha do polígono na grade]
+const pct = (parte, todo) => (todo > 0 ? `${num((100 * parte) / todo, 1)}%` : '—');
 const focosDe = (p) => { const f = cruzamentoDe(p)?.f; return f ? f[0] + f[1] + f[2] : 0; };
 const diaDoIso = (iso) => new Date(Date.parse(iso) - 3 * 3600e3).toISOString().slice(0, 10);
 const plural = (n, um, varios) => `${num(n)} ${n === 1 ? um : varios}`;
@@ -59,6 +63,14 @@ function htmlCruzamento(p) {
   }
   if (c.d) h += `<b>Alertas DETER que cruzam o polígono, ${esc(janelaDeter)}</b><br>${plural(c.d[0], 'alerta', 'alertas')} · ${esc(ha(c.d[1]))} sobrepostos`;
   else h += `<span class="nada">Nenhum alerta DETER cruzando o polígono, ${esc(janelaDeter)}.</span>`;
+  const q = queimadaDe(p);
+  if (q) {
+    const per = indice.resumo.periodo;
+    h += `<br><b>Índice de queimada no polígono, imagens de ${esc(dia(per.antes[0]))} a ${esc(dia(per.depois[1]))}</b><br>`
+      + (q[1] <= 0 ? '<span class="nada">Sem dado válido no polígono nas duas datas.</span>'
+        : `${esc(ha(q[0]))} classificados como queimados, de ${esc(ha(q[1]))} com dado válido (${pct(q[0], q[1])})`)
+      + (p.data >= per.antes[0] && q[0] > 0 ? '<br><span class="nada">O termo é posterior à primeira imagem: a queima pode ter ocorrido antes do embargo.</span>' : '');
+  }
   return `${h}</div>`;
 }
 
@@ -201,7 +213,29 @@ function desenharResumo() {
   el.innerHTML = `<dt>Termos vigentes no mapa</dt><dd>${num(v.length)}</dd>`
     + `<dt>Com polígono</dt><dd>${num(comPoligono.length)}</dd>`
     + `<dt>Com foco dentro depois do embargo</dt><dd class="foco">${num(comFoco.length)}</dd>`
-    + `<dt>Cruzados por alerta DETER posterior</dt><dd>${num(comAlerta.length)} · ${esc(ha(haAlerta))}</dd>`;
+    + `<dt>Cruzados por alerta DETER posterior</dt><dd>${num(comAlerta.length)} · ${esc(ha(haAlerta))}</dd>`
+    + (indice ? `<dt>Com área classificada como queimada pelo índice</dt><dd>${num(comPoligono.filter((f) => (queimadaDe(f.properties)?.[0] || 0) > 0).length)}</dd>` : '');
+}
+
+/** Cobertura do embargo: onde o índice marcou queimada em relação aos polígonos embargados. Números da geração do índice. */
+function desenharCobertura() {
+  const cartao = document.getElementById('cardCobertura');
+  if (!indice) { cartao.hidden = true; return; }
+  const r = indice.resumo, t = r.total, corte = r.periodo.antes[0];
+  const fora = Math.max(0, t.queimada_ha - t.queimada_em_embargo_anterior_ha - t.queimada_em_embargo_posterior_ha);
+  document.getElementById('cobPeriodo').textContent = `Índice de queimada entre as imagens de ${dia(corte)} e de ${dia(r.periodo.depois[1])}, cruzado com os polígonos de embargo vigentes.`;
+  document.getElementById('cobNumeros').innerHTML = `<dt>Área classificada como queimada no recorte</dt><dd>${esc(ha(t.queimada_ha))}</dd>`
+    + `<dt class="sub">dentro de polígono embargado antes de ${esc(dia(corte))}</dt><dd class="foco">${esc(ha(t.queimada_em_embargo_anterior_ha))} · ${pct(t.queimada_em_embargo_anterior_ha, t.queimada_ha)}</dd>`
+    + `<dt class="sub">dentro de polígono embargado a partir de ${esc(dia(corte))}</dt><dd>${esc(ha(t.queimada_em_embargo_posterior_ha))} · ${pct(t.queimada_em_embargo_posterior_ha, t.queimada_ha)}</dd>`
+    + `<dt class="sub">fora de polígono embargado</dt><dd>${esc(ha(fora))} · ${pct(fora, t.queimada_ha)}</dd>`
+    + `<dt>Área embargada antes de ${esc(dia(corte))}, com dado válido</dt><dd>${esc(ha(t.embargo_anterior_valida_ha))}</dd>`
+    + `<dt class="sub">classificada como queimada</dt><dd class="foco">${pct(t.queimada_em_embargo_anterior_ha, t.embargo_anterior_valida_ha)}</dd>`;
+  const linha = (nome, u) => `<tr><td>${esc(nome)}</td><td class="n">${esc(ha(u.queimada_ha))}</td><td class="n">${esc(ha(u.queimada_em_embargo_anterior_ha))}</td><td class="n">${esc(ha(u.queimada_em_embargo_posterior_ha))}</td></tr>`;
+  document.getElementById('cobUnidades').innerHTML = '<tr><th>Unidade</th><th class="n">Queimada</th><th class="n">Em embargo anterior</th><th class="n">Em embargo posterior</th></tr>'
+    + r.areas.map((a) => linha(estado.cfg.areas_criticas.find((x) => x.id === a.id)?.curto || a.nome, a)).join('')
+    + r.municipios.map((m) => linha(m.nome, m)).join('');
+  document.getElementById('cobNota').textContent = 'Os números descrevem onde o índice marcou queimada em relação aos polígonos embargados. Não dizem quem queimou, nem em que dia, nem se houve descumprimento de embargo: isso depende de apuração em campo. '
+    + `Sem dado válido em ${pct(t.sem_dado_ha, t.total_ha)} da área do recorte. Conta desta página; não é método oficial.`;
 }
 
 function desenharFiltros(todas) {
@@ -216,6 +250,7 @@ const ORDENS = {
   foco: (x, y) => focosDe(y.properties) - focosDe(x.properties)
     || (cruzamentoDe(y.properties)?.d?.[1] || 0) - (cruzamentoDe(x.properties)?.d?.[1] || 0)
     || String(y.properties.data).localeCompare(String(x.properties.data)),
+  queimada: (x, y) => (queimadaDe(y.properties)?.[0] || 0) - (queimadaDe(x.properties)?.[0] || 0) || String(y.properties.data).localeCompare(String(x.properties.data)),
   area: (x, y) => (y.properties.area_poligono_ha ?? y.properties.area_declarada_ha ?? 0) - (x.properties.area_poligono_ha ?? x.properties.area_declarada_ha ?? 0),
 };
 
@@ -234,6 +269,8 @@ function desenharLista() {
     const partes = [];
     if (c?.f) partes.push(`<span class="foco">focos depois do embargo: ${num(c.f[0])} ref. · ${num(c.f[1])} de 375 m · ${num(c.f[2])} demais</span>`);
     if (c?.d) partes.push(`<span>DETER: ${plural(c.d[0], 'alerta', 'alertas')} · ${esc(ha(c.d[1]))}</span>`);
+    const q = fora ? null : queimadaDe(p);
+    if (q && q[0] > 0) partes.push(`<span class="queimada">índice de queimada: ${esc(ha(q[0]))} (${pct(q[0], q[1])} da área válida)</span>`);
     if (fora) partes.push(`<span class="desemb">${situacaoDe(p) === 'c' ? 'cancelado' : `desembargado${detalheDe(p).data ? ` em ${esc(dia(detalheDe(p).data))}` : ''}`}</span>`);
     return `<div class="item${fora ? ' fora-de-vigor' : p.periodo !== 'crise' ? ' antigo' : ''}" data-i="${i}">
       <span>${esc(dia(p.data))}</span>
@@ -340,10 +377,16 @@ function nota() {
 export async function montarEmbargos() {
   const corte = dia(estado.cfg.embargos.corte_crise);
   // situação e cruzamento são opcionais: sem eles os termos aparecem, e a tela diz que não foram conferidos
-  [situacao, vigilancia] = await Promise.all([
+  let termosIndice, resumoIndice;
+  [situacao, vigilancia, termosIndice, resumoIndice] = await Promise.all([
     arquivo('embargos-situacao.json').catch(() => null),
     arquivo('embargos-vigilancia.json').catch(() => null),
+    arquivo('queimada/embargos.json').catch(() => null),
+    arquivo('queimada/resumo.json').catch(() => null),
   ]);
+  if (termosIndice && resumoIndice && camadaDoManifesto('queimada')) indice = { termos: termosIndice.termos, resumo: resumoIndice };
+  desenharCobertura();
+  document.getElementById('tab-embargos').addEventListener('click', (e) => { const b = e.target.closest('[data-ajuda]'); if (b) explicar(b.dataset.ajuda); });
   if (!situacao) registrar('EMBARGOS', 'situação dos termos indisponível nesta coleta', 'warn');
   if (!vigilancia) registrar('EMBARGOS', 'cruzamento com focos e alertas indisponível nesta coleta', 'warn');
 

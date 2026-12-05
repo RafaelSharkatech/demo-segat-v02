@@ -1,6 +1,6 @@
 // Visão geral do recorte: contagens da coleta para o recorte, as áreas críticas e os municípios.
 
-import { camadaDoManifesto, estado } from '../nucleo/dados.js';
+import { arquivo, camadaDoManifesto, estado } from '../nucleo/dados.js';
 import { dia, esc, ha, num, quando, quandoCurto } from '../nucleo/formato.js';
 import { explicar } from '../nucleo/janela.js';
 import { registrar } from '../nucleo/registro.js';
@@ -8,8 +8,10 @@ import { FOLGA, caixaDoRecorte, mapa } from '../mapa/mapa.js';
 
 const L = window.L;
 
-export function montarVisaoGeral(areas) {
+export async function montarVisaoGeral(areas) {
   const { cfg, indicadores: ind } = estado;
+  // índice de queimada por unidade: opcional, gerado sob comando
+  const qm = camadaDoManifesto('queimada') ? await arquivo('queimada/resumo.json').catch(() => null) : null;
   document.getElementById('geralTitulo').textContent = `Visão geral · ${cfg.nome}`;
   const nomes = cfg.municipios.map((m) => m.nome);
   document.getElementById('geralSub').textContent =
@@ -55,6 +57,7 @@ export function montarVisaoGeral(areas) {
     const f = areas?.features.find((x) => x.properties.id === a.id);
     const p = f?.properties || {};
     const faixa = p.limite && p.limite !== 'oficial';
+    const q = qm?.areas.find((x) => x.id === a.id);
     const origem = !f ? 'limite indisponível' : faixa ? 'faixa de referência · não é limite oficial' : (p.partes || []).map((x) => x.fonte).join(' · ');
     return `<div class="area" data-area="${esc(a.id)}" tabindex="0" role="button">
       <div class="nome"><span>${esc(p.curto || a.nome)}</span>${faixa ? '<span class="selo aviso">não oficial</span>' : `<span class="selo">${esc(ha(p.area_ha))}</span>`}</div>
@@ -63,7 +66,8 @@ export function montarVisaoGeral(areas) {
         <div><b>${num(a.focos.referencia.d7)}</b>focos 7 d (ref.)<br>${num(a.focos.polares.d7)} polares</div>
         <div><b>${num(a.embargos.crise.termos)}</b>embargos desde ${dia(corte).slice(0, 5)}<br>${num(a.embargos.anteriores.termos)} anteriores</div>
         <div><b>${num(a.deter.alertas)}</b>alertas DETER<br>${esc(ha(a.deter.area_ha))}</div>
-      </div></div>`;
+      </div>
+      ${q ? `<div class="queimada">índice de queimada: <b>${esc(ha(q.queimada_ha))}</b> · ${esc(ha(q.queimada_em_embargo_anterior_ha + q.queimada_em_embargo_posterior_ha))} em polígono embargado</div>` : ''}</div>`;
   }).join('');
   const ir = (alvo) => {
     const id = alvo.dataset.area;
@@ -79,8 +83,8 @@ export function montarVisaoGeral(areas) {
 
   // municípios
   document.getElementById('geralMunicipios').innerHTML =
-    `<tr><th>Município</th><th class="n">Focos 7 d (ref.)</th><th class="n">Embargos desde ${dia(corte).slice(0, 5)}</th><th class="n">DETER</th></tr>`
-    + ind.municipios.map((m) => `<tr><td>${esc(m.nome)}</td><td class="n">${num(m.focos.referencia.d7)}</td><td class="n">${num(m.embargos.crise.termos)}</td><td class="n">${num(m.deter.alertas)}</td></tr>`).join('');
+    `<tr><th>Município</th><th class="n">Focos 7 d (ref.)</th><th class="n">Embargos desde ${dia(corte).slice(0, 5)}</th><th class="n">DETER</th>${qm ? '<th class="n">Queimada (índice)</th>' : ''}</tr>`
+    + ind.municipios.map((m) => `<tr><td>${esc(m.nome)}</td><td class="n">${num(m.focos.referencia.d7)}</td><td class="n">${num(m.embargos.crise.termos)}</td><td class="n">${num(m.deter.alertas)}</td>${qm ? `<td class="n">${esc(ha(qm.municipios.find((x) => String(x.codigo) === String(m.codigo))?.queimada_ha))}</td>` : ''}</tr>`).join('');
 
   document.getElementById('geralRegra').innerHTML =
     `${esc(ind.regra)} Períodos contados até a coleta de ${esc(quando(ind.referencia))}. `
