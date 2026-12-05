@@ -114,7 +114,7 @@ details .quadro b{display:block;color:var(--ink)}
 .barra-comparar .lado{position:absolute;top:10px;font:600 11px var(--cond);letter-spacing:.08em;background:rgba(18,24,21,.85);color:#fff;padding:2px 7px;border-radius:3px;white-space:nowrap}
 .barra-comparar .lado.esq{right:8px} .barra-comparar .lado.dir{left:8px}
 .barra-comparar:focus-visible{outline:none} .barra-comparar:focus-visible .pega{outline:3px solid var(--amber)}
-.etiqueta-imagem{position:absolute;left:8px;bottom:8px;z-index:640;max-width:calc(100% - 16px);background:rgba(18,24,21,.85);color:var(--ink);font:10.5px var(--mono);padding:3px 7px;border-radius:3px;pointer-events:none}
+.etiqueta-imagem{position:absolute;left:8px;bottom:22px;z-index:640;max-width:calc(100% - 16px);background:rgba(18,24,21,.85);color:var(--ink);font:10.5px var(--mono);padding:3px 7px;border-radius:3px;pointer-events:none}
 .muted.sem-margem{margin-top:0;margin-bottom:8px}
 .campos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
 .campos label{flex:1 1 140px;min-width:0;display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--ink2)}
@@ -159,10 +159,12 @@ body[data-agregado="sim"] nav button:not([data-tab="geral"]){display:none}
 body[data-agregado="sim"] nav{grid-template-columns:1fr}
 body[data-pode-boletim="nao"] [data-boletim]{display:none}
 body[data-pode-inserir="nao"] #cardInserir{display:none}
+@media (min-width:1001px){.etiqueta-imagem{max-width:calc(100% - 345px)}}
 @media (max-width:1560px){#clock{display:none} #perfilVer:not([hidden])~#perfilAtual,#perfilAtual:has(~#perfilVer:not([hidden])){display:none}}
 @media (max-width:1400px){header .recorte{display:none}}
 #govPerfil{font-size:13px;line-height:1.5}
 #govPerfis tr.ativo td{color:var(--amber)}
+#govPerfis td,#govPerfis th{padding:5px 3px}
 dl.care{display:grid;grid-template-columns:22px 1fr;gap:5px 8px;font-size:12.5px;margin-top:6px}
 dl.care dt{font-family:var(--cond);font-size:18px;font-weight:600;color:var(--moss);line-height:1}
 .trava{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
@@ -173,6 +175,7 @@ dl.care dt{font-family:var(--cond);font-size:18px;font-weight:600;color:var(--mo
 .chave.on{border-color:var(--mag)}
 .chave.on::after{left:20px;background:var(--mag)}
 .rolagem{max-height:300px;overflow:auto}
+.rolagem-x{overflow-x:auto}
 #govTrilha td{font-size:11.5px;vertical-align:top}
 #govTrilha td:first-child,#govTrilha td:nth-child(2){white-space:nowrap;color:var(--ink2);font-family:var(--mono);font-size:10.5px}
 #govTrilha td:nth-child(2){white-space:normal;max-width:90px}
@@ -223,7 +226,7 @@ label.marcar input{accent-color:var(--moss)}
 .leaflet-bar a:hover{background:var(--bg2);color:var(--ink)}
 .rot-sede{background:none;border:0;box-shadow:none;color:var(--ink2);font:11px var(--sans);text-shadow:0 0 3px #000,0 0 3px #000}
 .rot-sede::before{display:none}
-.rot-area{background:rgba(18,24,21,.8);border:1px solid var(--line2);box-shadow:none;color:var(--ink);font:11px var(--mono);padding:1px 5px}
+.rot-area{background:rgba(18,24,21,.8);border:1px solid var(--line2);box-shadow:none;color:var(--ink);font:11px/1.3 var(--mono);padding:1px 5px;text-align:center}
 .rot-area::before{display:none}
 .rot-area.faixa{border-color:var(--amber);color:var(--amber)}
 .rot-ano{background:rgba(18,24,21,.85);border:1px solid var(--cinza);box-shadow:none;color:var(--cinza);font:10px var(--mono);padding:0 4px}

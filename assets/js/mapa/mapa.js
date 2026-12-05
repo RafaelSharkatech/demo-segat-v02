@@ -32,6 +32,7 @@ export function criarMapa() {
   });
   telaVetores = L.canvas({ pane: 'vetores', padding: 0.3, tolerance: 4 });
   mapa.fitBounds(limites, FOLGA);
+  mapa.on('zoomend moveend resize layeradd', agendarRotulos);
   return mapa;
 }
 
@@ -75,6 +76,39 @@ export async function montarFundo() {
   adicionarCamada({ id: 'contexto', catalogo: 'contexto', nome: 'Água, rodovias e sedes', amostra: { cor: '#1d3d49' }, camada: grupo, ligada: true });
 }
 
+const rotulosDeArea = [];
+/**
+ * Rótulo de área crítica que cairia sob o painel de camadas ou fora do mapa é puxado para o lado, no máximo até
+ * metade da sua largura, para o texto continuar inteiro à vista.
+ */
+function acomodarRotulosDeArea() {
+  const borda = mapa.getContainer().getBoundingClientRect();
+  const painel = document.getElementById('camadas')?.getBoundingClientRect();
+  for (const t of rotulosDeArea) {
+    const e = t.getElement();
+    if (!e || !mapa.hasLayer(t)) continue;
+    t.options.offset = [0, 0]; t.update();
+    const r = e.getBoundingClientRect();
+    const sobPainel = painel && painel.width > 0 && r.top < painel.bottom && painel.top < r.bottom;
+    const limite = Math.min(borda.right, sobPainel ? painel.left : Infinity) - 4;
+    let dx = 0;
+    if (r.right > limite) dx = -Math.min(r.right - limite, r.width / 2);
+    else if (r.left < borda.left + 4) dx = Math.min(borda.left + 4 - r.left, r.width / 2);
+    if (dx) { t.options.offset = [Math.round(dx), 0]; t.update(); }
+  }
+}
+
+let rotulosPendentes = false;
+/**
+ * Depois de mudança de vista, de camada ou do painel, os rótulos fixos se acomodam uma vez por quadro.
+ * Quem tem rótulos próprios ouve o evento 'rotulosacomodados' do mapa.
+ */
+function agendarRotulos() {
+  if (rotulosPendentes || !mapa) return;
+  rotulosPendentes = true;
+  requestAnimationFrame(() => { rotulosPendentes = false; acomodarRotulosDeArea(); mapa.fire('rotulosacomodados'); });
+}
+
 export async function montarLimites() {
   const svg = L.svg({ pane: 'limites' });
   const mun = await arquivo('limites/municipios.geojson');
@@ -90,10 +124,10 @@ export async function montarLimites() {
       style: { color: faixa ? '#E8A33D' : '#6FA77B', weight: 2, dashArray: faixa ? '7 6' : null, fillColor: faixa ? '#E8A33D' : '#6FA77B', fillOpacity: faixa ? 0.04 : 0.07 },
     }).addTo(grupo);
     const p = pontoRepresentativo(f.geometry);
-    L.tooltip({ permanent: true, direction: 'center', className: `rot-area${faixa ? ' faixa' : ''}`, pane: 'rotulos' })
+    rotulosDeArea.push(L.tooltip({ permanent: true, direction: 'center', className: `rot-area${faixa ? ' faixa' : ''}`, pane: 'rotulos' })
       .setLatLng([p[1], p[0]])
-      .setContent(esc(f.properties.curto) + (faixa ? ' · faixa de referência, não oficial' : ''))
-      .addTo(grupo);
+      .setContent(esc(f.properties.curto) + (faixa ? '<br>faixa de referência, não oficial' : ''))
+      .addTo(grupo));
   }
   const temFaixa = areas.features.some((f) => f.properties.limite !== 'oficial');
   adicionarCamada({
@@ -166,6 +200,7 @@ export function desenharPainel() {
       <button class="ajuda" data-ajuda="${c.catalogo}" type="button" title="O que é real nesta camada" aria-label="Explicar ${esc(c.nome)}">?</button>
     </div>`;
   }).join('')}</div>`;
+  agendarRotulos();
 }
 
 export function ligarPainel() {

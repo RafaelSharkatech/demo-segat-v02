@@ -144,8 +144,36 @@ function balaoAldeia(f) {
     + `<div class="cruz"><b>Foco de calor mais próximo</b><br>Últimos 7 dias: ${esc(d ? textoDist(d.d7, nivelAldeias === 'completa' ? 1 : 0) : 'calculando')}</div>`;
 }
 
+// Posições que o rótulo de uma área em estudo pode ter em relação ao ponto, na ordem de preferência:
+// ao lado, logo acima ou abaixo, e acima ou abaixo com deslocamento lateral.
+const LADOS = [['right', [8, 0]], ['top', [0, -3]], ['bottom', [0, 3]], ['left', [-8, 0]],
+  ...[0, -50, 50, -95, 95].flatMap((dx) => [['top', [dx, -20]], ['bottom', [dx, 20]]])];
+let rotulosEstudo = [];
+
+/**
+ * O rótulo de área em estudo fica na posição em que menos cobre outros textos: rótulo de área crítica (o da faixa
+ * não oficial pesa mais), outro rótulo de área em estudo, o painel de camadas e a borda do mapa.
+ */
+function desviarRotulos() {
+  const borda = mapa.getContainer().getBoundingClientRect();
+  const ocupados = [...mapa.getPane('rotulos').querySelectorAll('.rot-area')].map((e) => ({ r: e.getBoundingClientRect(), peso: e.classList.contains('faixa') ? 10 : 1 }));
+  const painel = document.getElementById('camadas');
+  if (painel) ocupados.push({ r: painel.getBoundingClientRect(), peso: 2 });
+  const sobra = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+  const custo = (r) => ocupados.reduce((soma, o) => soma + o.peso * sobra(r, o.r), 0) + 2 * r.height * Math.max(0, borda.left - r.left, r.right - borda.right);
+  for (const t of rotulosEstudo) {
+    const e = t.getElement();
+    if (!e || !mapa.hasLayer(t)) continue;
+    const por = ([direction, offset]) => { t.options.direction = direction; t.options.offset = offset; t.update(); return e.getBoundingClientRect(); };
+    let melhor = LADOS[0], menor = Infinity;
+    for (const lado of LADOS) { const c = custo(por(lado)); if (c < menor) { menor = c; melhor = lado; } if (c === 0) break; }
+    ocupados.push({ r: por(melhor), peso: 1 });
+  }
+}
+
 function desenharMapa() {
   grupoTerras.clearLayers(); grupoAldeias.clearLayers();
+  rotulosEstudo = [];
   for (const f of dados.tis.features) {
     f._camada = L.geoJSON(f, { renderer: telaVetores, style: { color: COR, weight: 2, fillColor: COR, fillOpacity: 0.07 } })
       .bindPopup(() => balaoTerra(f.properties, chaveTi(f.properties), false)).addTo(grupoTerras);
@@ -154,8 +182,8 @@ function desenharMapa() {
     const [lon, lat] = f.geometry.coordinates;
     f._camada = L.circleMarker([lat, lon], { renderer: telaVetores, radius: 7, color: COR, weight: 2.5, dashArray: '3 3', fillColor: '#121815', fillOpacity: 0.7 })
       .bindPopup(() => balaoTerra(f.properties, chaveEstudo(f.properties), true)).addTo(grupoTerras);
-    L.tooltip({ permanent: true, direction: 'right', offset: [8, 0], className: 'rot-estudo', pane: 'rotulos' })
-      .setLatLng([lat, lon]).setContent(`${esc(f.properties.terrai_nome)} · em estudo`).addTo(grupoTerras);
+    rotulosEstudo.push(L.tooltip({ permanent: true, direction: 'right', offset: [8, 0], className: 'rot-estudo', pane: 'rotulos' })
+      .setLatLng([lat, lon]).setContent(`${esc(f.properties.terrai_nome)} · em estudo`).addTo(grupoTerras));
   }
   if (nivelAldeias !== 'oculta') {
     for (const f of dados.aldeias.features) {
@@ -226,6 +254,7 @@ export async function montarTerritorios() {
   });
   el('terAldeiasLigar').addEventListener('change', (e) => { ligar('aldeias', e.target.checked); registrar('CAMADA', `Aldeias: ${e.target.checked ? 'ligada' : 'desligada'}`, 'info'); });
   el('terConsultar').addEventListener('click', () => consultarFunai());
+  mapa.on('rotulosacomodados', desviarRotulos);
   // `pega` devolve a feição na hora de abrir o balão: se o dado ao vivo chegar no meio do caminho, as camadas são redesenhadas
   const ir = (pega, raio) => {
     const f = pega();

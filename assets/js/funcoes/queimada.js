@@ -39,6 +39,11 @@ function recortar() {
   painel.style.clipPath = `polygon(${a.x}px ${a.y}px, ${b.x}px ${a.y}px, ${b.x}px ${b.y}px, ${a.x}px ${b.y}px)`;
 }
 
+/** A etiqueta fica logo acima da linha de atribuição do mapa, que em tela estreita ocupa mais de uma linha. */
+function assentarEtiqueta() {
+  etiqueta.style.bottom = `${mapa.attributionControl.getContainer().offsetHeight + 6}px`;
+}
+
 function textoImagem() {
   const p = periodo(), comp = COMPOSICOES.find((c) => c.id === composicao).rotulo.toLowerCase();
   if (modo === 'comparar') return `Sentinel-2 · ${comp} · esquerda: antes, ${intervalo(p.antes)} · direita: depois, ${intervalo(p.depois)}`;
@@ -58,6 +63,7 @@ function aplicar() {
   barra.style.left = `${divisor * 100}%`;
   etiqueta.hidden = !ligada;
   etiqueta.textContent = textoImagem();
+  assentarEtiqueta();
   recortar();
   const chips = (alvo, itens, atual) => { el(alvo).innerHTML = itens.map((i) => `<button type="button" data-v="${i.id}" class="${ligada && i.id === atual ? 'on' : ''}" aria-pressed="${ligada && i.id === atual}">${esc(i.rotulo)}</button>`).join(''); };
   chips('qmModos', [...MODOS, { id: 'nenhuma', rotulo: 'Sem imagem' }], ligada ? modo : 'nenhuma');
@@ -108,6 +114,7 @@ function montarBarra() {
     mover(r.left + r.width * (divisor + (e.key === 'ArrowLeft' ? -0.03 : 0.03)));
   });
   mapa.on('move zoomend viewreset resize', recortar);
+  mapa.on('resize', assentarEtiqueta);
 }
 
 function desenharNumeros() {
