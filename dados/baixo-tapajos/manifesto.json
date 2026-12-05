@@ -226,7 +226,30 @@
       "fonte": "Copernicus Sentinel-2 L2A (ESA), lido no Earth Search (Element 84)",
       "endereco": "https://earth-search.aws.element84.com/v1/search",
       "licenca": "Dado Copernicus: uso livre, com atribuição"
+    },
+    "reincidencia": {
+      "estado": "ok",
+      "coletado_em": "2026-12-05T02:52:24Z",
+      "dado_mais_recente": "2026-12-04T17:56:00Z",
+      "contagem": {
+        "celulas_com_foco": 12743,
+        "celulas_com_reincidencia": 4659,
+        "contam": 2026,
+        "focos_na_janela": 137288
+      },
+      "celula_km": 1,
+      "intervalo_min_dias": 3,
+      "janela": {
+        "desde": "2026-10-05T23:03:38Z",
+        "dias": 60
+      },
+      "fonte": "INPE, Programa Queimadas (focos de calor)",
+      "endereco": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/",
+      "licenca": "não localizada; publicado pelo INPE como dado aberto",
+      "arquivos": [
+        "reincidencia.json"
+      ]
     }
   },
-  "gerado_em": "2026-12-05T00:57:36Z"
+  "gerado_em": "2026-12-05T02:52:24Z"
 }
