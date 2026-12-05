@@ -11,6 +11,7 @@ import * as focos from './fontes/focos.mjs';
 import { calcular } from './indicadores.mjs';
 import { carregarClassificador, carregarRecorte, registrar } from './lib/recorte.mjs';
 import { agoraISO } from './lib/util.mjs';
+import { calcularReincidencia } from './reincidencia.mjs';
 import { cruzar } from './vigilancia.mjs';
 
 // a situação dos embargos lê os arquivos gravados pela coleta de embargos, por isso vem depois
@@ -47,6 +48,16 @@ try {
 }
 
 try {
+  const r = await calcularReincidencia(recorte, classificador);
+  await registrar(recorte, 'reincidencia', r);
+  console.log(`ok     reincidência · ${JSON.stringify(r.contagem)}`);
+} catch (e) {
+  falhas++;
+  await registrar(recorte, 'reincidencia', { estado: 'falhou', falha: String(e.message || e).slice(0, 300) });
+  console.log(`FALHOU reincidência · ${e.message}`);
+}
+
+try {
   const ind = await calcular(recorte);
   const f = ind.total.focos;
   console.log(`ok     indicadores · focos de referência 24 h/7 d/janela: ${f.referencia.h24}/${f.referencia.d7}/${f.referencia.janela} · DETER ${ind.total.deter.alertas} · embargos da crise ${ind.total.embargos.crise.termos}`);
@@ -55,4 +66,4 @@ try {
   console.log(`FALHOU indicadores · ${e.message}`);
 }
 
-if (falhas === lista.length + 2) process.exit(1);
+if (falhas === lista.length + 3) process.exit(1);

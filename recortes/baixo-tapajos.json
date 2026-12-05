@@ -14,7 +14,8 @@
     "satelite_referencia": "AQUA_M-T",
     "sensores_375m": ["NPP-375", "NPP-375D", "NOAA-20", "NOAA-21"],
     "geoestacionarios": ["GOES-19", "GOES-16", "MSG-03"],
-    "geoestacionarios_horas": 72
+    "geoestacionarios_horas": 72,
+    "reincidencia": { "celula_km": 1, "intervalo_min_dias": 3 }
   },
   "deter": { "desde": "2026-08-01", "sobreposicao_minima_ha": 0.5 },
   "queimada": {

@@ -23,6 +23,7 @@ export async function calcular(recorte) {
       fora_de_vigor_na_camada: 0, // desembargados ou cancelados que ainda constem na camada de polígonos
       desembargados: 0,           // desembargados na tabela do Ibama, com ponto dentro da caixa
     },
+    reincidencia: { celulas: 0, com_retorno_7d: 0 }, // células com foco, intervalo sem foco e foco de novo
   });
   const unidades = { recorte: nova(), municipios: cfg.municipios.map(nova), areas: cfg.areas_criticas.map(nova) };
   const dias = { recorte: new Map(), municipios: cfg.municipios.map(() => new Map()), areas: cfg.areas_criticas.map(() => new Map()) };
@@ -105,6 +106,16 @@ export async function calcular(recorte) {
 
   const desembargados = await lerJSON(recorte.arquivo('embargos-desembargados.geojson'));
   for (const f of desembargados?.features || []) paraCada(f.properties.m, f.properties.a, (u) => { u.embargos.desembargados++; });
+
+  // ---- reincidência de focos
+  const reinc = await lerJSON(recorte.arquivo('reincidencia.json'));
+  if (reinc) {
+    const diaRef = Math.floor((agora - 3 * 3600e3) / 86400e3) - reinc.dia0;
+    for (const [, , m, a, episodios] of reinc.celulas) {
+      const recente = episodios.at(-1)[0] >= diaRef - 6;
+      paraCada(m, a, (u) => { u.reincidencia.celulas++; if (recente) u.reincidencia.com_retorno_7d++; });
+    }
+  }
 
   const arruma = (u) => {
     u.deter.area_ha = arred(u.deter.area_ha, 1);
