@@ -5,6 +5,7 @@ import { dia, esc, ha, num, quando, quandoCurto } from '../nucleo/formato.js';
 import { explicar } from '../nucleo/janela.js';
 import { registrar } from '../nucleo/registro.js';
 import { FOLGA, caixaDoRecorte, mapa } from '../mapa/mapa.js';
+import { abrirBoletim } from './boletim.js';
 
 const L = window.L;
 
@@ -67,6 +68,7 @@ export async function montarVisaoGeral(areas) {
         <div><b>${num(a.embargos.crise.termos)}</b>embargos desde ${dia(corte).slice(0, 5)}<br>${num(a.embargos.anteriores.termos)} anteriores</div>
         <div><b>${num(a.deter.alertas)}</b>alertas DETER<br>${esc(ha(a.deter.area_ha))}</div>
       </div>
+      <div class="acoes"><button type="button" data-boletim="${esc(a.id)}">Boletim da área</button></div>
       ${q ? `<div class="queimada">índice de queimada: <b>${esc(ha(q.queimada_ha))}</b> · ${esc(ha(q.queimada_em_embargo_anterior_ha + q.queimada_em_embargo_posterior_ha))} em polígono embargado</div>` : ''}</div>`;
   }).join('');
   const ir = (alvo) => {
@@ -78,8 +80,12 @@ export async function montarVisaoGeral(areas) {
     mapa.flyToBounds(L.latLngBounds([c[1], c[0]], [c[3], c[2]]).pad(0.12), { ...FOLGA, duration: 0.7 });
     registrar('ÁREA', f.properties.nome, 'info');
   };
-  el.addEventListener('click', (e) => { const a = e.target.closest('.area'); if (a) ir(a); });
-  el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { const a = e.target.closest('.area'); if (a) { e.preventDefault(); ir(a); } } });
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-boletim]');
+    if (b) { e.stopPropagation(); abrirBoletim(b.dataset.boletim); return; }
+    const a = e.target.closest('.area'); if (a) ir(a);
+  });
+  el.addEventListener('keydown', (e) => { if (e.target.closest('[data-boletim]')) return; if (e.key === 'Enter' || e.key === ' ') { const a = e.target.closest('.area'); if (a) { e.preventDefault(); ir(a); } } });
 
   // municípios
   document.getElementById('geralMunicipios').innerHTML =

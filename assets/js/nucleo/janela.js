@@ -15,6 +15,9 @@ function abrir(html) {
   corpo().scrollTop = 0;
 }
 
+/** Abre a janela com um conteúdo já montado (por exemplo, o boletim). */
+export const mostrar = (html) => abrir(html);
+
 const lista = (itens) => `<ul>${itens.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
 
 /** Janela de três blocos de uma camada do catálogo. */

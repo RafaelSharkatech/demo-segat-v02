@@ -41,4 +41,5 @@ Todos os dados desta página são públicos. A data e a hora de cada camada fica
 
 - Leaflet 1.9.4, licença BSD de 2 cláusulas (cópia em `assets/vendor/leaflet/`).
 - polygon-clipping 0.15.7, licença MIT (cópia em `assets/vendor/polygon-clipping/`): calcula na página a área de sobreposição entre uma área inserida e os alertas DETER. O arquivo traz embutidas as bibliotecas splaytree (MIT) e robust-predicates (domínio público).
+- jsPDF 4.2.1, licença MIT (cópia em `assets/vendor/jspdf/`): gera o PDF do boletim no navegador.
 - Coleta: `polygon-clipping` (MIT), `shapefile` (BSD de 3 cláusulas), `geotiff` (MIT), `proj4` (MIT), `pngjs` (MIT) e `jpeg-js` (BSD de 3 cláusulas).
