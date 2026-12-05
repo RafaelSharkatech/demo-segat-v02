@@ -214,6 +214,7 @@ export async function queimadaNaArea(geom) {
   const ctx = tela.getContext('2d', { willReadFrequently: true });
   const r = { queimada_ha: 0, sem_dado_ha: 0, na_grade_ha: 0, periodo: res.periodo };
   const ladrilho = (tx, ty) => new Promise((ok, falha) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => falha(new Error('ladrilho do índice não carregou')); im.src = `${estado.base}/queimada/mascara/${z}/${tx}/${ty}.png`; });
+  const pedidos = [];
   for (let ty = ty0; ty <= ty1; ty++) {
     for (let tx = tx0; tx <= tx1; tx++) {
       // trechos de cada linha do ladrilho que ficam dentro do polígono (regra par-ímpar, furos descontados)
@@ -234,19 +235,22 @@ export async function queimadaNaArea(geom) {
         linhas.push(trechos);
       }
       if (linhas.every((t) => !t.length)) continue;
-      ctx.clearRect(0, 0, 256, 256);
-      ctx.drawImage(await ladrilho(tx, ty), 0, 0);
-      const d = ctx.getImageData(0, 0, 256, 256).data;
-      for (let py = 0; py < 256; py++) {
-        const t = linhas[py];
-        if (!t.length) continue;
-        const ha = haDoPixelDoMapa(latDe(ty * 256 + py + 0.5), z);
-        for (let k = 0; k < t.length; k += 2) {
-          for (let px = t[k]; px <= t[k + 1]; px++) {
-            const a = d[(py * 256 + px) * 4 + 3];
-            r.na_grade_ha += ha;
-            if (a === 235 || a === 240 || a === 245) r.queimada_ha += ha; else if (a === 110) r.sem_dado_ha += ha;
-          }
+      pedidos.push({ ty, linhas, imagem: ladrilho(tx, ty) }); // os ladrilhos são pedidos todos de uma vez
+    }
+  }
+  for (const { ty, linhas, imagem } of pedidos) {
+    ctx.clearRect(0, 0, 256, 256);
+    ctx.drawImage(await imagem, 0, 0);
+    const d = ctx.getImageData(0, 0, 256, 256).data;
+    for (let py = 0; py < 256; py++) {
+      const t = linhas[py];
+      if (!t.length) continue;
+      const ha = haDoPixelDoMapa(latDe(ty * 256 + py + 0.5), z);
+      for (let k = 0; k < t.length; k += 2) {
+        for (let px = t[k]; px <= t[k + 1]; px++) {
+          const a = d[(py * 256 + px) * 4 + 3];
+          r.na_grade_ha += ha;
+          if (a === 235 || a === 240 || a === 245) r.queimada_ha += ha; else if (a === 110) r.sem_dado_ha += ha;
         }
       }
     }
