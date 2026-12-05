@@ -2,7 +2,7 @@
 
 import { CAMADAS, blocos, rotulo } from './catalogo.js';
 import { camadaDoManifesto, estado } from './dados.js';
-import { esc, quando } from './formato.js';
+import { dia, esc, quando } from './formato.js';
 import { registrar } from './registro.js';
 
 const dialogo = () => document.getElementById('janela');
@@ -41,7 +41,7 @@ export function fontes() {
     const m = camadaDoManifesto(id);
     if (!m) return `<tr><td>${esc(CAMADAS[id].nome)}</td><td colspan="4">sem registro de coleta</td></tr>`;
     return `<tr><td>${esc(CAMADAS[id].nome)}</td><td>${esc(m.fonte || '')}</td><td>${esc(m.licenca || 'não localizada')}</td>`
-      + `<td>${esc(quando(m.dado_mais_recente))}</td><td>${esc(quando(m.coletado_em))}${m.estado === 'falhou' ? '<br><span class="selo falha">última coleta falhou</span>' : ''}</td></tr>`;
+      + `<td>${esc(m.periodo?.depois?.[1] ? dia(m.periodo.depois[1]) : quando(m.dado_mais_recente))}</td><td>${esc(quando(m.coletado_em))}${m.estado === 'falhou' ? '<br><span class="selo falha">última coleta falhou</span>' : ''}</td></tr>`;
   }).join('');
   const html = `<h2>Fontes e licenças</h2>
     <div class="sub">Recorte ${esc(estado.cfg.nome)}. Todas as camadas desta página são dados públicos, lidos das fontes abaixo.</div>
