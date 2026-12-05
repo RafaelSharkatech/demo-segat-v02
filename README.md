@@ -17,6 +17,7 @@ Página estática: HTML, CSS e JavaScript em módulos, sem servidor de aplicaç�
 - **Área inserida por quem usa a página**: desenhada no mapa, colada como coordenadas ou carregada de arquivo GeoJSON ou KML. Recebe o mesmo cruzamento com focos e alertas. A área em si não é dado oficial: fica rotulada no mapa como inserida pelo usuário, não é salva e não entra nos indicadores.
 
 Cada camada mostra na tela a fonte e a data do dado mais recente. O botão "?" de cada camada abre a explicação em três blocos: o que é real, o que é simulação e o que falta para ser real.
+- **Terras indígenas, áreas em estudo e aldeias** da Funai, consultadas ao vivo pelo navegador a cada abertura, com cópia datada para quando a consulta falha (o rótulo diz qual das duas vale). Para cada uma, a distância até o foco de calor mais próximo. Área em estudo aparece como ponto, sem limite desenhado. A coordenada das aldeias aparece arredondada.
 
 ## O que é cálculo desta página sobre dado real
 

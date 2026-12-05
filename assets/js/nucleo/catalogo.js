@@ -2,7 +2,7 @@
 // O rótulo visível no mapa, a janela de explicação e a janela de fontes saem daqui e do manifesto da coleta.
 
 import { camadaDoManifesto, estado } from './dados.js';
-import { dia, diaCurto, ha_tempo, horasDesde, num, quando, quandoCurto } from './formato.js';
+import { dia, diaCurto, ha_tempo, hora, horasDesde, num, quando, quandoCurto } from './formato.js';
 
 const HORAS_DADO_VELHO = 24;
 
@@ -149,6 +149,30 @@ export const CAMADAS = {
     falta: () => ['Validação do índice contra verificação em campo ou contra produto de área queimada de referência; as faixas do USGS não foram calibradas para a vegetação do recorte.'],
   },
 
+  territorios: {
+    nome: 'Terras indígenas e áreas em estudo',
+    fonteCurta: 'Funai',
+    rotuloVivo: (m) => rotuloFunai(m),
+    real: (m) => textoFunai(m, [
+      'Terras indígenas (polígonos) e áreas em estudo (pontos) publicadas pela Funai dentro do recorte, com nome, etnia e fase do processo.',
+      'Área em estudo aparece como o ponto oficial da Funai. Não há polígono oficial publicado para ela, e nenhum limite é desenhado.',
+      'Para cada uma, a distância até o foco de calor de órbita polar mais próximo nas últimas 24 horas e nos últimos 7 dias antes da coleta, e quantos focos caíram dentro da terra. A distância é medida da borda do polígono, ou do ponto.',
+    ]),
+  },
+
+  aldeias: {
+    nome: 'Aldeias',
+    fonteCurta: 'Funai',
+    manifesto: 'territorios',
+    rotuloVivo: (m) => rotuloFunai(m),
+    real: (m) => textoFunai(m, [
+      'Aldeias cadastradas pela Funai dentro do recorte, com nome, município e data do cadastro.',
+      m?.aldeia_mais_recente ? `O cadastro de aldeia mais recente no recorte é de ${dia(m.aldeia_mais_recente)}: a camada da Funai não é atualizada com frequência.` : null,
+      'A coordenada de cada aldeia é pública na Funai. Nesta visão a página mostra a coordenada arredondada a duas casas decimais (cerca de 1 km) e desenha o ponto na posição arredondada.',
+    ]),
+    simulacao: () => ['Nada no dado é simulado. O arredondamento da coordenada é um comportamento desta tela, não uma mudança no dado da Funai.'],
+  },
+
   // Conta derivada do índice de queimada e dos embargos: usa o registro de geração do índice.
   cobertura: {
     nome: 'Cobertura do embargo',
@@ -194,11 +218,32 @@ export const CAMADAS = {
   },
 };
 
+/** Rótulo das camadas da Funai: diz se o dado foi consultado agora ou se é a cópia datada. */
+function rotuloFunai(m) {
+  const f = estado.funai, copia = m?.copia_de ? `cópia de ${diaCurto(m.copia_de)}` : 'cópia';
+  if (f?.origem === 'ao-vivo') return { classe: 'real', texto: `dado real · Funai · consultado agora, às ${hora(f.quando).slice(0, 5)}` };
+  if (f?.origem === 'copia') return { classe: 'aviso', texto: `dado real · Funai · ${copia} · a consulta à Funai falhou` };
+  if (f?.origem === 'indisponivel') return { classe: 'falha', texto: 'indisponível · Funai não respondeu e não há cópia' };
+  return { classe: 'real', texto: `dado real · Funai · ${copia} · consultando a Funai` };
+}
+function textoFunai(m, linhas) {
+  const f = estado.funai;
+  return [
+    ...linhas,
+    f?.origem === 'ao-vivo' ? `Consultado direto na Funai por esta página, às ${hora(f.quando).slice(0, 5)}.`
+      : f?.origem === 'copia' ? `A consulta à Funai falhou agora (${f.motivo}). A tela mostra a cópia de ${dia(m?.copia_de)}.`
+        : `Cópia de ${dia(m?.copia_de)}, enquanto a consulta à Funai não responde.`,
+    m?.dado_mais_recente ? `Na cópia, a atualização mais recente de terra indígena é de ${dia(m.dado_mais_recente)}.` : null,
+  ];
+}
+
 /** Rótulo visível de uma camada: classe (real, aviso, falha, sim) e texto curto. */
 export function rotulo(id) {
   const def = CAMADAS[id];
   if (def?.rotuloFixo) return def.rotuloFixo;
   const m = camadaDoManifesto(def?.manifesto || id);
+  const vivo = def?.rotuloVivo?.(m);
+  if (vivo) return vivo;
   if (!m) return { classe: 'falha', texto: 'indisponível · sem registro de coleta' };
   const atualizado = def.textoData ? def.textoData(m) : m.dado_mais_recente ? `até ${quandoCurto(m.dado_mais_recente)}` : `lido em ${quandoCurto(m.coletado_em).slice(0, 5)}`;
   if (m.estado === 'falhou') {

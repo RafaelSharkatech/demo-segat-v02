@@ -13,7 +13,7 @@ Todos os dados desta página são públicos. A data e a hora de cada camada fica
 | APA Alter do Chão | MMA, Cadastro Nacional de Unidades de Conservação (CNUC), versão 08/2025 | `dados.mma.gov.br/dataset/unidadesdeconservacao` | CC BY |
 | Flona do Tapajós | ICMBio, lido no servidor do Ibama | `pamgia.ibama.gov.br/…/lim_unidade_conservacao_a` | Não localizada |
 | PAE Lago Grande e PA Moju I e II | Incra, lido no servidor do Ibama | `pamgia.ibama.gov.br/…/assentamentos_incra` | Não localizada |
-| Terras indígenas | Funai, cópia de 04/12/2026 | `geoserver.funai.gov.br/geoserver/ows` | Reprodução permitida desde que citada a fonte |
+| Terras indígenas, áreas em estudo e aldeias | Funai, consulta ao vivo pelo navegador; cópia de 04/12/2026 em `dados/*/funai/` | `geoserver.funai.gov.br/geoserver/ows` | Reprodução permitida desde que citada a fonte |
 | Rodovias | DNIT, lido no servidor do Ibama | `pamgia.ibama.gov.br/…/tra_trecho_rodoviario_l` | Não localizada |
 | Massas d'água, sedes e municípios vizinhos | Lidos no servidor do Ibama, com crédito a IBGE e DNIT | `pamgia.ibama.gov.br/server/rest/services/01_Publicacoes_Bases` | Não localizada |
 

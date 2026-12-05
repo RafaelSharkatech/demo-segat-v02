@@ -25,6 +25,7 @@
       <button data-tab="embargos" type="button">Embargos</button>
       <button data-tab="fogo" type="button">Fogo e alertas</button>
       <button data-tab="queimada" type="button">Queimada</button>
+      <button data-tab="territorios" type="button">Territórios</button>
     </nav>
 
     <section class="tab active" id="tab-geral">
@@ -138,6 +139,33 @@
         <div class="muted" id="deterNota"></div>
       </div>
     </section>
+    <section class="tab" id="tab-territorios">
+      <h2>Territórios indígenas</h2>
+      <div class="sub">Terras indígenas, áreas em estudo e aldeias publicadas pela Funai dentro do recorte, com a distância até o foco de calor mais próximo.</div>
+      <div class="card">
+        <h3>Origem do dado</h3>
+        <div id="terOrigem"></div>
+        <div class="acoes"><button type="button" id="terConsultar">Consultar a Funai de novo</button></div>
+        <div class="muted">A página consulta a Funai direto, a cada abertura. Se a consulta falha, mostra a cópia datada e diz isso.</div>
+      </div>
+      <div class="card">
+        <h3>Terras indígenas <span class="muted" id="terTisN"></span></h3>
+        <table id="terTis" class="clicavel"></table>
+        <div class="muted">Distância da borda da terra até o foco de calor de órbita polar mais próximo, antes da coleta. "Focos dentro" quando o foco caiu dentro do limite.</div>
+      </div>
+      <div class="card">
+        <h3>Áreas em estudo</h3>
+        <table id="terEstudo" class="clicavel"></table>
+        <div class="muted">Ponto oficial da Funai. Não há polígono oficial publicado para estas áreas, e nenhum limite é desenhado. A distância é medida do ponto.</div>
+      </div>
+      <div class="card">
+        <h3>Aldeias <span class="muted" id="terAldeiasN"></span></h3>
+        <label class="marcar"><input type="checkbox" id="terAldeiasLigar"> mostrar no mapa</label>
+        <div class="list" id="terAldeias"></div>
+        <div class="muted" id="terAldeiasNota"></div>
+      </div>
+    </section>
+
     <section class="tab" id="tab-queimada">
       <h2>Índice espectral de queimada</h2>
       <div class="sub" id="qmPeriodo"></div>

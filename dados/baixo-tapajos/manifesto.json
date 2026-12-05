@@ -249,7 +249,28 @@
       "arquivos": [
         "reincidencia.json"
       ]
+    },
+    "territorios": {
+      "estado": "ok",
+      "coletado_em": "2026-12-04T12:00:00Z",
+      "copia_de": "2026-12-04",
+      "dado_mais_recente": "2026-09-22",
+      "aldeia_mais_recente": "2022-04-01",
+      "contagem": {
+        "terras_indigenas": 5,
+        "areas_em_estudo": 3,
+        "aldeias": 61
+      },
+      "fonte": "Funai, GeoServer (camadas tis_poligonais, tis_pontos e aldeias_pontos)",
+      "endereco": "https://geoserver.funai.gov.br/geoserver/ows",
+      "licenca": "Reprodução permitida desde que citada a fonte",
+      "nota": "Cópia datada. A página consulta a Funai ao vivo e usa esta cópia quando a consulta falha.",
+      "arquivos": [
+        "funai/tis_poligonais.geojson",
+        "funai/tis_pontos.geojson",
+        "funai/aldeias_pontos.geojson"
+      ]
     }
   },
-  "gerado_em": "2026-12-05T03:01:12Z"
+  "gerado_em": "2026-12-05T03:41:00Z"
 }

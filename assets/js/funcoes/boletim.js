@@ -6,6 +6,7 @@ import { dia, esc, ha, num, quando } from '../nucleo/formato.js';
 import { caixaDe, poligonosDe } from '../nucleo/geometria.js';
 import { mostrar } from '../nucleo/janela.js';
 import { avisar, registrar } from '../nucleo/registro.js';
+import { distanciasDasTerras } from './territorios.js';
 
 const NOMES_FAIXA = ['moderada-baixa', 'moderada-alta', 'alta'];
 const pct = (parte, todo) => (todo > 0 ? `${num((100 * parte) / todo, 1)}%` : '—');
@@ -122,6 +123,20 @@ export async function conteudoDoBoletim(idArea, agora = new Date()) {
         aviso: ressalva(camadaDoManifesto('queimada')),
       });
     }
+  }
+
+  // terras indígenas da área: distância até o foco mais próximo, com a origem do dado da Funai
+  const nomesTi = (def.partes || []).filter((p) => p.tipo === 'funai-copia').flatMap((p) => p.nomes || []);
+  const ter = nomesTi.length ? await distanciasDasTerras(nomesTi).catch(() => null) : null;
+  if (ter?.terras.length) {
+    const dist = (x) => (x.km === null ? 'nenhum foco no recorte' : x.dentro ? `${num(x.dentro)} ${x.dentro === 1 ? 'foco' : 'focos'} dentro da terra` : `foco mais próximo a ${num(x.km, 1)} km da borda`);
+    const mTer = camadaDoManifesto('territorios');
+    secoes.push({
+      titulo: 'Terras indígenas',
+      linhas: ter.terras.map((t) => `${t.nome} (${t.fase || 'fase não informada'}; ${t.etnia || 'etnia não informada'}). Últimas 24 horas: ${dist(t.h24)}. Últimos 7 dias: ${dist(t.d7)}.`),
+      fonte: `Funai, ${ter.origem?.origem === 'ao-vivo' ? `consultada por esta página em ${quando(ter.origem.quando.toISOString())}` : `cópia de ${dia(mTer?.copia_de)}`} · focos do INPE, satélites de órbita polar, até ${quando(mFocos?.dado_mais_recente)}`,
+      aviso: ter.origem?.origem === 'copia' ? `A consulta à Funai falhou; os limites são os da cópia de ${dia(mTer?.copia_de)}.` : null,
+    });
   }
 
   const notas = [

@@ -5,6 +5,7 @@ export const estado = {
   manifesto: null,   // dados/<id>/manifesto.json
   indicadores: null, // dados/<id>/indicadores.json
   base: '',
+  funai: null,       // origem do dado da Funai nesta sessão: { origem: 'ao-vivo' | 'copia', quando, motivo }
 };
 
 const guardados = new Map();
