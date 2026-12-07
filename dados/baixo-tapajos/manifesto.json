@@ -32,17 +32,17 @@
     },
     "embargos": {
       "estado": "ok",
-      "coletado_em": "2026-12-05T06:10:00Z",
+      "coletado_em": "2026-12-07T16:44:40Z",
       "dado_mais_recente": "2026-12-04T15:16:33Z",
       "contagem": {
-        "total": 1326,
+        "total": 1322,
         "crise": 45,
-        "anteriores": 1281,
+        "anteriores": 1277,
         "sem_geometria": 0,
         "por_periodo": {
           "2025": 134,
           "2026": 163,
-          "antes-2020": 600,
+          "antes-2020": 596,
           "2020-2024": 384,
           "crise": 45
         }
@@ -59,16 +59,16 @@
     },
     "focos": {
       "estado": "ok",
-      "coletado_em": "2026-12-05T06:10:09Z",
-      "dado_mais_recente": "2026-12-05T05:30:00Z",
+      "coletado_em": "2026-12-07T16:44:49Z",
+      "dado_mais_recente": "2026-12-07T05:16:00Z",
       "janela": {
-        "desde": "2026-10-06T06:10:00Z",
+        "desde": "2026-10-08T16:44:40Z",
         "dias": 60
       },
       "contagem": {
-        "polares_na_janela": 135517,
-        "referencia_na_janela": 4652,
-        "geoestacionarios_recentes": 652
+        "polares_na_janela": 121359,
+        "referencia_na_janela": 4610,
+        "geoestacionarios_recentes": 164
       },
       "satelites": [
         "AQUA_M-M",
@@ -95,7 +95,7 @@
     },
     "deter": {
       "estado": "ok",
-      "coletado_em": "2026-12-05T06:10:13Z",
+      "coletado_em": "2026-12-07T16:44:54Z",
       "dado_mais_recente": "2026-11-25",
       "base_atualizada_em": "2026-11-27",
       "desde": "2026-08-01",
@@ -114,17 +114,17 @@
     },
     "desembargos": {
       "estado": "ok",
-      "coletado_em": "2026-12-05T06:10:25Z",
-      "dado_mais_recente": "2026-12-04T03:57:11Z",
+      "coletado_em": "2026-12-07T16:45:06Z",
+      "dado_mais_recente": "2026-12-07T03:52:44Z",
       "contagem": {
-        "termos_na_camada": 1326,
+        "termos_na_camada": 1322,
         "vigentes": 1321,
         "desembargados_na_camada": 0,
         "cancelados_na_camada": 0,
-        "nao_encontrados": 5,
-        "desembargados_fora_da_camada": 63,
+        "nao_encontrados": 1,
+        "desembargados_fora_da_camada": 65,
         "cancelados_fora_da_camada": 51,
-        "registros_na_tabela": 117550
+        "registros_na_tabela": 117567
       },
       "fonte": "Ibama, dados abertos: Fiscalização, termo de embargo (tabela)",
       "endereco": "https://stibamadadosabertosprd.blob.core.windows.net/dados-abertos/dados/TERMOS_DE_EMBARGO/TERMO_EMBARGO/termo_de_embargo.csv",
@@ -152,10 +152,10 @@
     },
     "vigilancia": {
       "estado": "ok",
-      "coletado_em": "2026-12-05T06:10:32Z",
+      "coletado_em": "2026-12-07T16:45:12Z",
       "contagem": {
-        "com_poligono": 990,
-        "com_foco": 362,
+        "com_poligono": 987,
+        "com_foco": 352,
         "com_alerta": 158,
         "falhas_de_geometria": 0
       },
@@ -229,18 +229,18 @@
     },
     "reincidencia": {
       "estado": "ok",
-      "coletado_em": "2026-12-05T06:10:33Z",
-      "dado_mais_recente": "2026-12-05T05:30:00Z",
+      "coletado_em": "2026-12-07T16:45:12Z",
+      "dado_mais_recente": "2026-12-07T05:16:00Z",
       "contagem": {
-        "celulas_com_foco": 12733,
-        "celulas_com_reincidencia": 4647,
-        "contam": 2020,
-        "focos_na_janela": 135517
+        "celulas_com_foco": 12528,
+        "celulas_com_reincidencia": 4482,
+        "contam": 1962,
+        "focos_na_janela": 121359
       },
       "celula_km": 1,
       "intervalo_min_dias": 3,
       "janela": {
-        "desde": "2026-10-06T06:10:00Z",
+        "desde": "2026-10-08T16:44:40Z",
         "dias": 60
       },
       "fonte": "INPE, Programa Queimadas (focos de calor)",
@@ -273,8 +273,8 @@
     },
     "previsao": {
       "estado": "ok",
-      "coletado_em": "2026-12-05T06:10:29Z",
-      "dado_mais_recente": "2026-12-05T05:21:17Z",
+      "coletado_em": "2026-12-07T16:45:09Z",
+      "dado_mais_recente": "2026-12-07T13:17:14Z",
       "contagem": {
         "pontos": 7,
         "chamadas": 7,
@@ -290,5 +290,5 @@
       ]
     }
   },
-  "gerado_em": "2026-12-05T06:10:33Z"
+  "gerado_em": "2026-12-07T16:45:12Z"
 }
