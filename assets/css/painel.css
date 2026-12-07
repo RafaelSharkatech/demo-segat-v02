@@ -188,6 +188,7 @@ label.ctl input{accent-color:#C46BB0;min-width:0}
 label.ctl output{font-family:var(--mono);text-align:right;color:var(--ink)}
 .campos select{background:var(--bg2);color:var(--ink);border:1px solid var(--line2);border-radius:4px;padding:5px 6px;font:12px var(--sans);min-width:0;width:100%}
 #simResultado .selo{display:inline-block;margin:10px 0 2px}
+#simOrigem .velha{color:var(--amber)}
 .rot-estudo{background:rgba(18,24,21,.85);border:1px dashed #F7D774;box-shadow:none;color:#F7D774;font:10px var(--mono);padding:1px 5px}
 .rot-estudo::before{display:none}
 table.clicavel tr[data-ti],table.clicavel tr[data-estudo]{cursor:pointer}

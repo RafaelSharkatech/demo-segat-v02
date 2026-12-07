@@ -3,7 +3,7 @@
 // O rótulo "simulação ilustrativa, não validada" fica sempre à vista, no cartão e sobre a área no mapa.
 
 import { arquivo, camadaDoManifesto, estado, referencia } from '../nucleo/dados.js';
-import { dataHoraCurta, esc, ha, num } from '../nucleo/formato.js';
+import { dataHoraCurta, esc, ha, ha_tempo, horasDesde, num } from '../nucleo/formato.js';
 import { areaHa, distanciaKm, geometriasCruzam, pontoEmGeometria } from '../nucleo/geometria.js';
 import { registrar } from '../nucleo/registro.js';
 import { FOLGA, adicionarCamada, camadaPorId, desenharPainel, ligar, mapa, telaVetores } from '../mapa/mapa.js';
@@ -46,12 +46,14 @@ export async function agrupar() {
   })).sort((a, b) => b.n - a.n || b.ultimo - a.ultimo);
 }
 
-/** Ponto de previsão mais próximo e as horas ainda válidas (a cada 3 horas, até 48 horas à frente). */
+/** Ponto de previsão mais próximo e as horas ainda válidas (com pelo menos 3 horas entre uma e outra, até 48 horas à frente). */
 export function horasDePrevisao(lon, lat, agoraMs = Date.now()) {
   if (!previsao?.pontos?.length) return null;
   const ponto = previsao.pontos.map((p) => ({ p, km: distanciaKm(lon, lat, p.lon, p.lat) })).sort((a, b) => a.km - b.km)[0];
   const inicio = Math.floor(agoraMs / 3600e3) * 3600e3;
-  const horas = ponto.p.horas.filter((h) => { const t = Date.parse(h[0]); return t >= inicio && t <= inicio + 48 * 3600e3; }).filter((h, i) => i % 3 === 0);
+  // a fonte traz hora a hora no começo e de 6 em 6 horas no fim do prazo: fica uma hora a cada 3, ou a seguinte que houver
+  let ultima = -Infinity;
+  const horas = ponto.p.horas.filter((h) => { const t = Date.parse(h[0]); if (t < inicio || t > inicio + 48 * 3600e3 || t - ultima < 3 * 3600e3) return false; ultima = t; return true; });
   return { ponto: ponto.p, km: ponto.km, horas };
 }
 
@@ -87,6 +89,13 @@ export const ultimaSimulacao = () => ultima;
 
 // ------------------------------------------------------------------ tela
 
+/** "coletada em 05/12 03:10", com a idade quando a coleta tem mais de um dia. */
+function coletaDaPrevisao() {
+  const iso = previsao?.coletado_em;
+  if (!iso) return '';
+  return `coletada em ${dataHoraCurta(iso)}${horasDesde(iso) > 24 ? ` (${ha_tempo(iso)})` : ''}`;
+}
+
 function garantirCamada() {
   if (camadaPorId('simulacao')) { ligar('simulacao', true); return; }
   adicionarCamada({
@@ -108,7 +117,8 @@ function aplicarPrevisao() {
   el('simDir').value = h[2]; el('simVel').value = Math.round(h[1] * 3.6); el('simUmi').value = h[3];
   mostrarValores();
   origemDosValores = { hora: h[0], ponto: p.ponto.nome, km: p.km };
-  el('simOrigem').innerHTML = `Vento e umidade: <b>previsão de ${esc(dataHoraCurta(h[0]))}</b> · MET Norway · ponto ${esc(p.ponto.nome)}, a ${num(p.km, 0)} km do ponto de partida. A hora que vem escolhida é a de menor umidade prevista nas próximas 24 horas; o valor dela é aplicado a todo o período simulado.`;
+  const coleta = coletaDaPrevisao();
+  el('simOrigem').innerHTML = `Vento e umidade: <b>previsão de ${esc(dataHoraCurta(h[0]))}</b> · MET Norway${coleta ? ` · <span class="${horasDesde(previsao.coletado_em) > 24 ? 'velha' : ''}">${esc(coleta)}</span>` : ''} · ponto ${esc(p.ponto.nome)}, a ${num(p.km, 0)} km do ponto de partida. A hora que vem escolhida é a de menor umidade prevista nas próximas 24 horas; o valor dela é aplicado a todo o período simulado.`;
 }
 
 function preencherHoras() {
@@ -117,7 +127,7 @@ function preencherHoras() {
   if (!p || !p.horas.length) {
     sel.innerHTML = '<option value="">ajuste manual</option>'; sel.disabled = true;
     el('simAviso').textContent = !previsao ? 'A previsão de vento e umidade não está disponível nesta coleta. A simulação usa só os valores ajustados à mão.'
-      : a ? 'A previsão coletada já venceu: não cobre mais as próximas horas. A simulação usa só os valores ajustados à mão.' : '';
+      : a ? `A previsão ${coletaDaPrevisao() || 'coletada'} já venceu: não cobre mais as próximas horas. A simulação usa só os valores ajustados à mão.` : '';
   } else {
     sel.disabled = false; el('simAviso').textContent = '';
     sel.innerHTML = p.horas.map((h) => `<option data-h='${JSON.stringify(h)}'>${esc(dataHoraCurta(h[0]))} · ${Math.round(h[1] * 3.6)} km/h · ${h[3]} %</option>`).join('') + '<option value="">ajuste manual</option>';
@@ -158,7 +168,8 @@ function simular() {
   const estudo = funai ? funai.estudo.features.filter((f) => pontoEmGeometria(f.geometry.coordinates[0], f.geometry.coordinates[1], e48.geom)).map((f) => f.properties.terrai_nome) : null;
   ultima = { partida: { lon: a.lon, lat: a.lat, focos: a.n }, ...v, origem: origemDosValores, e24, e48, aldeias, terras, estudo };
 
-  const origem = origemDosValores === 'mao' ? 'valor ajustado à mão' : `previsão de ${dataHoraCurta(origemDosValores.hora)}, ponto ${origemDosValores.ponto}`;
+  const coleta = coletaDaPrevisao();
+  const origem = origemDosValores === 'mao' ? 'valor ajustado à mão' : `previsão de ${dataHoraCurta(origemDosValores.hora)}${coleta ? `, ${coleta}` : ''}, ponto ${origemDosValores.ponto}`;
   const lista = (x) => (x === null ? 'dado da Funai indisponível' : x.length ? `${num(x.length)}: ${x.join('; ')}` : 'nenhuma');
   el('simResultado').innerHTML = `<div class="selo sim">${ROTULO}</div><dl class="kv">`
     + `<dt>Ponto de partida (dado real)</dt><dd>centro de ${plural(a.n, 'foco', 'focos')}</dd>`
