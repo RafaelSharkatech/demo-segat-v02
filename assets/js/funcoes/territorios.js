@@ -2,7 +2,7 @@
 // A página consulta a Funai ao vivo; se a consulta falhar, usa a cópia datada do repositório. O rótulo diz qual das duas vale.
 
 import { arquivo, camadaDoManifesto, estado, referencia } from '../nucleo/dados.js';
-import { dia, esc, ha, hora, num } from '../nucleo/formato.js';
+import { dia, esc, ha, hora, num, quandoCurto } from '../nucleo/formato.js';
 import { caixaDe, distanciaKm, poligonosDe, pontoEmGeometria } from '../nucleo/geometria.js';
 import { registrar } from '../nucleo/registro.js';
 import { FOLGA, adicionarCamada, desenharPainel, ligar, mapa, telaVetores } from '../mapa/mapa.js';
@@ -108,6 +108,8 @@ export function definirNivelAldeias(nivel) {
 /** Coleções da Funai em uso (ao vivo ou cópia), ou null se nada carregou. */
 export const dadosFunai = () => dados;
 
+/** "até a coleta de 05/12 03:10": a distância usa os focos da última coleta, não os de agora. */
+const ateAColeta = () => `até a coleta de ${quandoCurto(referencia().toISOString())}`;
 const textoDist = (x, casas = 1) => (!x || x.km === null ? 'sem foco' : x.dentro ? `${plural(x.dentro, 'foco', 'focos')} dentro` : `${num(x.km, casas)} km`);
 
 /** Distâncias das terras indígenas com os nomes dados, para o boletim. Devolve também a origem do dado. */
@@ -134,14 +136,14 @@ function balaoTerra(p, chave, estudo) {
     + `Etnia: ${esc(p.etnia_nome || '—')}<br>`
     + (estudo ? '' : `Área: ${esc(ha(p.superficie_perimetro_ha))}<br>Municípios: ${esc((p.municipio_nome || '—').replace(/,/g, ', '))}<br>`)
     + (p.data_atualizacao ? `Atualizada na Funai em ${esc(p.data_atualizacao)}<br>` : '')
-    + `<div class="cruz"><b>Foco de calor mais próximo</b><br>Últimas 24 horas: ${esc(d ? textoDist(d.h24) : 'calculando')}<br>Últimos 7 dias: ${esc(d ? textoDist(d.d7) : 'calculando')}</div>`;
+    + `<div class="cruz"><b>Foco de calor mais próximo, ${esc(ateAColeta())}</b><br>Últimas 24 horas: ${esc(d ? textoDist(d.h24) : 'calculando')}<br>Últimos 7 dias: ${esc(d ? textoDist(d.d7) : 'calculando')}</div>`;
 }
 
 function balaoAldeia(f) {
   const p = f.properties, d = distancias?.[chaveAldeia(p)];
   return `<b class="titulo">${esc(p.nome_aldeia)}</b><span class="selo">aldeia · cadastro de ${esc(p.data_cadastro || 'data não informada')}</span><br>`
     + `Município: ${esc(p.nommunic || '—')}<br>Coordenada: ${esc(coordAldeia(f))}<br>`
-    + `<div class="cruz"><b>Foco de calor mais próximo</b><br>Últimos 7 dias: ${esc(d ? textoDist(d.d7, nivelAldeias === 'completa' ? 1 : 0) : 'calculando')}</div>`;
+    + `<div class="cruz"><b>Foco de calor mais próximo, ${esc(ateAColeta())}</b><br>Últimos 7 dias: ${esc(d ? textoDist(d.d7, nivelAldeias === 'completa' ? 1 : 0) : 'calculando')}</div>`;
 }
 
 // Posições que o rótulo de uma área em estudo pode ter em relação ao ponto, na ordem de preferência:
@@ -202,6 +204,7 @@ function desenharAba() {
   if (!dados) { for (const id of ['terTis', 'terEstudo', 'terAldeias']) el(id).innerHTML = ''; return; }
   const dist = (chave, k, casas) => (distancias ? textoDist(distancias[chave]?.[k], casas) : 'calculando');
   el('terTisN').textContent = `· ${num(dados.tis.features.length)} no recorte`;
+  el('terAteColeta').textContent = ateAColeta();
   el('terTis').innerHTML = '<tr><th>Terra indígena</th><th>Fase</th><th class="n">Foco 24 h</th><th class="n">Foco 7 dias</th></tr>'
     + dados.tis.features.map((x, i) => { const p = x.properties, c = chaveTi(p); return `<tr data-ti="${i}"><td>${esc(p.terrai_nome)}<br><small>${esc(p.etnia_nome || '')} · ${esc(ha(p.superficie_perimetro_ha))}</small></td><td>${esc(p.fase_ti || '—')}</td><td class="n">${esc(dist(c, 'h24'))}</td><td class="n">${esc(dist(c, 'd7'))}</td></tr>`; }).join('');
   el('terEstudo').innerHTML = '<tr><th>Área em estudo</th><th class="n">Foco 24 h</th><th class="n">Foco 7 dias</th></tr>'
@@ -211,7 +214,7 @@ function desenharAba() {
   el('terAldeias').innerHTML = nivelAldeias === 'oculta' ? '<div class="vazio">Aldeias não aparecem nesta visão.</div>'
     : aldeias.map(({ x, i }) => { const p = x.properties; return `<div class="item" data-aldeia="${i}"><span>${esc(dist(chaveAldeia(p), 'd7', nivelAldeias === 'completa' ? 1 : 0))}</span><span>${esc(p.nome_aldeia)} · ${esc(p.nommunic || '')}</span><span>${esc(p.data_cadastro || '')}</span></div>`; }).join('');
   const recente = dados.aldeias.features.map((x) => isoDe(x.properties.data_cadastro)).filter(Boolean).sort().at(-1);
-  el('terAldeiasNota').textContent = `Ordenadas pela distância até o foco de calor mais próximo nos últimos 7 dias. ${recente ? `O cadastro mais recente é de ${dia(recente)}: a camada de aldeias da Funai não é atualizada com frequência. ` : ''}`
+  el('terAldeiasNota').textContent = `Ordenadas pela distância até o foco de calor mais próximo nos últimos 7 dias, ${ateAColeta()}. ${recente ? `O cadastro mais recente é de ${dia(recente)}: a camada de aldeias da Funai não é atualizada com frequência. ` : ''}`
     + (nivelAldeias === 'arredondada' ? 'A coordenada é pública na Funai; nesta visão ela aparece arredondada a duas casas (cerca de 1 km), e a distância, em quilômetros inteiros.' : nivelAldeias === 'completa' ? 'Nesta visão a coordenada aparece completa, como a Funai publica.' : '');
 }
 

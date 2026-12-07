@@ -141,7 +141,10 @@ export async function conteudoDoBoletim(idArea, agora = new Date()) {
     const mTer = camadaDoManifesto('territorios');
     secoes.push({
       titulo: 'Terras indígenas',
-      linhas: ter.terras.map((t) => `${t.nome} (${t.fase || 'fase não informada'}; ${t.etnia || 'etnia não informada'}). Últimas 24 horas: ${dist(t.h24)}. Últimos 7 dias: ${dist(t.d7)}.`),
+      linhas: [
+        `Distâncias contadas até a coleta dos focos, de ${quando(mFocos?.coletado_em)}.`,
+        ...ter.terras.map((t) => `${t.nome} (${t.fase || 'fase não informada'}; ${t.etnia || 'etnia não informada'}). Últimas 24 horas até a coleta: ${dist(t.h24)}. Últimos 7 dias: ${dist(t.d7)}.`),
+      ],
       fonte: `Funai, ${ter.origem?.origem === 'ao-vivo' ? `consultada por esta página em ${quando(ter.origem.quando.toISOString())}` : `cópia de ${dia(mTer?.copia_de)}`} · focos do INPE, satélites de órbita polar, até ${quando(mFocos?.dado_mais_recente)}`,
       aviso: ter.origem?.origem === 'copia' ? `A consulta à Funai falhou; os limites são os da cópia de ${dia(mTer?.copia_de)}.` : null,
     });
