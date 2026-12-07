@@ -212,11 +212,13 @@ function desenharResumo() {
   const comFoco = comPoligono.filter((f) => focosDe(f.properties) > 0);
   const comAlerta = comPoligono.filter((f) => cruzamentoDe(f.properties)?.d);
   const haAlerta = comAlerta.reduce((s, f) => s + cruzamentoDe(f.properties).d[1], 0);
+  const foraDaTabela = v.filter((f) => !situacaoDe(f.properties)).length;
   el.innerHTML = `<dt>Termos vigentes no mapa</dt><dd>${num(v.length)}</dd>`
     + `<dt>Com polígono</dt><dd>${num(comPoligono.length)}</dd>`
     + `<dt>Com foco dentro depois do embargo</dt><dd class="foco">${num(comFoco.length)}</dd>`
     + `<dt>Cruzados por alerta DETER posterior</dt><dd>${num(comAlerta.length)} · ${esc(ha(haAlerta))}</dd>`
-    + (indice ? `<dt>Com área classificada como queimada pelo índice</dt><dd>${num(comPoligono.filter((f) => (queimadaDe(f.properties)?.[0] || 0) > 0).length)}</dd>` : '');
+    + (indice ? `<dt>Com área classificada como queimada pelo índice</dt><dd>${num(comPoligono.filter((f) => (queimadaDe(f.properties)?.[0] || 0) > 0).length)}</dd>` : '')
+    + (situacao && foraDaTabela ? `<dt>Ainda não constam na tabela do Ibama (vigência não conferida)</dt><dd>${num(foraDaTabela)}</dd>` : '');
 }
 
 /** Cobertura do embargo: onde o índice marcou queimada em relação aos polígonos embargados. Números da geração do índice. */

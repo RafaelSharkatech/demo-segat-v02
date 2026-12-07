@@ -18,8 +18,9 @@ export async function calcular(recorte) {
     focos: { referencia: { h24: 0, d7: 0, janela: 0 }, polares: { h24: 0, d7: 0, janela: 0 }, pico: null, mais_recente: null },
     deter: { alertas: 0, area_ha: 0, por_classe: {} },
     embargos: {
-      crise: { termos: 0, area_ha: 0, sem_poligono: 0, com_foco: 0, com_alerta: 0, por_tipo: {} },
-      anteriores: { termos: 0, area_ha: 0, sem_poligono: 0, com_foco: 0, com_alerta: 0 },
+      // nao_conferidos: termos da camada que ainda não constam na tabela de situação do Ibama
+      crise: { termos: 0, area_ha: 0, sem_poligono: 0, com_foco: 0, com_alerta: 0, nao_conferidos: 0, por_tipo: {} },
+      anteriores: { termos: 0, area_ha: 0, sem_poligono: 0, com_foco: 0, com_alerta: 0, nao_conferidos: 0 },
       fora_de_vigor_na_camada: 0, // desembargados ou cancelados que ainda constem na camada de polígonos
       desembargados: 0,           // desembargados na tabela do Ibama, com ponto dentro da caixa
     },
@@ -85,7 +86,8 @@ export async function calcular(recorte) {
   }
 
   // ---- embargos: só os vigentes entram nas contagens de termos
-  const situacao = (await lerJSON(recorte.arquivo('embargos-situacao.json')))?.situacoes || {};
+  const tabela = await lerJSON(recorte.arquivo('embargos-situacao.json'));
+  const situacao = tabela?.situacoes || {};
   const vigilancia = (await lerJSON(recorte.arquivo('embargos-vigilancia.json')))?.termos || {};
   for (const [arquivo, grupo] of [['embargos-crise.geojson', 'crise'], ['embargos-anteriores.geojson', 'anteriores']]) {
     const dado = await lerJSON(recorte.arquivo(arquivo));
@@ -96,6 +98,7 @@ export async function calcular(recorte) {
         if (s === 'd' || s === 'c') { u.embargos.fora_de_vigor_na_camada++; return; }
         const g = u.embargos[grupo];
         g.termos++;
+        if (tabela && !s) g.nao_conferidos++;
         if (v?.f) g.com_foco++;
         if (v?.d) g.com_alerta++;
         if (p.sem_poligono) g.sem_poligono++; else g.area_ha += p.area_poligono_ha || 0;
@@ -122,6 +125,8 @@ export async function calcular(recorte) {
     for (const c of Object.values(u.deter.por_classe)) c.area_ha = arred(c.area_ha, 1);
     u.embargos.crise.area_ha = arred(u.embargos.crise.area_ha, 1);
     u.embargos.anteriores.area_ha = arred(u.embargos.anteriores.area_ha, 1);
+    // sem a tabela de situação nenhum termo foi conferido: o número não se aplica
+    if (!tabela) { delete u.embargos.crise.nao_conferidos; delete u.embargos.anteriores.nao_conferidos; }
     return u;
   };
 

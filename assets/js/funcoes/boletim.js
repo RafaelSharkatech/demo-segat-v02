@@ -16,6 +16,12 @@ const poligonos = (n) => `${num(n)} ${n === 1 ? 'polígono' : 'polígonos'}`;
 /** Partes da data no horário de Brasília. */
 const brasilia = (d) => { const x = new Date(d.getTime() - 3 * 3600e3); return { ano: x.getUTCFullYear(), mes: pad(x.getUTCMonth() + 1), dia: pad(x.getUTCDate()), hora: pad(x.getUTCHours()), min: pad(x.getUTCMinutes()) }; };
 
+/** Trecho da fonte dos embargos: quantos termos da área ainda não constam na tabela de situação. */
+function naoConstam(crise = 0, anteriores = 0) {
+  const n = crise + anteriores;
+  return n ? ` · ${num(n)} ${n === 1 ? 'termo da área ainda não consta' : 'termos da área ainda não constam'} na tabela` : '';
+}
+
 /** Ressalva de uma fonte: sem registro, ou com a última coleta falha. */
 function ressalva(m) {
   if (!m) return 'Fonte indisponível nesta coleta.';
@@ -99,12 +105,13 @@ export async function conteudoDoBoletim(idArea, agora = new Date()) {
       titulo: 'Embargos do Ibama',
       linhas: !mEmb ? [] : [
         e.crise.termos ? `Termos vigentes lavrados desde ${dia(corte)}: ${num(e.crise.termos)}, com ${ha(e.crise.area_ha)} em polígonos${e.crise.sem_poligono ? ` e ${num(e.crise.sem_poligono)} sem polígono` : ''}.` : `Termos vigentes lavrados desde ${dia(corte)}: nenhum na área.`,
+        e.crise.nao_conferidos ? `Desses, ${num(e.crise.nao_conferidos)} ainda ${e.crise.nao_conferidos === 1 ? 'não consta' : 'não constam'} na tabela de situação do Ibama, que é atualizada uma vez por dia: a vigência ${e.crise.nao_conferidos === 1 ? 'dele' : 'deles'} não foi conferida.` : null,
         tipos ? `Por tipo de área: ${tipos}.` : null,
         e.crise.com_foco === undefined || !e.crise.termos ? null : `Desses, com foco de calor dentro do polígono em dia posterior ao do embargo: ${num(e.crise.com_foco)}. Cruzados por alerta DETER posterior: ${num(e.crise.com_alerta)}.`,
         `Termos vigentes anteriores a ${dia(corte)}: ${num(e.anteriores.termos)}, com ${ha(e.anteriores.area_ha)} em polígonos${e.anteriores.com_foco === undefined ? '' : `; ${num(e.anteriores.com_foco)} com foco dentro do polígono nos últimos ${dias} dias`}.`,
         mSit && e.desembargados !== undefined ? `Termos desembargados com ponto na área, pela tabela do Ibama: ${num(e.desembargados)}. Não entram nas contagens acima.` : null,
       ].filter(Boolean),
-      fonte: mEmb ? `Ibama, termos de embargo · termo mais recente no recorte em ${quando(mEmb.dado_mais_recente)} · coleta de ${quando(mEmb.coletado_em)}${mSit ? ` · situação conferida na tabela de ${quando(mSit.dado_mais_recente)}` : ' · situação dos termos não conferida'}` : '',
+      fonte: mEmb ? `Ibama, termos de embargo · termo mais recente no recorte em ${quando(mEmb.dado_mais_recente)} · coleta de ${quando(mEmb.coletado_em)}${mSit ? ` · situação conferida na tabela de ${quando(mSit.dado_mais_recente)}${naoConstam(e.crise.nao_conferidos, e.anteriores.nao_conferidos)}` : ' · situação dos termos não conferida'}` : '',
       aviso: ressalva(mEmb) || (mSit?.estado === 'falhou' ? `A leitura da tabela de situação de ${quando(mSit.falha_em)} falhou; vale a conferência anterior.` : null),
     });
 

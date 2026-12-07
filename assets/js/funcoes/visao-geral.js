@@ -35,6 +35,7 @@ export async function montarVisaoGeral(areas) {
   const ontem = diaDe(refMs - 86400e3), hoje = diaDe(refMs);
   const noDia = (d) => { const x = (t.focos.serie || []).find((s) => s[0] === d); return { polares: x ? x[1] : 0, referencia: x ? x[2] : 0 }; };
   const fOntem = noDia(ontem), fHoje = noDia(hoje);
+  const naoConstam = (n) => (n ? ` · ${num(n)} ainda ${n === 1 ? 'não consta' : 'não constam'} na tabela` : '');
   const kpi = (titulo, valor, classe, linhas, fonte, ajuda) => `<div class="kpi">
       <span>${esc(titulo)} <button class="ajuda" data-ajuda="${ajuda}" type="button" aria-label="Explicar ${esc(titulo)}">?</button></span>
       <b class="${classe}">${valor}</b>${linhas.map((l) => `<small>${esc(l)}</small>`).join('')}<small class="fonte">${esc(fonte)}</small></div>`;
@@ -47,7 +48,7 @@ export async function montarVisaoGeral(areas) {
     ${kpi(`Embargos desde ${dia(corte).slice(0, 5)}`, num(t.embargos.crise.termos), 'amber',
       [`${ha(t.embargos.crise.area_ha)} em polígonos · ${num(t.embargos.crise.sem_poligono)} sem polígono`,
         ...(t.embargos.crise.com_foco === undefined ? [] : [`${num(t.embargos.crise.com_foco)} com foco dentro depois do embargo`, `${num(t.embargos.crise.com_alerta)} cruzados por alerta DETER posterior`])],
-      `Ibama · até ${quandoCurto(emb?.dado_mais_recente)}${sit ? ` · vigência conferida em ${quandoCurto(sit.dado_mais_recente).slice(0, 5)}` : ''}`, 'embargos')}
+      `Ibama · até ${quandoCurto(emb?.dado_mais_recente)}${sit ? ` · vigência conferida em ${quandoCurto(sit.dado_mais_recente).slice(0, 5)}${naoConstam(t.embargos.crise.nao_conferidos)}` : ''}`, 'embargos')}
     ${kpi(`Alertas DETER desde ${dia(cfg.deter.desde).slice(0, 5)}`, num(t.deter.alertas), '',
       [ha(t.deter.area_ha)], `INPE · até ${quandoCurto(deter?.dado_mais_recente)}`, 'deter')}
   </div>`;
