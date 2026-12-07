@@ -24,10 +24,17 @@ const periodo = () => camadaDoManifesto('imagem')?.periodo || resumo.periodo;
 
 function ladrilhos(pasta, extensao, painel, zoomMaximo, extra = {}) {
   const c = resumo.limites_dos_ladrilhos;
-  return L.tileLayer(`${estado.base}/${pasta}/{z}/{x}/{y}.${extensao}`, {
+  const camada = L.tileLayer(`${estado.base}/${pasta}/{z}/{x}/{y}.${extensao}`, {
     pane: painel, minNativeZoom: resumo.ladrilhos.mascara.zoom[0], maxNativeZoom: zoomMaximo,
     bounds: L.latLngBounds([c.sul, c.oeste], [c.norte, c.leste]), keepBuffer: 1, ...extra,
   });
+  // o servidor às vezes responde com erro a um ladrilho: ele é pedido mais uma vez, para não ficar um quadro em branco
+  camada.on('tileerror', (e) => {
+    if (e.tile.dataset.deNovo) return;
+    e.tile.dataset.deNovo = '1';
+    setTimeout(() => { if (e.tile.isConnected) e.tile.src = `${camada.getTileUrl(e.coords)}?de-novo`; }, 600);
+  });
+  return camada;
 }
 
 /** No modo de comparação, a imagem de depois só aparece à direita da barra. */
