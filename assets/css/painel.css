@@ -164,7 +164,19 @@ body[data-pode-boletim="nao"] [data-boletim]{display:none}
 body[data-pode-inserir="nao"] #cardInserir{display:none}
 @media (min-width:1001px){.etiqueta-imagem{max-width:calc(100% - 345px)}}
 #perfilAtual:has(~#perfilVer:not([hidden])){display:none}
-@media (max-width:1280px){header .brand span{display:none}}
+/* cabeçalho em tela de até 1620 px: a marca passa a duas linhas, inteira. O selo da coleta e a navegação nunca encolhem;
+   quem cede espaço é o seletor de perfil */
+header nav,header #pillDados{flex:none}
+header select{flex:0 1 200px}
+@media (max-width:1620px){header .brand{font-size:15px;line-height:1.12} header .brand span{display:block}}
+/* até 1180 px o cabeçalho ocupa duas linhas: marca e telas em cima; selo, perfil e menu embaixo, à direita */
+@media (max-width:1180px) and (min-width:1001px){
+  #app{grid-template-rows:auto minmax(0,1fr)}
+  header{flex-wrap:wrap;row-gap:2px;padding:4px 14px 6px}
+  header nav{align-self:auto} header nav button{padding:10px 10px 8px}
+  header .grow{flex:0 0 100%;height:0}
+  header #pillDados{margin-left:auto}
+}
 #govPerfil{font-size:13px;line-height:1.5}
 #govPerfis tr.ativo td{color:var(--ink);font-weight:700}
 #govPerfis td,#govPerfis th{padding:5px 3px}
