@@ -74,6 +74,8 @@ function motivoSemDado() {
   const camadas = ['focos', 'embargos', 'vigilancia', 'reincidencia'].map((id) => [id, camadaDoManifesto(id)]);
   const faltam = camadas.filter(([, c]) => !c).map(([id]) => id);
   if (faltam.length || !base?.vigilancia || !base?.temFocos) return { motivo: 'falha', texto: 'Falta arquivo da coleta de que a regra depende.' };
+  const semData = camadas.filter(([, c]) => !c.coletado_em).map(([id]) => id);
+  if (semData.length) return { motivo: 'falha', texto: `Falta a data da coleta de ${semData.join(', ')}.` };
   const falhas = camadas.filter(([, c]) => c.estado === 'falhou').map(([id]) => id);
   if (falhas.length) return { motivo: 'falha', texto: `A última coleta falhou em ${falhas.join(', ')}.` };
   if (origemFunai === 'indisponivel') return { motivo: 'falha', texto: 'A Funai não respondeu e não há cópia das terras e aldeias.' };
@@ -246,8 +248,8 @@ function calcular() {
 /** Situação de terra indígena, área em estudo ou aldeia, pela chave. */
 export const estadoDoItem = (chave) => situacao.itens.get(chave) || null;
 
-/** Data e hora, com segundos, até onde a situação em uso foi calculada. */
-export const ultimaAtualizacao = () => dataHoraSegundo(new Date(situacao.referencia ?? referencia().getTime()));
+/** Data e hora, com segundos, da coleta até onde a situação em uso foi calculada. Sem data registrada, só um traço. */
+export const ultimaAtualizacao = () => dataHoraSegundo(camadaDoManifesto('focos')?.coletado_em || estado.indicadores?.referencia || null);
 
 /** Classe de tela de um estado: com dado em dia, cor cheia; com coleta velha ou fonte em falha, contorno da última situação. */
 export function classeDoPonto(est) {
@@ -256,4 +258,4 @@ export function classeDoPonto(est) {
   return `pt ${est}`;
 }
 /** Nome do estado para leitor de tela e dica. */
-export const nomeDoEstado = (est) => (!est ? 'fora da regra de cor' : situacao.semDado ? `última atualização em ${ultimaAtualizacao()}: ${NOME[est]}` : NOME[est]);
+export const nomeDoEstado = (est) => (!est ? 'fora da regra de cor' : situacao.semDado ? `${NOME[est]} · última atualização: ${ultimaAtualizacao()}` : NOME[est]);

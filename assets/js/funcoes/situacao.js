@@ -93,8 +93,8 @@ function desenharAssuntos() {
   const de = { geral: situacao.geral, ...situacao.assuntos };
   document.querySelectorAll('[data-assunto]').forEach((i) => { const est = de[i.dataset.assunto]; i.className = classeDoPonto(est); i.title = nomeDoEstado(est); });
   const r = regra(), t = situacao.termos;
-  // cada assunto diz a hora da última atualização do seu próprio dado
-  const atualizado = (camada) => dataHoraSegundo(camadaDoManifesto(camada)?.coletado_em || new Date(situacao.referencia));
+  // cada assunto diz a hora da última atualização do seu próprio dado; sem data registrada, só um traço
+  const atualizado = (camada) => dataHoraSegundo(camadaDoManifesto(camada)?.coletado_em || null);
   const faixa = (id, est, titulo, sub, camada) => {
     const e = el(id);
     if (!e) return;
