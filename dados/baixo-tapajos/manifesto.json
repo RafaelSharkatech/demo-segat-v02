@@ -32,7 +32,7 @@
     },
     "embargos": {
       "estado": "ok",
-      "coletado_em": "2026-12-10T14:12:48Z",
+      "coletado_em": "2026-12-10T15:18:36Z",
       "dado_mais_recente": "2026-12-07T19:07:15Z",
       "contagem": {
         "total": 1325,
@@ -59,10 +59,10 @@
     },
     "focos": {
       "estado": "ok",
-      "coletado_em": "2026-12-10T14:12:58Z",
+      "coletado_em": "2026-12-10T15:18:44Z",
       "dado_mais_recente": "2026-12-10T05:03:00Z",
       "janela": {
-        "desde": "2026-10-11T14:12:48Z",
+        "desde": "2026-10-11T15:18:36Z",
         "dias": 60
       },
       "contagem": {
@@ -95,7 +95,7 @@
     },
     "deter": {
       "estado": "ok",
-      "coletado_em": "2026-12-10T14:13:02Z",
+      "coletado_em": "2026-12-10T15:18:51Z",
       "dado_mais_recente": "2026-11-25",
       "base_atualizada_em": "2026-11-27",
       "desde": "2026-08-01",
@@ -114,7 +114,7 @@
     },
     "desembargos": {
       "estado": "ok",
-      "coletado_em": "2026-12-10T14:13:14Z",
+      "coletado_em": "2026-12-10T15:19:07Z",
       "dado_mais_recente": "2026-12-10T03:53:24Z",
       "contagem": {
         "termos_na_camada": 1325,
@@ -152,7 +152,7 @@
     },
     "vigilancia": {
       "estado": "ok",
-      "coletado_em": "2026-12-10T14:13:21Z",
+      "coletado_em": "2026-12-10T15:19:14Z",
       "contagem": {
         "com_poligono": 991,
         "com_foco": 323,
@@ -229,7 +229,7 @@
     },
     "reincidencia": {
       "estado": "ok",
-      "coletado_em": "2026-12-10T14:13:21Z",
+      "coletado_em": "2026-12-10T15:19:14Z",
       "dado_mais_recente": "2026-12-10T05:03:00Z",
       "contagem": {
         "celulas_com_foco": 11972,
@@ -240,7 +240,7 @@
       "celula_km": 1,
       "intervalo_min_dias": 3,
       "janela": {
-        "desde": "2026-10-11T14:12:48Z",
+        "desde": "2026-10-11T15:18:36Z",
         "dias": 60
       },
       "fonte": "INPE, Programa Queimadas (focos de calor)",
@@ -273,7 +273,7 @@
     },
     "previsao": {
       "estado": "ok",
-      "coletado_em": "2026-12-10T14:13:18Z",
+      "coletado_em": "2026-12-10T15:19:11Z",
       "dado_mais_recente": "2026-12-10T13:16:55Z",
       "contagem": {
         "pontos": 7,
@@ -290,5 +290,5 @@
       ]
     }
   },
-  "gerado_em": "2026-12-10T14:13:21Z"
+  "gerado_em": "2026-12-10T15:19:14Z"
 }
