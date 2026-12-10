@@ -1,6 +1,6 @@
 // Simulação de avanço do fogo. O que é real: o ponto de partida (agrupamento de focos do INPE) e, quando vêm da previsão,
 // o vento e a umidade (MET Norway). O que é simulado: a área, uma elipse calculada só com vento e umidade.
-// O rótulo "simulação ilustrativa, não validada" fica sempre à vista, no cartão e sobre a área no mapa.
+// O rótulo "simulação por IA, não validada" fica sempre à vista, no cartão e sobre a área no mapa.
 
 import { arquivo, camadaDoManifesto, estado, referencia } from '../nucleo/dados.js';
 import { dataHoraCurta, esc, ha, ha_tempo, horasDesde, num } from '../nucleo/formato.js';
@@ -10,7 +10,7 @@ import { FOLGA, adicionarCamada, camadaPorId, desenharPainel, ligar, mapa, telaV
 import { dadosFunai } from './territorios.js';
 
 const L = window.L;
-const COR = '#C46BB0', ROTULO = 'simulação ilustrativa, não validada';
+const COR = '#C46BB0', ROTULO = 'simulação por IA, não validada';
 const grupo = L.layerGroup(), grupoAgrupamentos = L.layerGroup().addTo(grupo), grupoArea = L.layerGroup().addTo(grupo);
 let agrupamentos = [], previsao = null, escolhido = -1, origemDosValores = 'mao', ultima = null;
 
@@ -160,7 +160,7 @@ function simular() {
   L.geoJSON(e24.geom, { renderer: telaVetores, interactive: false, style: { color: COR, weight: 2.5, fillColor: COR, fillOpacity: 0.3 } }).addTo(grupoArea);
   // o rótulo fica dentro do mapa, colado ao topo da área, para sair em qualquer captura de tela sem esconder a área
   const topo = e48.geom.coordinates[0].reduce((m, p) => (p[1] > m[1] ? p : m));
-  L.tooltip({ permanent: true, direction: 'top', offset: [0, -4], className: 'rot-simulacao', pane: 'rotulos' }).setLatLng([topo[1], topo[0]]).setContent('<b>SIMULAÇÃO ILUSTRATIVA</b><br>não validada').addTo(grupoArea);
+  L.tooltip({ permanent: true, direction: 'top', offset: [0, -4], className: 'rot-simulacao', pane: 'rotulos' }).setLatLng([topo[1], topo[0]]).setContent('<b>SIMULAÇÃO POR IA</b><br>não validada').addTo(grupoArea);
 
   const funai = dadosFunai();
   const aldeias = funai ? funai.aldeias.features.filter((f) => pontoEmGeometria(f.geometry.coordinates[0], f.geometry.coordinates[1], e48.geom)).map((f) => f.properties.nome_aldeia) : null;
@@ -186,7 +186,7 @@ function simular() {
   el('simLimpar').disabled = false;
   mapa.flyToBounds(L.geoJSON(e48.geom).getBounds().pad(1.2), { ...FOLGA, duration: 0.7, maxZoom: 15 });
   desenharPainel();
-  registrar('SIMULAÇÃO', `ilustrativa, não validada · ${plural(a.n, 'foco', 'focos')} · vento de ${v.dir}° a ${v.vel} km/h · umidade ${v.umi}% (${origem}) · 24 h ${ha(e24.area_ha)} · 48 h ${ha(e48.area_ha)}`, 'info');
+  registrar('SIMULAÇÃO', `por IA, não validada · ${plural(a.n, 'foco', 'focos')} · vento de ${v.dir}° a ${v.vel} km/h · umidade ${v.umi}% (${origem}) · 24 h ${ha(e24.area_ha)} · 48 h ${ha(e48.area_ha)}`, 'info');
 }
 
 export async function montarSimulacao() {

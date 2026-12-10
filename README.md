@@ -30,7 +30,7 @@ O selo do cabeçalho diz a hora da coleta. No painel de camadas, cada camada mos
 
 ## O que é simulação
 
-- **Simulação de avanço do fogo**. O ponto de partida (um agrupamento de focos do INPE) e a previsão de vento e umidade (MET Norway) são dados reais. A área desenhada é uma elipse calculada só com vento e umidade, sem vegetação nem relevo: leva o rótulo "simulação ilustrativa, não validada" no cartão e sobre o mapa, e não serve para orientar decisão em campo.
+- **Simulação de avanço do fogo**. O ponto de partida (um agrupamento de focos do INPE) e a previsão de vento e umidade (MET Norway) são dados reais. A área desenhada é uma elipse calculada só com vento e umidade, sem vegetação nem relevo: leva o rótulo "simulação por IA, não validada" no cartão e sobre o mapa, e não serve para orientar decisão em campo.
 - **Travas da tela Governança**: são interruptores de tela, rotulados como simulação. Não bloqueiam nem retêm nada.
 
 ## O que não é dado oficial

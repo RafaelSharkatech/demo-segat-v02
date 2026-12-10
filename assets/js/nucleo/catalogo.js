@@ -205,7 +205,7 @@ export const CAMADAS = {
   // A área simulada não é dado: o rótulo é fixo.
   simulacao: {
     nome: 'Simulação de avanço',
-    rotuloFixo: { classe: 'sim', texto: 'simulação ilustrativa, não validada' },
+    rotuloFixo: { classe: 'sim', texto: 'simulação por IA, não validada' },
     real: () => [
       `O ponto de partida: o centro de um agrupamento de focos de calor do INPE, de satélites de órbita polar, das ${estado.cfg.simulacao.focos_horas} horas antes da coleta. O agrupamento é feito por esta página, juntando focos a até ${String(estado.cfg.simulacao.agrupamento_km).replace('.', ',')} km um do outro.`,
       'O vento e a umidade, quando vêm da previsão da MET Norway para o ponto de previsão mais próximo e a hora escolhida. A tela diz a hora, o ponto e a distância. Quando o valor é mexido à mão, a tela diz "valor ajustado à mão".',
