@@ -9,6 +9,8 @@ const data = (v) => (v instanceof Date ? v : new Date(v));
 
 /** 04/12/2026 16:13 */
 export const dataHora = (v) => (v ? dh.format(data(v)).replace(',', '') : '—');
+/** 04/12/2026 16:13:07 */
+export const dataHoraSegundo = (v) => (v ? `${dh.format(data(v)).replace(',', '').slice(0, 10)} ${hms.format(data(v))}` : '—');
 /** 04/12 16:13 */
 export const dataHoraCurta = (v) => (v ? dhCurta.format(data(v)).replace(',', '') : '—');
 export const hora = (v) => hms.format(data(v));

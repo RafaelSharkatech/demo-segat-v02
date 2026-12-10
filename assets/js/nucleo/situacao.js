@@ -1,8 +1,9 @@
-// Situação por área crítica e por município: alerta, atividade estranha, sem sinal ou sem dado.
+// Situação por área crítica e por município: alerta, atividade estranha ou sem sinal. Com coleta velha ou fonte em falha,
+// a tela não afirma a situação de agora: mostra a data e a hora da última atualização e a última situação em contorno.
 // A regra é desta página, aplicada aos arquivos da coleta e às camadas da Funai. Os limiares vêm da configuração do recorte.
 
 import { arquivo, camadaDoManifesto, estado, referencia } from './dados.js';
-import { horasDesde, num } from './formato.js';
+import { dataHoraSegundo, horasDesde, num } from './formato.js';
 import { caixaDe, distanciaKm, pontoEmGeometria, pontoNaCaixa } from './geometria.js';
 
 const PADRAO = { alerta_horas: 72, estranha_dias: 7, aldeia_km: 2, deter_dias: 30, coleta_velha_horas: 24 };
@@ -11,7 +12,7 @@ export const regra = () => ({ ...PADRAO, ...(estado.cfg?.situacao || {}) });
 
 /** Ordem de gravidade. */
 export const PESO = { alerta: 3, estranha: 2, 'sem-sinal': 1 };
-export const NOME = { alerta: 'alerta', estranha: 'atividade estranha', 'sem-sinal': 'sem sinal', 'sem-dado': 'sem dado' };
+export const NOME = { alerta: 'alerta', estranha: 'atividade estranha', 'sem-sinal': 'sem sinal' };
 export const maisGrave = (a, b) => ((PESO[b] || 0) > (PESO[a] || 0) ? b : a);
 
 /**
@@ -245,11 +246,14 @@ function calcular() {
 /** Situação de terra indígena, área em estudo ou aldeia, pela chave. */
 export const estadoDoItem = (chave) => situacao.itens.get(chave) || null;
 
-/** Classe de tela de um estado: com dado em dia, cor cheia; sem dado, contorno da última situação. */
+/** Data e hora, com segundos, até onde a situação em uso foi calculada. */
+export const ultimaAtualizacao = () => dataHoraSegundo(new Date(situacao.referencia ?? referencia().getTime()));
+
+/** Classe de tela de um estado: com dado em dia, cor cheia; com coleta velha ou fonte em falha, contorno da última situação. */
 export function classeDoPonto(est) {
   if (!est) return 'pt nd';
   if (situacao.semDado) return est === 'sem-sinal' ? 'pt sd' : `pt oco ${est}`;
   return `pt ${est}`;
 }
 /** Nome do estado para leitor de tela e dica. */
-export const nomeDoEstado = (est) => (!est ? 'fora da regra de cor' : situacao.semDado ? (est === 'sem-sinal' ? 'sem dado' : `sem dado atual · última situação: ${NOME[est]}`) : NOME[est]);
+export const nomeDoEstado = (est) => (!est ? 'fora da regra de cor' : situacao.semDado ? `última atualização em ${ultimaAtualizacao()}: ${NOME[est]}` : NOME[est]);

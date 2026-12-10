@@ -2,12 +2,12 @@
 // A conta está em nucleo/situacao.js; aqui ela vai para a lista, para o mapa e para os pontos da navegação.
 
 import { arquivo, camadaDoManifesto, estado } from '../nucleo/dados.js';
-import { dia, esc, ha, hora, num, quandoCurto } from '../nucleo/formato.js';
+import { dataHoraSegundo, dia, esc, ha, hora, num, quandoCurto } from '../nucleo/formato.js';
 import { caixaDe } from '../nucleo/geometria.js';
 import { mostrar } from '../nucleo/janela.js';
 import { aoMudarVisao, regras } from '../nucleo/perfil.js';
 import { registrar } from '../nucleo/registro.js';
-import { NOME, aoMudarSituacao, chaveAldeia, classeDoPonto, estadoDoItem, nomeDoEstado, prepararSituacao, regra, situacao } from '../nucleo/situacao.js';
+import { NOME, aoMudarSituacao, chaveAldeia, classeDoPonto, estadoDoItem, nomeDoEstado, prepararSituacao, regra, situacao, ultimaAtualizacao } from '../nucleo/situacao.js';
 import { FOLGA, caixaDoRecorte, definirLegenda, ligar, mapa, pintarAreas } from '../mapa/mapa.js';
 import { abrirBoletim } from './boletim.js';
 
@@ -34,7 +34,8 @@ const dataDaSituacao = () => quandoCurto(new Date(situacao.referencia).toISOStri
 
 function textoDaFaixa() {
   const nome = estado.cfg.nome, quando = dataDaSituacao();
-  if (situacao.semDado) return { classe: 'sd', titulo: 'Sem dado atual', sub: `${situacao.semDado.texto} Abaixo, a situação em ${quando}; ela pode ter mudado.` };
+  // com coleta velha ou fonte em falha, a tela diz quando foi a última atualização, com a hora inteira
+  if (situacao.semDado) return { classe: 'sd', titulo: `Última atualização: ${ultimaAtualizacao()}`, sub: `${situacao.semDado.texto} Abaixo, a situação nessa hora; ela pode ter mudado.` };
   const conta = (tipo, est) => situacao.unidades.filter((u) => u.tipo === tipo && u.estado === est).length;
   const a = { alerta: conta('area', 'alerta'), estranha: conta('area', 'estranha'), 'sem-sinal': conta('area', 'sem-sinal') };
   const g = situacao.geral;
@@ -59,7 +60,7 @@ function textoDaFaixa() {
 function linhaDoMotivo(u) {
   if (situacao.semDado) {
     const em = `Em ${dataDaSituacao().slice(0, 5)}: `;
-    return u.estado === 'sem-sinal' ? `${em}nenhum sinal. Sem dado desde então.` : em + u.motivos.filter((m) => m.nivel === u.estado).slice(0, 2).map((m) => minuscula(m.texto)).join(' · ');
+    return u.estado === 'sem-sinal' ? `${em}nenhum sinal. Sem atualização desde então.` : em + u.motivos.filter((m) => m.nivel === u.estado).slice(0, 2).map((m) => minuscula(m.texto)).join(' · ');
   }
   if (u.estado === 'sem-sinal') return 'Nenhum sinal das regras desta página';
   return u.motivos.filter((m) => m.nivel === u.estado).slice(0, 2).map((m, i) => (i ? minuscula(m.texto) : m.texto)).join(' · ');
@@ -91,12 +92,14 @@ function desenharLista() {
 function desenharAssuntos() {
   const de = { geral: situacao.geral, ...situacao.assuntos };
   document.querySelectorAll('[data-assunto]').forEach((i) => { const est = de[i.dataset.assunto]; i.className = classeDoPonto(est); i.title = nomeDoEstado(est); });
-  const r = regra(), t = situacao.termos, sufixo = situacao.semDado ? ` · situação em ${dataDaSituacao()}` : '';
-  const faixa = (id, est, titulo, sub) => {
+  const r = regra(), t = situacao.termos;
+  // cada assunto diz a hora da última atualização do seu próprio dado
+  const atualizado = (camada) => dataHoraSegundo(camadaDoManifesto(camada)?.coletado_em || new Date(situacao.referencia));
+  const faixa = (id, est, titulo, sub, camada) => {
     const e = el(id);
     if (!e) return;
     e.className = `faixa ${situacao.semDado ? (est === 'sem-sinal' ? 'sd' : `oco ${est}`) : est}`;
-    e.innerHTML = `<b>${esc(titulo)}</b><small>${esc(sub + sufixo)}</small>`;
+    e.innerHTML = `<b>${esc(titulo)}</b><small>${esc(sub + (situacao.semDado ? ` · última atualização: ${atualizado(camada)}` : ''))}</small>`;
   };
 
   // embargos
@@ -106,7 +109,7 @@ function desenharAssuntos() {
     e === 'alerta' ? `${plural(t.alerta, 'embargo', 'embargos')} com foco dentro nas últimas ${r.alerta_horas} h`
       : e === 'estranha' ? (t.foco7 ? `${plural(t.foco7, 'embargo', 'embargos')} com foco dentro em ${r.estranha_dias} dias` : `${plural(t.deter, 'embargo cruzado', 'embargos cruzados')} por alerta DETER dos últimos ${r.deter_dias} dias`)
         : 'Nenhum embargo vigente com sinal',
-    [e === 'alerta' && t.foco7 > t.alerta ? `${num(t.foco7)} com foco em ${r.estranha_dias} dias` : '', e !== 'sem-sinal' && t.foco7 ? deter : '', 'termos vigentes que contam nos indicadores'].filter(Boolean).join(' · '));
+    [e === 'alerta' && t.foco7 > t.alerta ? `${num(t.foco7)} com foco em ${r.estranha_dias} dias` : '', e !== 'sem-sinal' && t.foco7 ? deter : '', 'termos vigentes que contam nos indicadores'].filter(Boolean).join(' · '), 'embargos');
 
   // fogo
   const ind = estado.indicadores, retorno = ind?.total?.reincidencia?.com_retorno_7d || 0;
@@ -115,7 +118,7 @@ function desenharAssuntos() {
   faixa('fogoFaixa', situacao.assuntos.fogo,
     situacao.assuntos.fogo === 'sem-sinal' ? 'Nenhum sinal de fogo nas regras desta página'
       : retorno ? `Fogo voltou a ${plural(retorno, 'lugar', 'lugares')} nos últimos ${r.estranha_dias} dias` : `Focos em alta em ${emAlta.join(', ')}`,
-    [retorno && emAlta.length ? `focos em alta em ${emAlta.join(', ')}` : '', d7 === undefined ? '' : `${plural(d7, 'foco', 'focos')} de órbita polar em ${r.estranha_dias} dias nos municípios e áreas`].filter(Boolean).join(' · '));
+    [retorno && emAlta.length ? `focos em alta em ${emAlta.join(', ')}` : '', d7 === undefined ? '' : `${plural(d7, 'foco', 'focos')} de órbita polar em ${r.estranha_dias} dias nos municípios e áreas`].filter(Boolean).join(' · '), 'focos');
 
   // territórios
   const te = situacao.assuntos.territorios, itens = [...situacao.itens.entries()];
@@ -123,7 +126,7 @@ function desenharAssuntos() {
   const janela = te === 'alerta' ? `nas últimas ${r.alerta_horas} h` : `nos últimos ${r.estranha_dias} dias`;
   faixa('terFaixa', te,
     te === 'sem-sinal' ? 'Nenhuma terra indígena ou aldeia com sinal nos municípios e áreas' : `Foco dentro de terra indígena ou a até ${num(r.aldeia_km)} km de aldeia ${janela}`,
-    situacao.itens.size ? [`${plural(n('ti:'), 'terra', 'terras')} com foco dentro`, regras().aldeias === 'oculta' ? '' : `${plural(n('ald:'), 'aldeia', 'aldeias')} com foco a até ${num(r.aldeia_km)} km`, `em ${r.estranha_dias} dias, na caixa do recorte`].filter(Boolean).join(' · ') : 'terras e aldeias da Funai ainda não carregadas');
+    situacao.itens.size ? [`${plural(n('ti:'), 'terra', 'terras')} com foco dentro`, regras().aldeias === 'oculta' ? '' : `${plural(n('ald:'), 'aldeia', 'aldeias')} com foco a até ${num(r.aldeia_km)} km`, `em ${r.estranha_dias} dias, na caixa do recorte`].filter(Boolean).join(' · ') : 'terras e aldeias da Funai ainda não carregadas', 'focos');
 }
 
 // ------------------------------------------------------------------ mapa
@@ -157,8 +160,8 @@ function desenharMapa() {
   }
   const it = (classe, texto) => `<span><i class="pt ${classe}"></i>${esc(texto)}</span>`;
   definirLegenda(sd
-    ? it('sd', 'sem dado atual') + `<span><i class="pt oco alerta"></i><i class="pt oco estranha"></i>contorno: situação em ${esc(dataDaSituacao().slice(0, 5))}</span>`
-    : it('alerta', NOME.alerta) + it('estranha', NOME.estranha) + it('sem-sinal', NOME['sem-sinal']) + it('sd', NOME['sem-dado'])
+    ? `<span>última atualização: ${esc(ultimaAtualizacao())}</span><span><i class="pt oco alerta"></i><i class="pt oco estranha"></i><i class="pt sd"></i>contorno: situação nessa hora</span>`
+    : it('alerta', NOME.alerta) + it('estranha', NOME.estranha) + it('sem-sinal', NOME['sem-sinal'])
       + (temMarca ? '<span><i class="marca-motivo"></i>onde está o motivo do alerta</span>' : ''));
 }
 
@@ -189,7 +192,7 @@ function desenharFicha() {
   const p = u.tipo === 'area' ? areas?.features.find((x) => x.properties.id === u.id)?.properties : null;
   const origem = u.tipo === 'municipio' ? 'município do recorte · limite do IBGE' : !p ? 'limite indisponível' : u.faixa ? 'faixa de referência · não é limite oficial' : (p.partes || []).map((x) => x.fonte).join(' · ');
   const classe = sd ? (u.estado === 'sem-sinal' ? 'sd' : `oco ${u.estado}`) : u.estado;
-  const quando = sd ? `sem dado atual · situação em ${dataDaSituacao()}` : `situação na coleta de ${dataDaSituacao()}`;
+  const quando = sd ? `última atualização: ${ultimaAtualizacao()}` : `situação na coleta de ${dataDaSituacao()}`;
   const titulo = u.estado === 'alerta' ? 'Por que está em alerta' : u.estado === 'estranha' ? 'Por que está com atividade estranha' : 'Sinais';
   const motivos = u.motivos.length
     ? u.motivos.map((m, i) => `<div class="motivo-linha${r.agregado ? '' : ' clicavel'}" data-motivo="${i}"${r.agregado ? '' : ' tabindex="0" role="button"'}>
@@ -267,7 +270,7 @@ export function explicarCores() {
         ${linha('alerta', 'Alerta', `Nas últimas ${r.alerta_horas} horas: foco dentro de polígono de embargo vigente, em dia posterior ao do embargo; ou foco dentro de terra indígena; ou foco a até ${num(r.aldeia_km)} km de aldeia.`)}
         ${linha('estranha', 'Atividade estranha', `Nos últimos ${r.estranha_dias} dias: qualquer dos três acima; ou embargo vigente cruzado por alerta DETER dos últimos ${r.deter_dias} dias; ou fogo que voltou a um lugar depois de ${estado.cfg.focos.reincidencia?.intervalo_min_dias ?? 3} dias sem foco; ou mais focos do que nos ${r.estranha_dias} dias anteriores.`)}
         ${linha('sem-sinal', 'Sem sinal', `Nenhum dos acima, com coleta de menos de ${r.coleta_velha_horas} horas e as fontes da regra sem falha.`)}
-        ${linha('sd', 'Sem dado', `Coleta com mais de ${r.coleta_velha_horas} horas, ou falha em focos, embargos ou Funai. A tela mostra a última situação em contorno, com a data.`)}
+        ${linha('sd', 'Sem atualização', `Coleta com mais de ${r.coleta_velha_horas} horas, ou falha em focos, embargos ou Funai. A tela mostra a data e a hora da última atualização e a última situação só em contorno.`)}
       </table>
       <p>Na lista de embargos e na de territórios, cada termo, terra ou aldeia leva a cor pelo seu próprio gatilho, com os mesmos períodos. Termo sem polígono fica sem cor: o cruzamento não é feito.</p>
     </div>
