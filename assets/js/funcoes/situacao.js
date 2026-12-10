@@ -12,8 +12,11 @@ import { FOLGA, caixaDoRecorte, definirLegenda, ligar, mapa, pintarAreas } from 
 import { abrirBoletim } from './boletim.js';
 
 const L = window.L;
-/** Cores de situação. Não são usadas para mais nada na página. */
-export const COR_SITUACAO = { alerta: '#E5484D', estranha: '#F2C230', 'sem-sinal': '#3FB56B', 'sem-dado': '#7D8783' };
+/**
+ * Cores de situação. Vermelho e amarelo não são usados para mais nada na página.
+ * "Sem sinal" é um branco-gelo translúcido, e não verde: verde passaria a ideia de que está tudo bem.
+ */
+export const COR_SITUACAO = { alerta: '#E5484D', estranha: '#F2C230', 'sem-sinal': '#DDE9EE', 'sem-dado': '#7D8783' };
 
 const el = (id) => document.getElementById(id);
 const plural = (n, um, varios) => `${num(n)} ${n === 1 ? um : varios}`;
@@ -80,7 +83,7 @@ function desenharLista() {
   el('geralMunicipios').innerHTML = situacao.unidades.filter((u) => u.tipo === 'municipio')
     .map((u) => `<button type="button" class="muni" data-unidade="${esc(chaveDe(u))}">${ponto(u.estado)}${esc(u.curto)}</button>`).join('');
   el('sitPe').innerHTML = 'Cor calculada por esta página a partir de INPE, Ibama e Funai. <a href="#" data-cores>Como a cor é definida</a><br>'
-    + 'Verde não quer dizer ausência de fogo: quer dizer que nenhuma das regras desta página disparou.';
+    + '"Sem sinal" não quer dizer ausência de fogo: quer dizer que nenhuma das regras desta página disparou.';
 }
 
 // ------------------------------------------------------------------ navegação e manchetes das telas de assunto
@@ -133,7 +136,7 @@ function desenharMapa() {
   pintarAreas((id) => {
     const est = porId.get(id);
     if (!est) return null;
-    return sd && est === 'sem-sinal' ? { cor: COR_SITUACAO['sem-dado'], cheio: false, tracejado: true } : { cor: COR_SITUACAO[est], cheio: !sd, tracejado: false };
+    return sd && est === 'sem-sinal' ? { cor: COR_SITUACAO['sem-dado'], cheio: false, tracejado: true } : { cor: COR_SITUACAO[est], cheio: !sd, tracejado: false, suave: est === 'sem-sinal' };
   });
   // onde está o motivo de cada alerta. A visão por contagens não mostra pontos.
   let temMarca = false;
@@ -269,7 +272,7 @@ export function explicarCores() {
       <p>Na lista de embargos e na de territórios, cada termo, terra ou aldeia leva a cor pelo seu próprio gatilho, com os mesmos períodos. Termo sem polígono fica sem cor: o cruzamento não é feito.</p>
     </div>
     <div class="bloco falta"><h3>O que a cor não diz</h3><ul>
-      <li>Verde não quer dizer ausência de fogo: quer dizer que nenhuma das regras desta página disparou.</li>
+      <li>"Sem sinal" não quer dizer ausência de fogo: quer dizer que nenhuma das regras desta página disparou.</li>
       <li>Foco é calor detectado por satélite, e a posição tem a incerteza do tamanho do pixel. Com céu encoberto ou sem passagem de satélite não há foco detectado, mesmo havendo fogo.</li>
       <li>Foco dentro de área embargada não diz quem queimou nem se houve descumprimento de embargo: isso depende de apuração em campo.</li>
     </ul></div>

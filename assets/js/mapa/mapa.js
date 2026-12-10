@@ -139,12 +139,12 @@ export async function montarLimites() {
 
 const COR_AREA = '#C9D2CC';
 const desenhosDeArea = new Map(); // id da área → { faixa, camada }
-/** Estilo de uma área crítica: neutro, ou pintado pela situação ({ cor, cheio, tracejado }). A faixa não oficial fica sempre tracejada. */
+/** Estilo de uma área crítica: neutro, ou pintado pela situação ({ cor, cheio, tracejado, suave }). A faixa não oficial fica sempre tracejada. */
 function estiloDeArea(faixa, pintura) {
   if (!pintura) return { color: COR_AREA, weight: 1.4, opacity: 0.8, dashArray: faixa ? '7 6' : null, fillColor: COR_AREA, fillOpacity: 0.03 };
-  return { color: pintura.cor, weight: 2.5, opacity: 1, dashArray: faixa ? '7 6' : pintura.tracejado ? '4 5' : null, fillColor: pintura.cor, fillOpacity: pintura.cheio ? 0.24 : 0 };
+  return { color: pintura.cor, weight: 2.5, opacity: pintura.suave ? 0.8 : 1, dashArray: faixa ? '7 6' : pintura.tracejado ? '4 5' : null, fillColor: pintura.cor, fillOpacity: !pintura.cheio ? 0 : pintura.suave ? 0.16 : 0.24 };
 }
-/** Pinta as áreas críticas: `de(id)` devolve { cor, cheio, tracejado } ou null. Sem função, voltam ao traço neutro. */
+/** Pinta as áreas críticas: `de(id)` devolve { cor, cheio, tracejado, suave } ou null. Sem função, voltam ao traço neutro. */
 export function pintarAreas(de) {
   for (const [id, d] of desenhosDeArea) d.camada.setStyle(estiloDeArea(d.faixa, de ? de(id) : null));
 }
