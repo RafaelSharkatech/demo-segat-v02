@@ -12,7 +12,7 @@ const L = window.L;
 
 const PERIODOS = [{ h: 24, rotulo: '24 h' }, { h: 72, rotulo: '72 h' }, { h: 168, rotulo: '7 dias' }, { h: 720, rotulo: '30 dias' }, { h: 1440, rotulo: '60 dias' }];
 const MODOS = [{ id: 'polares', rotulo: 'Órbita polar (todos)' }, { id: 'referencia', rotulo: 'Só o de referência' }];
-// foco: ponto branco, cheio até 24 horas e mais apagado com a idade. Vermelho e amarelo ficam para a situação.
+// foco: ponto branco, cheio até 24 horas e mais apagado com a idade. Vermelho, laranja e amarelo ficam para a situação.
 const COR = { h24: '#FFFFFF', d7: 'rgba(255,255,255,.6)', antigo: 'rgba(255,255,255,.28)', geo: '#9FB6FF' };
 
 let periodoH = 168, modo = 'polares', comGeo = false;

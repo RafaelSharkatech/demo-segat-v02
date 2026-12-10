@@ -14,7 +14,7 @@ import { mostrarJanelaInteira } from './fogo.js';
 const L = window.L;
 const COR_CRISE = '#4F9CF5', COR_ANTIGO = '#8B938C', COR_DESEMB = '#5FA8B8';
 // contorno do termo com sinal, nas cores de situação
-const COR_SINAL = { alerta: '#E5484D', estranha: '#F2C230' };
+const COR_SINAL = { alerta: '#E5484D', estranha: '#F2892B' };
 const MAX_LISTA = 300, MAX_ROTULOS_ANO = 150, ZOOM_ROTULOS_ANO = 11;
 
 const ligados = new Set(['crise']);

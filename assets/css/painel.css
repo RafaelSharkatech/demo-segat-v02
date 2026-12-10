@@ -2,9 +2,8 @@
   --bg:#121815; --bg2:#182019; --panel:#1E2823; --line:#2C3A32; --line2:#3A4B41;
   --ink:#E6EBE4; --ink2:#A7B3A9; --ink3:#6F7D73;
   --moss:#6FA77B; --river:#5FA8B8; --mag:#C46BB0; --cinza:#8B938C;
-  /* vermelho e amarelo só dizem situação; nada mais na página usa essas cores.
-     "Sem sinal" é branco-gelo translúcido, e não verde: verde passaria a ideia de que está tudo bem. */
-  --sit-ok:rgba(221,233,238,.5); --sit-ok-borda:rgba(221,233,238,.85); --sit-es:#F2C230; --sit-al:#E5484D; --sit-sd:#7D8783;
+  /* situação: vermelho (alerta), laranja (atividade estranha) e amarelo (sem sinal). Não há verde: verde passaria a ideia de que está tudo bem. */
+  --sit-ok:#F2C230; --sit-es:#F2892B; --sit-al:#E5484D; --sit-sd:#7D8783;
   --embargo:#4F9CF5; --ti:#B79CF0; --inserida:#F5A3C7;
   --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
   --sans:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
@@ -287,7 +286,7 @@ dialog td{vertical-align:top}
 
 /* ---- situação: ponto de cor, faixa, ficha */
 .pt{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;vertical-align:-1px}
-.pt.alerta{background:var(--sit-al)} .pt.estranha{background:var(--sit-es)} .pt.sem-sinal{background:var(--sit-ok);border:1px solid var(--sit-ok-borda)}
+.pt.alerta{background:var(--sit-al)} .pt.estranha{background:var(--sit-es)} .pt.sem-sinal{background:var(--sit-ok)}
 .pt.oco{background:transparent!important;border:2px solid}
 .pt.oco.alerta{border-color:var(--sit-al)} .pt.oco.estranha{border-color:var(--sit-es)}
 .pt.sd{background:transparent;border:2px dashed var(--sit-sd)}
@@ -297,7 +296,7 @@ td .pt,.list .item .pt,.muni .pt{margin-right:6px}
 .faixa b{display:block;font-size:16px;font-weight:600;line-height:1.25}
 .faixa small{display:block;color:var(--ink2);font-size:12px;margin-top:3px}
 .faixa:empty{display:none}
-.faixa.alerta{border-left-color:var(--sit-al)} .faixa.estranha{border-left-color:var(--sit-es)} .faixa.sem-sinal{border-left-color:var(--sit-ok-borda)}
+.faixa.alerta{border-left-color:var(--sit-al)} .faixa.estranha{border-left-color:var(--sit-es)} .faixa.sem-sinal{border-left-color:var(--sit-ok)}
 .faixa.sd,.faixa.oco{border-style:dashed;border-left-style:solid;border-left-color:var(--sit-sd)}
 .faixa.oco.alerta{border-left:6px double var(--sit-al)} .faixa.oco.estranha{border-left:6px double var(--sit-es)}
 .rot{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);font-weight:600;margin:14px 0 8px}

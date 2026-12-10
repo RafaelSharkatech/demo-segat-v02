@@ -13,10 +13,10 @@ import { abrirBoletim } from './boletim.js';
 
 const L = window.L;
 /**
- * Cores de situação. Vermelho e amarelo não são usados para mais nada na página.
- * "Sem sinal" é um branco-gelo translúcido, e não verde: verde passaria a ideia de que está tudo bem.
+ * Cores de situação: vermelho (alerta), laranja (atividade estranha) e amarelo (sem sinal).
+ * Não há verde: verde passaria a ideia de que está tudo bem.
  */
-export const COR_SITUACAO = { alerta: '#E5484D', estranha: '#F2C230', 'sem-sinal': '#DDE9EE', 'sem-dado': '#7D8783' };
+export const COR_SITUACAO = { alerta: '#E5484D', estranha: '#F2892B', 'sem-sinal': '#F2C230', 'sem-dado': '#7D8783' };
 
 const el = (id) => document.getElementById(id);
 const plural = (n, um, varios) => `${num(n)} ${n === 1 ? um : varios}`;
@@ -139,7 +139,7 @@ function desenharMapa() {
   pintarAreas((id) => {
     const est = porId.get(id);
     if (!est) return null;
-    return sd && est === 'sem-sinal' ? { cor: COR_SITUACAO['sem-dado'], cheio: false, tracejado: true } : { cor: COR_SITUACAO[est], cheio: !sd, tracejado: false, suave: est === 'sem-sinal' };
+    return sd && est === 'sem-sinal' ? { cor: COR_SITUACAO['sem-dado'], cheio: false, tracejado: true } : { cor: COR_SITUACAO[est], cheio: !sd, tracejado: false };
   });
   // onde está o motivo de cada alerta. A visão por contagens não mostra pontos.
   let temMarca = false;
