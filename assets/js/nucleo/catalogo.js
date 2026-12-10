@@ -122,7 +122,7 @@ export const CAMADAS = {
     textoData: (m) => `cenas de ${intervalo(m.periodo?.antes)} e de ${intervalo(m.periodo?.depois)}`,
     real: (m) => [
       'Imagens do satélite Sentinel-2, do programa Copernicus (ESA), nível L2A, lidas no catálogo Earth Search.',
-      `"Antes": cenas de ${dia(m.periodo.antes[0])} a ${dia(m.periodo.antes[1])}. "Depois": cenas de ${dia(m.periodo.depois[0])} a ${dia(m.periodo.depois[1])}. A lista das cenas, com identificador e data, está na aba Queimada.`,
+      `"Antes": cenas de ${dia(m.periodo.antes[0])} a ${dia(m.periodo.antes[1])}. "Depois": cenas de ${dia(m.periodo.depois[0])} a ${dia(m.periodo.depois[1])}. A lista das cenas, com identificador e data, está na tela Queimada.`,
       'Cada ponto da imagem vem da primeira cena sem nuvem naquele ponto. Onde nenhuma cena estava limpa, fica a melhor disponível, com nuvem ou fumaça.',
       'Cor natural: composição pronta do Copernicus, com uma curva fixa de brilho para clarear a floresta. Falsa cor: infravermelho de ondas curtas (B12), infravermelho próximo (B8A) e vermelho (B04); atravessa melhor a fumaça e destaca a cicatriz de queimada.',
       'Na tela a imagem tem cerca de 38 m por pixel. O dado original tem 10 m e 20 m.',
@@ -218,7 +218,7 @@ export const CAMADAS = {
     falta: () => ['Modelo de propagação com combustível, relevo e validação contra incêndios passados.'],
   },
 
-  // Travas da aba Governança: interruptores de tela, com rótulo fixo de simulação.
+  // Travas da tela de governança: interruptores de tela, com rótulo fixo de simulação.
   travas: {
     nome: 'Travas de governança',
     rotuloFixo: { classe: 'sim', texto: 'simulação · interruptores desta tela' },

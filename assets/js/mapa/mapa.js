@@ -1,4 +1,4 @@
-// Mapa, fundo neutro (sem imagem de terceiros) e painel de camadas com rótulo por camada.
+// Mapa, fundo neutro (sem imagem de terceiros), painel de camadas com rótulo por camada e legenda do que está ligado.
 
 import { rotulo } from '../nucleo/catalogo.js';
 import { arquivo, estado } from '../nucleo/dados.js';
@@ -17,8 +17,8 @@ const camadas = []; // { id, catalogo, nome, amostra, camada, ligada, extra, leg
 
 const PAINEIS = ['contexto', 'limites', 'vetores', 'pontos', 'rotulos'];
 
-/** Folga para o painel de camadas, que cobre a direita do mapa em telas largas. */
-export const FOLGA = { paddingTopLeft: [10, 10], paddingBottomRight: [window.innerWidth > 1000 ? 335 : 10, 10] };
+/** Folga das vistas em relação à borda do mapa. O painel de camadas abre recolhido e não pede espaço próprio. */
+export const FOLGA = { paddingTopLeft: [10, 10], paddingBottomRight: [10, 10] };
 
 export function criarMapa() {
   const c = estado.cfg.caixa;
@@ -119,23 +119,34 @@ export async function montarLimites() {
   const grupo = L.layerGroup();
   for (const f of areas.features) {
     const faixa = f.properties.limite !== 'oficial';
-    L.geoJSON(f, {
-      renderer: svg, interactive: false,
-      style: { color: faixa ? '#E8A33D' : '#6FA77B', weight: 2, dashArray: faixa ? '7 6' : null, fillColor: faixa ? '#E8A33D' : '#6FA77B', fillOpacity: faixa ? 0.04 : 0.07 },
-    }).addTo(grupo);
+    desenhosDeArea.set(f.properties.id, { faixa, camada: L.geoJSON(f, { renderer: svg, interactive: false, style: estiloDeArea(faixa, null) }).addTo(grupo) });
     const p = pontoRepresentativo(f.geometry);
-    rotulosDeArea.push(L.tooltip({ permanent: true, direction: 'center', className: `rot-area${faixa ? ' faixa' : ''}`, pane: 'rotulos' })
+    const rotulo = L.tooltip({ permanent: true, direction: 'center', className: `rot-area${faixa ? ' faixa' : ''}`, pane: 'rotulos', interactive: true })
       .setLatLng([p[1], p[0]])
       .setContent(esc(f.properties.curto) + (faixa ? '<br>faixa de referência, não oficial' : ''))
-      .addTo(grupo));
+      .addTo(grupo);
+    rotulo.on('click', () => mapa.fire('areaescolhida', { id: f.properties.id }));
+    rotulosDeArea.push(rotulo);
   }
   const temFaixa = areas.features.some((f) => f.properties.limite !== 'oficial');
   adicionarCamada({
-    id: 'areas', catalogo: 'areas_criticas', nome: 'Áreas críticas', amostra: { cor: 'rgba(111,167,123,.25)', borda: '#6FA77B' }, camada: grupo, ligada: true,
-    legenda: [{ cor: 'rgba(111,167,123,.25)', borda: '1px solid #6FA77B', texto: 'limite oficial' },
-      ...(temFaixa ? [{ cor: 'transparent', borda: '1px dashed #E8A33D', texto: 'faixa de referência (não oficial)' }] : [])],
+    id: 'areas', catalogo: 'areas_criticas', nome: 'Áreas críticas', amostra: { cor: 'transparent', borda: COR_AREA }, camada: grupo, ligada: true,
+    legenda: [{ cor: 'transparent', borda: `1px solid ${COR_AREA}`, texto: 'limite oficial' },
+      ...(temFaixa ? [{ cor: 'transparent', borda: `1px dashed ${COR_AREA}`, texto: 'faixa de referência (não oficial)' }] : [])],
   });
   return areas;
+}
+
+const COR_AREA = '#C9D2CC';
+const desenhosDeArea = new Map(); // id da área → { faixa, camada }
+/** Estilo de uma área crítica: neutro, ou pintado pela situação ({ cor, cheio, tracejado }). A faixa não oficial fica sempre tracejada. */
+function estiloDeArea(faixa, pintura) {
+  if (!pintura) return { color: COR_AREA, weight: 1.4, opacity: 0.8, dashArray: faixa ? '7 6' : null, fillColor: COR_AREA, fillOpacity: 0.03 };
+  return { color: pintura.cor, weight: 2.5, opacity: 1, dashArray: faixa ? '7 6' : pintura.tracejado ? '4 5' : null, fillColor: pintura.cor, fillOpacity: pintura.cheio ? 0.24 : 0 };
+}
+/** Pinta as áreas críticas: `de(id)` devolve { cor, cheio, tracejado } ou null. Sem função, voltam ao traço neutro. */
+export function pintarAreas(de) {
+  for (const [id, d] of desenhosDeArea) d.camada.setStyle(estiloDeArea(d.faixa, de ? de(id) : null));
 }
 
 // ---------------------------------------------------------------- painel de camadas
@@ -184,7 +195,8 @@ export function desenharPainel() {
   if (!el) return;
   const fechado = el.classList.contains('fechado');
   const lista = camadas.filter((c) => !permitidas || permitidas.includes(c.id)).sort((a, b) => ORDEM.indexOf(a.id) - ORDEM.indexOf(b.id));
-  el.innerHTML = `<h4><span>Camadas</span><span>${fechado ? '▸' : '▾'}</span></h4><div class="linhas">${lista.map((c) => {
+  const ligadas = lista.filter((c) => c.ligada).length;
+  el.innerHTML = `<h4 role="button" tabindex="0" aria-expanded="${!fechado}"><span>Camadas · ${ligadas} ${ligadas === 1 ? 'ligada' : 'ligadas'}</span><span>${fechado ? '▸' : '▾'}</span></h4><div class="linhas">${lista.map((c) => {
     const r = rotulo(c.catalogo);
     const a = c.amostra || {};
     const extra = typeof c.extra === 'function' ? c.extra() : c.extra;
@@ -200,13 +212,41 @@ export function desenharPainel() {
       <button class="ajuda" data-ajuda="${c.catalogo}" type="button" title="O que é real nesta camada" aria-label="Explicar ${esc(c.nome)}">?</button>
     </div>`;
   }).join('')}</div>`;
+  desenharLegenda(lista);
   agendarRotulos();
+}
+
+/** Camadas de assunto, cuja legenda vai para o pé do mapa quando estão ligadas. */
+const COM_LEGENDA = ['embargos', 'inseridas', 'simulacao', 'queimada', 'focos', 'reincidencia', 'deter', 'territorios', 'aldeias'];
+let legendaPropria = null;
+/** Troca a legenda do mapa por um conteúdo próprio (a tela de situação usa); com null, volta a das camadas ligadas. */
+export function definirLegenda(html) { legendaPropria = html; desenharPainel(); }
+
+function desenharLegenda(lista) {
+  const el = document.getElementById('legenda');
+  if (!el) return;
+  const item = (i) => `<span><i class="${i.ponto ? 'r' : ''}" style="background:${i.cor};${i.borda ? `border:${i.borda}` : ''}"></i>${esc(i.texto)}</span>`;
+  const das = lista.filter((c) => c.ligada && COM_LEGENDA.includes(c.id)).flatMap((c) => {
+    const l = typeof c.legenda === 'function' ? c.legenda() : c.legenda;
+    return l?.length ? l : [{ cor: c.amostra?.cor || 'transparent', borda: c.amostra?.borda ? `1px solid ${c.amostra.borda}` : null, ponto: c.amostra?.ponto, texto: c.nome.toLowerCase() }];
+  });
+  el.innerHTML = (legendaPropria || '') + das.map(item).join('');
+  el.hidden = !el.innerHTML;
+}
+
+/** Camadas de assunto que cada tela liga ao abrir. As demais ficam como a pessoa deixou. */
+const DA_TELA = { geral: [], embargos: ['embargos', 'focos'], fogo: ['focos'], queimada: ['queimada'], territorios: ['territorios', 'aldeias', 'focos'] };
+const GERIDAS = ['embargos', 'focos', 'territorios', 'aldeias', 'queimada'];
+export function camadasDaTela(tela) {
+  const quer = DA_TELA[tela];
+  if (!quer) return;
+  for (const id of GERIDAS) ligar(id, quer.includes(id));
 }
 
 export function ligarPainel() {
   const el = document.getElementById('camadas');
-  // em tela estreita o painel começa recolhido, para não cobrir o mapa
-  if (window.innerWidth <= 1000) { el.classList.add('fechado'); desenharPainel(); }
+  // o painel abre recolhido: os rótulos de fonte e data de cada camada aparecem ao abrir
+  el.classList.add('fechado'); desenharPainel();
   L.DomEvent.disableClickPropagation(el);
   L.DomEvent.disableScrollPropagation(el);
   el.addEventListener('change', (e) => {
@@ -220,4 +260,5 @@ export function ligarPainel() {
     if (ajuda) { explicar(ajuda.dataset.ajuda); return; }
     if (e.target.closest('h4')) { el.classList.toggle('fechado'); desenharPainel(); }
   });
+  el.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('h4')) { e.preventDefault(); el.classList.toggle('fechado'); desenharPainel(); } });
 }

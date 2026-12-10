@@ -5,12 +5,13 @@ import { arquivo, camadaDoManifesto, estado, referencia } from '../nucleo/dados.
 import { dia, esc, ha, hora, num, quandoCurto } from '../nucleo/formato.js';
 import { caixaDe, distanciaKm, poligonosDe, pontoEmGeometria } from '../nucleo/geometria.js';
 import { registrar } from '../nucleo/registro.js';
+import { aoMudarSituacao, classeDoPonto, definirOrigemFunai, definirTerritorios, estadoDoItem, nomeDoEstado } from '../nucleo/situacao.js';
 import { FOLGA, adicionarCamada, desenharPainel, ligar, mapa, telaVetores } from '../mapa/mapa.js';
 
 const L = window.L;
 const FUNAI = 'https://geoserver.funai.gov.br/geoserver/ows';
 const CAMADAS = { tis: 'tis_poligonais', estudo: 'tis_pontos', aldeias: 'aldeias_pontos' };
-const COR = '#F7D774', LIMITE_MS = 12000;
+const COR = '#B79CF0', FUNDO = 'rgba(183,156,240,.15)', LIMITE_MS = 12000;
 const grupoTerras = L.layerGroup(), grupoAldeias = L.layerGroup();
 
 let dados = null;          // { tis, estudo, aldeias }: coleções em uso (ao vivo ou cópia)
@@ -23,6 +24,8 @@ const el = (id) => document.getElementById(id);
 const plural = (n, um, varios) => `${num(n)} ${n === 1 ? um : varios}`;
 const isoDe = (ddmmaaaa) => (/^\d\d\/\d\d\/\d{4}$/.test(ddmmaaaa || '') ? ddmmaaaa.split('/').reverse().join('-') : null);
 const chaveTi = (p) => `ti:${p.terrai_codigo ?? p.terrai_nome}`, chaveEstudo = (p) => `est:${p.terrai_codigo ?? p.terrai_nome}`, chaveAldeia = (p) => `ald:${p.cod_aldeia ?? p.nome_aldeia}`;
+/** Ponto com a cor de situação de uma terra, área em estudo ou aldeia. */
+const pontoDe = (chave) => { const est = estadoDoItem(chave)?.estado; return `<i class="${classeDoPonto(est)}" title="${esc(nomeDoEstado(est))}"></i>`; };
 
 async function consultar(camada) {
   const c = estado.cfg.caixa;
@@ -206,13 +209,13 @@ function desenharAba() {
   el('terTisN').textContent = `· ${num(dados.tis.features.length)} no recorte`;
   el('terAteColeta').textContent = ateAColeta();
   el('terTis').innerHTML = '<tr><th>Terra indígena</th><th>Fase</th><th class="n">Foco 24 h</th><th class="n">Foco 7 dias</th></tr>'
-    + dados.tis.features.map((x, i) => { const p = x.properties, c = chaveTi(p); return `<tr data-ti="${i}"><td>${esc(p.terrai_nome)}<br><small>${esc(p.etnia_nome || '')} · ${esc(ha(p.superficie_perimetro_ha))}</small></td><td>${esc(p.fase_ti || '—')}</td><td class="n">${esc(dist(c, 'h24'))}</td><td class="n">${esc(dist(c, 'd7'))}</td></tr>`; }).join('');
+    + dados.tis.features.map((x, i) => { const p = x.properties, c = chaveTi(p); return `<tr data-ti="${i}"><td>${pontoDe(c)}${esc(p.terrai_nome)}<br><small>${esc(p.etnia_nome || '')} · ${esc(ha(p.superficie_perimetro_ha))}</small></td><td>${esc(p.fase_ti || '—')}</td><td class="n">${esc(dist(c, 'h24'))}</td><td class="n">${esc(dist(c, 'd7'))}</td></tr>`; }).join('');
   el('terEstudo').innerHTML = '<tr><th>Área em estudo</th><th class="n">Foco 24 h</th><th class="n">Foco 7 dias</th></tr>'
-    + dados.estudo.features.map((x, i) => { const p = x.properties, c = chaveEstudo(p); return `<tr data-estudo="${i}"><td>${esc(p.terrai_nome)}<br><small>${esc(p.etnia_nome || '')} · ${esc(p.fase_ti || '')}</small></td><td class="n">${esc(dist(c, 'h24'))}</td><td class="n">${esc(dist(c, 'd7'))}</td></tr>`; }).join('');
+    + dados.estudo.features.map((x, i) => { const p = x.properties, c = chaveEstudo(p); return `<tr data-estudo="${i}"><td>${pontoDe(c)}${esc(p.terrai_nome)}<br><small>${esc(p.etnia_nome || '')} · ${esc(p.fase_ti || '')}</small></td><td class="n">${esc(dist(c, 'h24'))}</td><td class="n">${esc(dist(c, 'd7'))}</td></tr>`; }).join('');
   const aldeias = dados.aldeias.features.map((x, i) => ({ x, i, km: distancias?.[chaveAldeia(x.properties)]?.d7?.km ?? Infinity })).sort((a, b) => a.km - b.km);
   el('terAldeiasN').textContent = `· ${num(aldeias.length)} no recorte`;
   el('terAldeias').innerHTML = nivelAldeias === 'oculta' ? '<div class="vazio">Aldeias não aparecem nesta visão.</div>'
-    : aldeias.map(({ x, i }) => { const p = x.properties; return `<div class="item" data-aldeia="${i}"><span>${esc(dist(chaveAldeia(p), 'd7', nivelAldeias === 'completa' ? 1 : 0))}</span><span>${esc(p.nome_aldeia)} · ${esc(p.nommunic || '')}</span><span>${esc(p.data_cadastro || '')}</span></div>`; }).join('');
+    : aldeias.map(({ x, i }) => { const p = x.properties; return `<div class="item" data-aldeia="${i}"><span>${pontoDe(chaveAldeia(p))}${esc(dist(chaveAldeia(p), 'd7', nivelAldeias === 'completa' ? 1 : 0))}</span><span>${esc(p.nome_aldeia)} · ${esc(p.nommunic || '')}</span><span>${esc(p.data_cadastro || '')}</span></div>`; }).join('');
   const recente = dados.aldeias.features.map((x) => isoDe(x.properties.data_cadastro)).filter(Boolean).sort().at(-1);
   el('terAldeiasNota').textContent = `Ordenadas pela distância até o foco de calor mais próximo nos últimos 7 dias, ${ateAColeta()}. ${recente ? `O cadastro mais recente é de ${dia(recente)}: a camada de aldeias da Funai não é atualizada com frequência. ` : ''}`
     + (nivelAldeias === 'arredondada' ? 'A coordenada é pública na Funai; nesta visão ela aparece arredondada a duas casas (cerca de 1 km), e a distância, em quilômetros inteiros.' : nivelAldeias === 'completa' ? 'Nesta visão a coordenada aparece completa, como a Funai publica.' : '');
@@ -221,6 +224,7 @@ function desenharAba() {
 async function usar(colecoes, origem) {
   dados = colecoes; distancias = null;
   estado.funai = origem;
+  definirTerritorios(colecoes, origem.origem);
   desenharMapa(); desenharAba(); desenharPainel();
   await calcularDistancias().catch((e) => registrar('TERRITÓRIOS', `distâncias não calculadas: ${e.message}`, 'err'));
   desenharAba();
@@ -238,6 +242,7 @@ async function consultarFunai() {
     // falha de rede no fetch chega como TypeError, com texto em inglês que varia por navegador
     const motivo = e.name === 'TimeoutError' ? 'sem resposta no tempo limite' : e instanceof TypeError ? 'o navegador não conseguiu conectar ao servidor da Funai' : String(e.message || e).slice(0, 80);
     estado.funai = dados ? { origem: 'copia', motivo } : { origem: 'indisponivel', motivo };
+    definirOrigemFunai(estado.funai.origem);
     desenharAba(); desenharPainel();
     registrar('TERRITÓRIOS', `consulta à Funai falhou (${motivo}); ${dados ? 'a tela mostra a cópia datada' : 'sem cópia disponível'}`, dados ? 'warn' : 'err');
   }
@@ -247,8 +252,8 @@ async function consultarFunai() {
 
 export async function montarTerritorios() {
   adicionarCamada({
-    id: 'territorios', catalogo: 'territorios', nome: 'Terras indígenas e áreas em estudo', amostra: { cor: 'rgba(247,215,116,.15)', borda: COR }, camada: grupoTerras, ligada: true,
-    legenda: [{ cor: 'rgba(247,215,116,.15)', borda: `2px solid ${COR}`, texto: 'terra indígena' }, { ponto: true, cor: '#121815', borda: `2px dashed ${COR}`, texto: 'área em estudo (ponto, sem polígono)' }],
+    id: 'territorios', catalogo: 'territorios', nome: 'Terras indígenas e áreas em estudo', amostra: { cor: FUNDO, borda: COR }, camada: grupoTerras, ligada: true,
+    legenda: [{ cor: FUNDO, borda: `2px solid ${COR}`, texto: 'terra indígena' }, { ponto: true, cor: '#121815', borda: `2px dashed ${COR}`, texto: 'área em estudo (ponto, sem polígono)' }],
   });
   adicionarCamada({
     id: 'aldeias', catalogo: 'aldeias', nome: 'Aldeias', amostra: { cor: COR, ponto: true }, camada: grupoAldeias, ligada: false,
@@ -258,6 +263,7 @@ export async function montarTerritorios() {
   el('terAldeiasLigar').addEventListener('change', (e) => { ligar('aldeias', e.target.checked); registrar('CAMADA', `Aldeias: ${e.target.checked ? 'ligada' : 'desligada'}`, 'info'); });
   el('terConsultar').addEventListener('click', () => consultarFunai());
   mapa.on('rotulosacomodados', desviarRotulos);
+  aoMudarSituacao(() => { if (dados) desenharAba(); });
   // `pega` devolve a feição na hora de abrir o balão: se o dado ao vivo chegar no meio do caminho, as camadas são redesenhadas
   const ir = (pega, raio) => {
     const f = pega();
@@ -277,6 +283,7 @@ export async function montarTerritorios() {
   try {
     const [tis, estudo, aldeias] = await Promise.all(['tis_poligonais', 'tis_pontos', 'aldeias_pontos'].map((n) => arquivo(`funai/${n}.geojson`)));
     dados = { tis, estudo, aldeias };
+    definirTerritorios(dados, 'copia');
     desenharMapa(); desenharAba();
     calcularDistancias().then(() => { if (!estado.funai || estado.funai.origem !== 'ao-vivo') desenharAba(); }).catch(() => {});
   } catch (e) {

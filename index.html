@@ -23,66 +23,67 @@
 <div id="app" hidden>
   <header>
     <div class="brand">IA Geoespacial <span>para Preservação</span></div>
-    <div class="recorte" id="recorteNome">—</div>
+    <nav aria-label="Telas">
+      <button class="active" data-tab="geral" type="button"><i class="pt nd" data-assunto="geral"></i>Situação</button>
+      <button data-tab="embargos" type="button"><i class="pt nd" data-assunto="embargos"></i>Embargos</button>
+      <button data-tab="fogo" type="button"><i class="pt nd" data-assunto="fogo"></i>Fogo</button>
+      <button data-tab="queimada" type="button">Queimada</button>
+      <button data-tab="territorios" type="button"><i class="pt nd" data-assunto="territorios"></i>Territórios</button>
+    </nav>
     <div class="grow"></div>
     <button class="pill" id="pillDados" type="button">dados: carregando</button>
-    <button class="plano" id="btnFontes" type="button">Fontes e licenças</button>
     <span class="pill" id="perfilAtual"></span>
     <select id="perfilVer" aria-label="Ver o painel como outro perfil" hidden></select>
-    <span id="clock">--:--:--</span>
-    <button class="plano" id="btnSair" type="button">Sair</button>
+    <div class="menu">
+      <button class="plano" id="btnMenu" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menuLista">Menu</button>
+      <div id="menuLista" hidden>
+        <button type="button" data-tab="governanca" id="menuGovernanca">Governança</button>
+        <button type="button" id="btnFontes">Fontes e licenças</button>
+        <button type="button" id="btnCores">Como a cor é definida</button>
+        <button type="button" id="btnSair">Sair</button>
+      </div>
+    </div>
   </header>
 
+  <div id="modoCel" role="group" aria-label="Lista ou mapa">
+    <button type="button" data-modo-cel="lista" class="on" aria-pressed="true">Lista</button>
+    <button type="button" data-modo-cel="mapa" aria-pressed="false">Mapa</button>
+  </div>
+
   <aside>
-    <nav>
-      <button class="active" data-tab="geral" type="button">Visão geral</button>
-      <button data-tab="embargos" type="button">Embargos</button>
-      <button data-tab="fogo" type="button">Fogo e alertas</button>
-      <button data-tab="queimada" type="button">Queimada</button>
-      <button data-tab="territorios" type="button">Territórios</button>
-      <button data-tab="governanca" type="button">Governança</button>
-    </nav>
 
     <section class="tab active" id="tab-geral">
-      <h2 id="geralTitulo">Visão geral</h2>
-      <div class="sub" id="geralSub"></div>
-      <div id="geralKpis"></div>
-      <div class="card">
-        <h3>Áreas críticas</h3>
+      <div id="sitLista">
+        <h2 id="geralTitulo" class="so-leitor">Situação</h2>
+        <div class="faixa nd" id="sitFaixa"><b>Calculando a situação…</b></div>
+        <h3 class="rot" id="sitRotAreas">Áreas críticas</h3>
         <div id="geralAreas"></div>
+        <h3 class="rot">Municípios</h3>
+        <div id="geralMunicipios"></div>
+        <details class="dobra" id="dobraRecorte">
+          <summary>Sobre o recorte e as contagens</summary>
+          <div class="sub" id="geralSub"></div>
+          <div class="muted" id="geralRegra"></div>
+        </details>
+        <div class="pe" id="sitPe"></div>
       </div>
-      <div class="card">
-        <h3>Municípios do recorte</h3>
-        <table id="geralMunicipios"></table>
-      </div>
-      <div class="muted" id="geralRegra"></div>
+      <div id="sitFicha" hidden></div>
     </section>
 
     <section class="tab" id="tab-embargos">
-      <h2>Embargos do Ibama</h2>
-      <div class="sub">Termos de embargo publicados pelo Ibama dentro do recorte, com a data em que cada um foi lavrado.</div>
-      <div class="card">
-        <h3>Períodos no mapa</h3>
-        <div class="mostrando" id="embMostrando"></div>
-        <div class="chips" id="embPeriodos"></div>
-        <div class="muted">A página abre só com os termos vigentes da crise atual. Os anteriores entram por estes botões e aparecem em cinza, com o ano. Os desembargados têm botão próprio e aparecem como pontos tracejados.</div>
-      </div>
+      <h2 class="so-leitor">Embargos do Ibama</h2>
+      <div class="faixa nd" id="embFaixa"></div>
+      <div id="embKpis"></div>
       <div class="card">
         <h3>Vigilância dos termos no mapa</h3>
+        <div class="mostrando" id="embMostrando"></div>
         <dl class="kv" id="embVigilancia"></dl>
-        <div class="muted">Focos de calor dentro do polígono embargado e alertas DETER que o cruzam, em data posterior à do embargo.</div>
-      </div>
-      <div class="card" id="cardCobertura">
-        <h3>Cobertura do embargo <button class="ajuda" data-ajuda="cobertura" type="button" aria-label="Explicar a cobertura do embargo">?</button></h3>
-        <div class="muted sem-margem" id="cobPeriodo"></div>
-        <dl class="kv" id="cobNumeros"></dl>
-        <table id="cobUnidades"></table>
-        <div class="muted" id="cobNota"></div>
       </div>
       <div class="card">
         <h3>Termos no mapa <span id="embContagem" class="muted"></span></h3>
         <div class="filtros">
           <select id="embOrdem" aria-label="Ordem da lista">
+            <option value="sinal">Com sinal primeiro</option>
             <option value="recentes">Mais recentes</option>
             <option value="foco">Com foco posterior</option>
             <option value="area">Maior área</option>
@@ -91,9 +92,29 @@
           <select id="embTipo" aria-label="Tipo de área"></select>
         </div>
         <div class="list" id="embLista"></div>
-        <div class="muted" id="embNota"></div>
       </div>
-      <div class="card" id="cardInserir">
+      <details class="dobra" id="dobraCobertura">
+        <summary>Cobertura do embargo</summary>
+        <div class="card" id="cardCobertura">
+          <h3>Cobertura do embargo</h3>
+          <button class="ajuda direita" data-ajuda="cobertura" type="button" aria-label="Explicar a cobertura do embargo">?</button>
+          <div class="muted sem-margem" id="cobPeriodo"></div>
+          <dl class="kv" id="cobNumeros"></dl>
+          <table id="cobUnidades"></table>
+          <div class="muted" id="cobNota"></div>
+        </div>
+      </details>
+      <details class="dobra" id="dobraPeriodos">
+        <summary>Embargos anteriores e desembargados</summary>
+        <div class="card">
+          <h3>Períodos no mapa</h3>
+          <div class="chips" id="embPeriodos"></div>
+          <div class="muted">A página abre só com os termos vigentes da crise atual. Os anteriores entram por estes botões e aparecem em cinza, com o ano. Os desembargados têm botão próprio e aparecem como pontos tracejados.</div>
+        </div>
+      </details>
+      <details class="dobra" id="dobraInserir">
+        <summary>Inserir uma área <span class="selo sim">não é salva</span></summary>
+        <div class="card" id="cardInserir">
         <h3>Inserir uma área <span class="selo sim">não é salva</span></h3>
         <div class="muted sem-margem">Desenhe, cole ou carregue uma área para cruzá-la com focos e alertas, como é feito com cada embargo. Ela vale só nesta sessão, não é termo de embargo do Ibama e não entra nos indicadores.</div>
         <div class="campos">
@@ -124,27 +145,37 @@
         <div class="muted sem-margem">Arquivo: GeoJSON ou KML com polígono, em graus decimais (WGS-84).</div>
         <div class="erro" id="insErro" role="alert"></div>
         <div id="insLista"></div>
-      </div>
+        </div>
+      </details>
+      <details class="dobra">
+        <summary>Como é calculado</summary>
+        <div class="sub">Termos de embargo publicados pelo Ibama dentro do recorte, com a data em que cada um foi lavrado.</div>
+        <div class="muted">Focos de calor dentro do polígono embargado e alertas DETER que o cruzam, em data posterior à do embargo.</div>
+        <div class="muted" id="embNota"></div>
+        <div class="muted"><a href="#" data-cores>Como a cor é definida</a></div>
+      </details>
     </section>
 
     <section class="tab" id="tab-fogo">
-      <h2>Fogo e alertas</h2>
-      <div class="sub">Focos de calor do INPE e alertas DETER dentro do recorte.</div>
+      <h2 class="so-leitor">Fogo</h2>
+      <div class="faixa nd" id="fogoFaixa"></div>
+      <div id="fogoKpis"></div>
       <div class="card">
         <h3>Focos de calor</h3>
         <div class="chips" id="focoPeriodos"></div>
         <div class="chips" id="focoSatelites"></div>
         <label class="marcar"><input type="checkbox" id="focoGeo"> incluir satélites geoestacionários (últimas 72 h)</label>
         <div class="kv" id="focoResumo"></div>
-        <table id="focoPorSatelite"></table>
-        <div class="muted" id="focoNota"></div>
+        <details class="dentro" id="dobraSatelites">
+          <summary>Por satélite</summary>
+          <table id="focoPorSatelite"></table>
+        </details>
       </div>
       <div class="card" id="reiCartao">
         <h3>Reincidência de focos</h3>
         <label class="marcar"><input type="checkbox" id="reiLigar"> mostrar no mapa</label>
         <dl class="kv" id="reiNumeros"></dl>
         <div class="list" id="reiLista"></div>
-        <div class="muted" id="reiNota"></div>
       </div>
       <div class="card" id="simCartao">
         <h3>Simulação de avanço <span class="selo sim">simulação ilustrativa, não validada</span></h3>
@@ -162,13 +193,23 @@
         <div class="acoes"><button type="button" id="simSimular" disabled>Simular</button><button type="button" id="simLimpar" disabled>Limpar</button></div>
         <div id="simResultado"></div>
       </div>
-      <div class="card">
-        <h3>Alertas DETER <span id="deterContagem" class="muted"></span></h3>
-        <label class="marcar"><input type="checkbox" id="deterLigar"> mostrar no mapa</label>
-        <table id="deterClasses"></table>
-        <div class="list" id="deterLista"></div>
-        <div class="muted" id="deterNota"></div>
-      </div>
+      <details class="dobra" id="dobraDeter">
+        <summary>Alertas DETER <span id="deterContagem" class="muted"></span></summary>
+        <div id="deterKpi"></div>
+        <div class="card">
+          <label class="marcar"><input type="checkbox" id="deterLigar"> mostrar no mapa</label>
+          <table id="deterClasses"></table>
+          <div class="list" id="deterLista"></div>
+          <div class="muted" id="deterNota"></div>
+        </div>
+      </details>
+      <details class="dobra">
+        <summary>Como é calculado</summary>
+        <div class="sub">Focos de calor do INPE e alertas DETER dentro do recorte.</div>
+        <div class="muted" id="focoNota"></div>
+        <div class="muted" id="reiNota"></div>
+        <div class="muted"><a href="#" data-cores>Como a cor é definida</a></div>
+      </details>
     </section>
     <section class="tab" id="tab-governanca">
       <h2>Governança de dados</h2>
@@ -180,11 +221,11 @@
       <div class="card">
         <h3>O que cada perfil vê</h3>
         <div class="rolagem-x"><table id="govPerfis"></table></div>
-        <div class="muted">"Contagens por área": só a visão geral, com os números por área crítica e município, sem pontos de foco, sem polígonos de embargo e sem aldeias.</div>
+        <div class="muted">"Contagens por área": só a tela Situação, com a cor e os números por área crítica e município, sem pontos de foco, sem polígonos de embargo e sem aldeias.</div>
       </div>
       <div class="card">
         <h3>Princípios CARE</h3>
-        <div class="muted sem-margem">Princípios para a governança de dados de povos indígenas (Global Indigenous Data Alliance), usados como referência para as regras desta aba.</div>
+        <div class="muted sem-margem">Princípios para a governança de dados de povos indígenas (Global Indigenous Data Alliance), usados como referência para as regras desta tela.</div>
         <dl class="care">
           <dt>C</dt><dd>Benefício coletivo: os dados servem primeiro ao povo do território.</dd>
           <dt>A</dt><dd>Autoridade de controle: a comunidade decide quem acessa e para quê.</dd>
@@ -205,30 +246,31 @@
     </section>
 
     <section class="tab" id="tab-territorios">
-      <h2>Territórios indígenas</h2>
-      <div class="sub">Terras indígenas, áreas em estudo e aldeias publicadas pela Funai dentro do recorte, com a distância até o foco de calor mais próximo.</div>
-      <div class="card">
-        <h3>Origem do dado</h3>
-        <div id="terOrigem"></div>
-        <div class="acoes"><button type="button" id="terConsultar">Consultar a Funai de novo</button></div>
-        <div class="muted">A página consulta a Funai direto, a cada abertura. Se a consulta falha, mostra a cópia datada e diz isso.</div>
-      </div>
+      <h2 class="so-leitor">Territórios indígenas</h2>
+      <div class="faixa nd" id="terFaixa"></div>
+      <div class="origem-linha"><span id="terOrigem"></span> <button type="button" id="terConsultar">Consultar a Funai de novo</button></div>
       <div class="card">
         <h3>Terras indígenas <span class="muted" id="terTisN"></span></h3>
         <table id="terTis" class="clicavel"></table>
-        <div class="muted">Distância da borda da terra até o foco de calor de órbita polar mais próximo, <span id="terAteColeta">antes da coleta</span>. "Focos dentro" quando o foco caiu dentro do limite.</div>
       </div>
       <div class="card">
         <h3>Áreas em estudo</h3>
         <table id="terEstudo" class="clicavel"></table>
-        <div class="muted">Ponto oficial da Funai. Não há polígono oficial publicado para estas áreas, e nenhum limite é desenhado. A distância é medida do ponto.</div>
       </div>
       <div class="card">
         <h3>Aldeias <span class="muted" id="terAldeiasN"></span></h3>
         <label class="marcar"><input type="checkbox" id="terAldeiasLigar"> mostrar no mapa</label>
         <div class="list" id="terAldeias"></div>
-        <div class="muted" id="terAldeiasNota"></div>
       </div>
+      <details class="dobra">
+        <summary>Como é calculado</summary>
+        <div class="sub">Terras indígenas, áreas em estudo e aldeias publicadas pela Funai dentro do recorte, com a distância até o foco de calor mais próximo.</div>
+        <div class="muted">A página consulta a Funai direto, a cada abertura. Se a consulta falha, mostra a cópia datada e diz isso.</div>
+        <div class="muted">Distância da borda da terra até o foco de calor de órbita polar mais próximo, <span id="terAteColeta">antes da coleta</span>. "Focos dentro" quando o foco caiu dentro do limite.</div>
+        <div class="muted">Ponto oficial da Funai. Não há polígono oficial publicado para as áreas em estudo, e nenhum limite é desenhado. A distância é medida do ponto.</div>
+        <div class="muted" id="terAldeiasNota"></div>
+        <div class="muted"><a href="#" data-cores>Como a cor é definida</a></div>
+      </details>
     </section>
 
     <section class="tab" id="tab-queimada">
@@ -248,27 +290,29 @@
         <div class="muted" id="qmRegra"></div>
         <div class="muted" id="qmDeter"></div>
       </div>
-      <div class="card" id="qmPorUnidade">
-        <h3>Por área crítica e município</h3>
-        <table id="qmUnidades"></table>
-        <div class="muted">"Da área válida": parte da área com dado válido nas duas datas que foi classificada como queimada. "Sem dado": parte da unidade em que o índice não pôde ser calculado.</div>
-      </div>
-      <div class="card" id="qmFontes">
-        <h3>Cenas usadas</h3>
-        <details id="qmCenas"></details>
-      </div>
+      <details class="dobra" id="dobraQmUnidades">
+        <summary>Por área crítica e município</summary>
+        <div class="card" id="qmPorUnidade">
+          <h3>Por área crítica e município</h3>
+          <table id="qmUnidades"></table>
+          <div class="muted">"Da área válida": parte da área com dado válido nas duas datas que foi classificada como queimada. "Sem dado": parte da unidade em que o índice não pôde ser calculado.</div>
+        </div>
+      </details>
+      <details class="dobra" id="dobraQmCenas">
+        <summary>Cenas usadas</summary>
+        <div class="card" id="qmFontes">
+          <h3>Cenas usadas</h3>
+          <details id="qmCenas"></details>
+        </div>
+      </details>
     </section>
   </aside>
 
   <main id="map">
     <div id="mapEl"></div>
+    <div class="legenda" id="legenda" hidden></div>
     <div class="camadas" id="camadas"></div>
   </main>
-
-  <footer>
-    <div class="lbl">Registro<b id="logCount">0</b>eventos</div>
-    <div id="log"></div>
-  </footer>
 </div>
 
 <div id="toast"></div>

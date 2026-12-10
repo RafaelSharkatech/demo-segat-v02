@@ -1,11 +1,11 @@
-// Aba Governança: o perfil em uso, o que cada perfil vê, as travas (interruptores de tela) e a trilha da sessão.
+// Tela de governança (aberta pelo menu): o perfil em uso, o que cada perfil vê, as travas (interruptores de tela) e a trilha da sessão.
 // Também aplica à tela as regras do perfil cuja visão está ativa.
 
 import { esc, hora } from '../nucleo/formato.js';
 import { explicar } from '../nucleo/janela.js';
 import { CAMADAS_DO_AGREGADO, PERFIS, aoMudarVisao, perfilDeEntrada, podeTrocar, regras, verComo, visao } from '../nucleo/perfil.js';
 import { aoRegistrar, avisar, registrar, trilha } from '../nucleo/registro.js';
-import { mapa, restringirCamadas } from '../mapa/mapa.js';
+import { camadasDaTela, mapa, restringirCamadas } from '../mapa/mapa.js';
 import { definirNivelAldeias } from './territorios.js';
 
 const MAX_TRILHA = 200;
@@ -25,7 +25,9 @@ function aplicar() {
   document.body.dataset.podeBoletim = r.boletim ? 'sim' : 'nao';
   document.body.dataset.podeInserir = r.insere ? 'sim' : 'nao';
   restringirCamadas(r.agregado ? CAMADAS_DO_AGREGADO : null);
+  camadasDaTela(document.body.dataset.tela || 'geral');
   definirNivelAldeias(r.aldeias);
+  el('menuGovernanca').hidden = r.agregado;
   if (r.agregado && !el('tab-geral').classList.contains('active')) document.querySelector('nav button[data-tab="geral"]').click();
   el('perfilAtual').textContent = entrou === id ? PERFIS[id].nome : `${PERFIS[entrou].nome} · vendo como ${PERFIS[id].nome}`;
   el('perfilVer').hidden = !podeTrocar();
@@ -49,7 +51,7 @@ function desenhar() {
 function desenharTrilha() {
   el('govTrilhaN').textContent = `· ${trilha.length} ${trilha.length === 1 ? 'linha' : 'linhas'}`;
   el('govTrilha').innerHTML = '<tr><th>Hora</th><th>Perfil</th><th>Ação</th></tr>'
-    + trilha.slice(-MAX_TRILHA).reverse().map((x) => `<tr><td>${esc(hora(x.quando))}</td><td>${esc(x.ator)}</td><td><b>${esc(x.tipo)}</b> ${esc(x.mensagem)}</td></tr>`).join('');
+    + trilha.slice(-MAX_TRILHA).reverse().map((x) => `<tr${x.classe ? ` class="${esc(x.classe)}"` : ''}><td>${esc(hora(x.quando))}</td><td>${esc(x.ator)}</td><td><b>${esc(x.tipo)}</b> ${esc(x.mensagem)}</td></tr>`).join('');
 }
 
 export function montarGovernanca() {

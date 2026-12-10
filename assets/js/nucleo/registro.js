@@ -1,21 +1,15 @@
-// Registro de eventos da sessão (rodapé) e avisos na tela.
+// Trilha de eventos da sessão e avisos na tela. A trilha aparece na tela de governança.
 
-import { esc, hora } from './formato.js';
+import { esc } from './formato.js';
 import { ator } from './perfil.js';
 
-let total = 0;
 /** Trilha da sessão: cada evento com a hora e o perfil que agia. Vive só na memória da página. */
 export const trilha = [];
 const ouvintes = [];
 export const aoRegistrar = (fn) => ouvintes.push(fn);
 
 export function registrar(tipo, mensagem, classe = '') {
-  const el = document.getElementById('log');
-  const linha = document.createElement('div');
-  linha.innerHTML = `<span class="t">${hora(new Date())}</span><span class="k ${classe}">${esc(tipo)}</span><span>${esc(mensagem)}</span>`;
-  el.prepend(linha);
-  document.getElementById('logCount').textContent = ++total;
-  trilha.push({ quando: new Date(), ator: ator(), tipo, mensagem });
+  trilha.push({ quando: new Date(), ator: ator(), tipo, mensagem, classe });
   for (const fn of ouvintes) fn();
 }
 

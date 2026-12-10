@@ -4,7 +4,9 @@ Painel geoespacial de monitoramento com dados públicos reais. Recorte desta ver
 
 Página estática: HTML, CSS e JavaScript em módulos, sem servidor de aplicação. Os dados são coletados por scripts e gravados em `dados/`.
 
-Cada camada mostra na tela a fonte e a data do dado mais recente. O botão "?" de cada camada abre a explicação em três blocos: o que é real, o que é simulação e o que falta para ser real.
+A página abre na tela **Situação**: cada área crítica e cada município leva uma cor (alerta, atividade estranha, sem sinal ou sem dado) e o motivo dela. As outras telas são Embargos, Fogo, Queimada e Territórios; governança, fontes e a explicação da regra de cor ficam no menu.
+
+O selo do cabeçalho diz a hora da coleta. No painel de camadas, cada camada mostra a fonte e a data do dado mais recente, e o botão "?" abre a explicação em três blocos: o que é real, o que é simulação e o que falta para ser real.
 
 ## O que é real
 
@@ -21,6 +23,7 @@ Cada camada mostra na tela a fonte e a data do dado mais recente. O botão "?" d
 
 ## O que é cálculo desta página sobre dado real
 
+- **Situação por área crítica e por município.** Alerta: nas últimas 72 horas, foco dentro de polígono de embargo vigente em dia posterior ao do embargo, foco dentro de terra indígena ou foco a até 2 km de aldeia. Atividade estranha: o mesmo nos últimos 7 dias, embargo vigente cruzado por alerta DETER dos últimos 30 dias, fogo que voltou a um lugar (reincidência) ou mais focos do que nos 7 dias anteriores. Sem sinal: nada disso, com coleta de menos de 24 horas e as fontes sem falha. Sem dado: coleta mais velha ou fonte em falha; a tela mostra então a última situação só em contorno, com a data. Os limiares ficam em `recortes/<recorte>.json` (`situacao`) e são escolha desta página, não critério oficial. "Sem sinal" não quer dizer ausência de fogo. Verde, amarelo e vermelho não são usados para mais nada na página.
 - **Índice espectral de queimada** (dNBR), calculado das bandas B8A e B12 do Sentinel-2. Conta como queimado o pixel com dNBR de 0,27 ou mais, válido nas duas datas, classificado como vegetação na imagem de antes e com foco de calor do INPE a até 1 km entre as duas datas. As faixas são as propostas pelo USGS, na tabela publicada pela UN-SPIDER. Não é produto oficial de área queimada, e não foi validado em campo.
 - **Cobertura do embargo**: a área que o índice classificou como queimada, separada em dentro de polígono embargado antes das imagens, dentro de polígono embargado depois, e fora de polígono embargado. Descreve onde o índice marcou queimada; não diz quem queimou nem se houve descumprimento.
 - **Boletim por área crítica**, na tela e em PDF: texto de modelo fixo preenchido com as contagens da coleta, cada bloco com fonte e data, mapa esquemático e SHA-256 do conteúdo. O hash identifica o conteúdo; não é assinatura digital.
@@ -28,7 +31,7 @@ Cada camada mostra na tela a fonte e a data do dado mais recente. O botão "?" d
 ## O que é simulação
 
 - **Simulação de avanço do fogo**. O ponto de partida (um agrupamento de focos do INPE) e a previsão de vento e umidade (MET Norway) são dados reais. A área desenhada é uma elipse calculada só com vento e umidade, sem vegetação nem relevo: leva o rótulo "simulação ilustrativa, não validada" no cartão e sobre o mapa, e não serve para orientar decisão em campo.
-- **Travas da aba Governança**: são interruptores de tela, rotulados como simulação. Não bloqueiam nem retêm nada.
+- **Travas da tela Governança**: são interruptores de tela, rotulados como simulação. Não bloqueiam nem retêm nada.
 
 ## O que não é dado oficial
 

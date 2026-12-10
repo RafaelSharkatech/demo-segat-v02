@@ -7,11 +7,14 @@ import { dia, esc, ha, num, quandoCurto } from '../nucleo/formato.js';
 import { explicar } from '../nucleo/janela.js';
 import { caixaDe, pontoRepresentativo } from '../nucleo/geometria.js';
 import { avisar, registrar } from '../nucleo/registro.js';
+import { PESO, aoMudarSituacao, classeDoPonto, estadoDoTermo, nomeDoEstado } from '../nucleo/situacao.js';
 import { FOLGA, adicionarCamada, desenharPainel, mapa, telaVetores } from '../mapa/mapa.js';
 import { mostrarJanelaInteira } from './fogo.js';
 
 const L = window.L;
-const COR_CRISE = '#D4553A', COR_ANTIGO = '#8B938C', COR_FOCO = '#E8A33D', COR_DESEMB = '#5FA8B8';
+const COR_CRISE = '#4F9CF5', COR_ANTIGO = '#8B938C', COR_DESEMB = '#5FA8B8';
+// contorno do termo com sinal, nas cores de situação
+const COR_SINAL = { alerta: '#E5484D', estranha: '#F2C230' };
 const MAX_LISTA = 300, MAX_ROTULOS_ANO = 150, ZOOM_ROTULOS_ANO = 11;
 
 const ligados = new Set(['crise']);
@@ -23,7 +26,7 @@ let anteriores = null; // promessa da carga dos termos anteriores
 let situacao = null;   // embargos-situacao.json: situação de cada termo na tabela do Ibama
 let vigilancia = null; // embargos-vigilancia.json: focos e alertas posteriores, por termo
 let indice = null;     // queimada/embargos.json e queimada/resumo.json: índice de queimada dentro de cada polígono
-let ordem = 'recentes', tipoEscolhido = '';
+let ordem = 'sinal', tipoEscolhido = '';
 
 const periodos = () => estado.cfg.embargos.periodos;
 const rotuloPeriodo = (id) => periodos().find((p) => p.id === id)?.rotulo || (id === 'sem-data' ? 'Sem data' : id);
@@ -125,12 +128,12 @@ function desenhar(f, estilo, grupo) {
     }).bindPopup(html).addTo(grupo);
   }
   // marca no ponto representativo: no zoom do recorte inteiro o polígono é menor que um pixel.
-  // Termo com foco dentro do polígono depois do embargo ganha contorno próprio.
-  const comFoco = estilo !== 'fora' && focosDe(p) > 0;
+  // Termo com sinal pela regra de cor (foco recente dentro do polígono ou alerta DETER recente) ganha contorno na cor do sinal.
+  const sinal = estilo === 'fora' ? null : COR_SINAL[estadoDoTermo(p)];
   f._marca = L.circleMarker([rep[1], rep[0]], estilo === 'fora'
     ? { renderer: telaVetores, radius: 4, weight: 1.5, color: cor, dashArray: '2 2', fillColor: '#121815', fillOpacity: 0.6 }
-    : { renderer: telaVetores, radius: (estilo === 'antigo' ? 3 : 4.5) + (comFoco ? 1 : 0), weight: comFoco ? 2.5 : 1,
-      color: comFoco ? COR_FOCO : estilo === 'antigo' ? '#121815' : '#ffffff', fillColor: cor, fillOpacity: estilo === 'antigo' ? 0.85 : 1 },
+    : { renderer: telaVetores, radius: (estilo === 'antigo' ? 3 : 4.5) + (sinal ? 1.5 : 0), weight: sinal ? 3 : 1,
+      color: sinal || (estilo === 'antigo' ? '#121815' : '#ffffff'), fillColor: cor, fillOpacity: estilo === 'antigo' ? 0.85 : 1 },
   ).bindPopup(html).addTo(grupo);
 }
 
@@ -249,7 +252,11 @@ function desenharFiltros(todas) {
     + tipos.map((t) => `<option${t === tipoEscolhido ? ' selected' : ''}>${esc(t)}</option>`).join('');
 }
 
+const pesoDoSinal = (f) => PESO[estadoDoTermo(f.properties)] || 0;
 const ORDENS = {
+  sinal: (x, y) => pesoDoSinal(y) - pesoDoSinal(x)
+    || (cruzamentoDe(y.properties)?.uf || 0) - (cruzamentoDe(x.properties)?.uf || 0)
+    || String(y.properties.data).localeCompare(String(x.properties.data)),
   recentes: (x, y) => String(y.properties.data).localeCompare(String(x.properties.data)),
   foco: (x, y) => focosDe(y.properties) - focosDe(x.properties)
     || (cruzamentoDe(y.properties)?.d?.[1] || 0) - (cruzamentoDe(x.properties)?.d?.[1] || 0)
@@ -276,8 +283,9 @@ function desenharLista() {
     const q = fora ? null : queimadaDe(p);
     if (q && q[0] > 0) partes.push(`<span class="queimada">índice de queimada: ${esc(ha(q[0]))} (${pct(q[0], q[1])} da área válida)</span>`);
     if (fora) partes.push(`<span class="desemb">${situacaoDe(p) === 'c' ? 'cancelado' : `desembargado${detalheDe(p).data ? ` em ${esc(dia(detalheDe(p).data))}` : ''}`}</span>`);
+    const est = fora ? null : estadoDoTermo(p);
     return `<div class="item${fora ? ' fora-de-vigor' : p.periodo !== 'crise' ? ' antigo' : ''}" data-i="${i}">
-      <span>${esc(dia(p.data))}</span>
+      <span>${fora ? '' : `<i class="${classeDoPonto(est)}" title="${esc(est ? nomeDoEstado(est) : 'sem polígono: fica fora da regra de cor')}"></i>`}${esc(dia(p.data))}</span>
       <span>${esc(p.tipo || 'tipo não informado')}${p.conta ? '' : ' <span class="fora">· fora da contagem</span>'}</span>
       <span>${f.geometry.type === 'Point' ? esc(ha(p.area_declarada_ha)) : p.sem_poligono ? 'sem polígono' : esc(ha(p.area_poligono_ha))}</span>
       ${partes.length ? `<span class="cruz">${partes.join(' · ')}</span>` : ''}</div>`;
@@ -401,7 +409,7 @@ export async function montarEmbargos() {
     legenda: () => [
       { cor: COR_CRISE, texto: `${situacao ? 'vigentes ' : ''}desde ${corte}` },
       { cor: 'rgba(139,147,140,.3)', borda: `1px dashed ${COR_ANTIGO}`, texto: 'anteriores, com o ano' },
-      ...(vigilancia ? [{ ponto: true, cor: COR_CRISE, borda: `2px solid ${COR_FOCO}`, texto: 'com foco depois do embargo' }] : []),
+      ...(vigilancia ? [{ ponto: true, cor: COR_CRISE, borda: `2px solid ${COR_SINAL.alerta}`, texto: 'termo em alerta' }, { ponto: true, cor: COR_CRISE, borda: `2px solid ${COR_SINAL.estranha}`, texto: 'termo com atividade estranha' }] : []),
       ...(foraDeVigor.ligado ? [{ ponto: true, cor: 'transparent', borda: `1px dashed ${COR_DESEMB}`, texto: 'desembargados (ponto da tabela)' }] : []),
     ],
     aoLigar: () => desenharRotulosAno(),
@@ -409,6 +417,7 @@ export async function montarEmbargos() {
   rotulosAno.addTo(mapa);
   desenharBotoes();
   document.getElementById('embNota').textContent = nota();
+  aoMudarSituacao(() => { if (porPeriodo.has('crise')) desenharLista(); });
 
   document.getElementById('embPeriodos').addEventListener('click', (e) => {
     if (e.target.closest('[data-desemb]')) { alternarForaDeVigor(); return; }

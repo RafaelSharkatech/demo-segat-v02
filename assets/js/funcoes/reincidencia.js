@@ -7,7 +7,7 @@ import { avisar, registrar } from '../nucleo/registro.js';
 import { FOLGA, adicionarCamada, ligar, mapa, telaVetores } from '../mapa/mapa.js';
 
 const L = window.L;
-const COR = '#3DF2C0', MAX_LISTA = 100;
+const COR = '#35D0E8', MAX_LISTA = 100;
 const grupo = L.layerGroup();
 let dado = null, carga = null, celulas = [];
 
@@ -87,8 +87,8 @@ export function montarReincidencia() {
   el('reiNota').textContent = `Célula de cerca de ${num(m.celula_km)} km que teve foco de satélite de órbita polar, ficou pelo menos ${m.intervalo_min_dias} dias inteiros sem nenhum e voltou a ter${corData}. `
     + 'Dias sem foco podem ser céu encoberto ou horário sem passagem de satélite.';
   adicionarCamada({
-    id: 'reincidencia', catalogo: 'reincidencia', nome: 'Reincidência de focos', amostra: { cor: 'rgba(61,242,192,.3)', borda: COR }, camada: grupo, ligada: false,
-    legenda: [{ cor: 'rgba(61,242,192,.45)', borda: `2px solid ${COR}`, texto: 'retorno nos últimos 7 dias' }, { cor: 'rgba(61,242,192,.15)', borda: `1px solid ${COR}`, texto: 'retorno anterior' }],
+    id: 'reincidencia', catalogo: 'reincidencia', nome: 'Reincidência de focos', amostra: { cor: 'rgba(53,208,232,.3)', borda: COR }, camada: grupo, ligada: false,
+    legenda: [{ cor: 'rgba(53,208,232,.45)', borda: `2px solid ${COR}`, texto: 'retorno nos últimos 7 dias' }, { cor: 'rgba(53,208,232,.15)', borda: `1px solid ${COR}`, texto: 'retorno anterior' }],
     aoLigar: (sim) => mostrar(sim),
   });
   el('reiLigar').addEventListener('change', (e) => { ligar('reincidencia', e.target.checked); registrar('CAMADA', `Reincidência de focos: ${e.target.checked ? 'ligada' : 'desligada'}`, 'info'); });

@@ -14,7 +14,7 @@ const MODOS = [{ id: 'antes', rotulo: 'Antes' }, { id: 'depois', rotulo: 'Depois
 const COMPOSICOES = [{ id: 'natural', rotulo: 'Cor natural' }, { id: 'falsa', rotulo: 'Falsa cor' }];
 
 let resumo = null, modo = 'antes', composicao = 'natural', divisor = 0.5;
-let camadaA = null, camadaB = null, barra = null, etiqueta = null, indiceJaLigado = false;
+let camadaA = null, camadaB = null, barra = null, etiqueta = null;
 const grupoImagem = L.layerGroup();
 
 const el = (id) => document.getElementById(id);
@@ -195,11 +195,5 @@ export async function montarQueimada() {
     registrar('IMAGEM', textoImagem(), 'info');
   });
   el('qmLigar').addEventListener('change', (e) => { ligar('queimada', e.target.checked); registrar('CAMADA', `Índice de queimada: ${e.target.checked ? 'ligada' : 'desligada'}`, 'info'); });
-  // na primeira visita à aba, o índice entra no mapa
-  document.querySelector('nav button[data-tab="queimada"]').addEventListener('click', () => {
-    if (indiceJaLigado) return;
-    indiceJaLigado = true;
-    ligar('queimada', true);
-  });
   registrar('QUEIMADA', `índice de ${intervalo([resumo.periodo.antes[0], resumo.periodo.depois[1]])}: ${ha(resumo.total.queimada_ha)} classificados como queimados no recorte`, 'ok');
 }

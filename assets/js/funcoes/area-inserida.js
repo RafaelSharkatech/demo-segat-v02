@@ -10,7 +10,7 @@ import { FOLGA, adicionarCamada, camadaPorId, desenharPainel, ligar, mapa, telaV
 import { mostrarJanelaInteira } from './fogo.js';
 
 const L = window.L;
-const COR = '#C9A7FF';
+const COR = '#F5A3C7';
 const ROTULO = 'inserido pelo usuário nesta sessão · não é termo de embargo do Ibama';
 const MAX_LADRILHOS_INDICE = 120;
 const MAX_AREAS = 10, MAX_VERTICES = 20000, MAX_ARQUIVO = 5 * 1024 * 1024, MAX_VERTICES_TESTE_BORDA = 2000;
@@ -316,7 +316,7 @@ function garantirCamada() {
   if (camadaPorId('inseridas')) { ligar('inseridas', true); return; }
   adicionarCamada({
     id: 'inseridas', catalogo: 'inseridas', nome: 'Áreas inseridas nesta sessão',
-    amostra: { cor: 'rgba(201,167,255,.2)', borda: COR }, camada: grupo, ligada: true,
+    amostra: { cor: 'rgba(245,163,199,.2)', borda: COR }, camada: grupo, ligada: true,
     extra: () => `${plural(areas.length, 'área', 'áreas')} · não salvas`,
   });
 }
