@@ -12,8 +12,15 @@ const L = window.L;
 
 const PERIODOS = [{ h: 24, rotulo: '24 h' }, { h: 72, rotulo: '72 h' }, { h: 168, rotulo: '7 dias' }, { h: 720, rotulo: '30 dias' }, { h: 1440, rotulo: '60 dias' }];
 const MODOS = [{ id: 'polares', rotulo: 'Órbita polar (todos)' }, { id: 'referencia', rotulo: 'Só o de referência' }];
-// foco: ponto branco, cheio até 24 horas e mais apagado com a idade. Vermelho, laranja e amarelo ficam para a situação.
-const COR = { h24: '#FFFFFF', d7: 'rgba(255,255,255,.6)', antigo: 'rgba(255,255,255,.28)', geo: '#9FB6FF' };
+// foco: sempre opaco e com contorno. Branco cheio até 24 horas; anel branco com miolo escuro até 7 dias;
+// ponto escuro menor com anel fino nos mais antigos. Vermelho, laranja e amarelo ficam para a situação.
+const COR = { h24: '#FFFFFF', d7: '#121815', antigo: '#121815', geo: '#9FB6FF' };
+const TRACO = {
+  h24: { cor: COR.h24, larg: 1.2, k: 1.15, ordem: 3 },
+  d7: { cor: COR.d7, borda: '#FFFFFF', larg: 1.5, k: 1, ordem: 1 },
+  antigo: { cor: COR.antigo, borda: 'rgba(255,255,255,.85)', larg: 0.9, k: 0.78, ordem: 0 },
+  geo: { cor: COR.geo, larg: 1.2, k: 1, ordem: 2 },
+};
 
 let periodoH = 168, modo = 'polares', comGeo = false;
 const camadaFocos = new CamadaPontos({ painel: 'pontos' });
@@ -60,7 +67,7 @@ async function atualizarFocos() {
       if (!ehGeo && modo === 'referencia' && s !== iRef) continue;
       const idade = (ref - t) / 60;
       const sat = dado.satelites[s];
-      pontos.push({ lat, lon, t, sat, frp, m, a, geo: ehGeo, ref: !ehGeo && s === iRef, cor: ehGeo ? COR.geo : idade <= 24 ? COR.h24 : idade <= 168 ? COR.d7 : COR.antigo });
+      pontos.push({ lat, lon, t, sat, frp, m, a, geo: ehGeo, ref: !ehGeo && s === iRef, ...(ehGeo ? TRACO.geo : idade <= 24 ? TRACO.h24 : idade <= 168 ? TRACO.d7 : TRACO.antigo) });
       porSat.set(sat, (porSat.get(sat) || 0) + 1);
       if (m >= 0 || a) contam++;
     }
@@ -191,7 +198,7 @@ export async function montarFogo() {
   adicionarCamada({
     id: 'focos', catalogo: 'focos', nome: 'Focos de calor', amostra: { cor: COR.h24, ponto: true }, camada: camadaFocos, ligada: true,
     extra: () => `${rotuloPeriodo()} até a coleta · ${modo === 'referencia' ? 'satélite de referência' : 'órbita polar'}${comGeo ? ' + geoestacionários' : ''}`,
-    legenda: () => [{ cor: COR.h24, ponto: true, texto: 'foco até 24 h' }, { cor: COR.d7, ponto: true, texto: 'até 7 dias' }, ...(periodoH > 168 ? [{ cor: COR.antigo, ponto: true, texto: 'mais antigos' }] : []),
+    legenda: () => [{ cor: COR.h24, ponto: true, texto: 'foco até 24 h' }, { cor: COR.d7, borda: '2px solid #FFFFFF', ponto: true, texto: 'até 7 dias' }, ...(periodoH > 168 ? [{ cor: COR.antigo, borda: '1px solid rgba(255,255,255,.85)', ponto: true, texto: 'mais antigos' }] : []),
       ...(comGeo ? [{ cor: COR.geo, ponto: true, texto: 'geoestacionário' }] : [])],
   });
 

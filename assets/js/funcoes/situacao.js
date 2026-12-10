@@ -152,8 +152,10 @@ function desenharMapa() {
           const k = `${p[0].toFixed(3)},${p[1].toFixed(3)}`;
           if (vistos.has(k)) continue;
           vistos.add(k); temMarca = true;
-          L.circleMarker([p[1], p[0]], { pane: 'rotulos', interactive: false, radius: 8, color: '#ffffff', weight: 2, fillColor: '#ffffff', fillOpacity: 0 }).addTo(marcas);
-          L.circleMarker([p[1], p[0]], { pane: 'rotulos', interactive: false, radius: 2.5, stroke: false, fillColor: '#ffffff', fillOpacity: 1 }).addTo(marcas);
+          // anel branco sobre um anel escuro mais largo, para aparecer sobre nuvem e solo claro
+          L.circleMarker([p[1], p[0]], { pane: 'rotulos', interactive: false, radius: 8.5, color: '#100C06', opacity: 0.9, weight: 6, fill: false }).addTo(marcas);
+          L.circleMarker([p[1], p[0]], { pane: 'rotulos', interactive: false, radius: 8.5, color: '#ffffff', weight: 2.6, fill: false }).addTo(marcas);
+          L.circleMarker([p[1], p[0]], { pane: 'rotulos', interactive: false, radius: 3, color: '#100C06', weight: 1.4, fillColor: '#ffffff', fillOpacity: 1 }).addTo(marcas);
         }
       }
     }
