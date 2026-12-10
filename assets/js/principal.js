@@ -18,6 +18,7 @@ import { montarSimulacao } from './funcoes/simulacao.js';
 import { montarTerritorios } from './funcoes/territorios.js';
 import { montarIndicadores } from './funcoes/indicadores.js';
 import { explicarCores, montarSituacao } from './funcoes/situacao.js';
+import { montarManual } from './manual/manual.js';
 
 /** Troca de tela: a navegação do cabeçalho e a entrada de governança do menu. Cada tela liga as camadas do seu assunto. */
 function abas() {
@@ -107,6 +108,7 @@ async function abrirPainel(perfil) {
   abas();
   menu();
   celular();
+  montarManual();
   document.getElementById('btnFontes').addEventListener('click', fontes);
   document.getElementById('pillDados').addEventListener('click', fontes);
 

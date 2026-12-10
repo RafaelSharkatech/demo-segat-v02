@@ -318,6 +318,7 @@ function garantirCamada() {
     id: 'inseridas', catalogo: 'inseridas', nome: 'Áreas inseridas nesta sessão',
     amostra: { cor: 'rgba(245,163,199,.2)', borda: COR }, camada: grupo, ligada: true,
     extra: () => `${plural(areas.length, 'área', 'áreas')} · não salvas`,
+    vazia: () => areas.length === 0, // sem área nenhuma, a camada não entra na legenda do mapa
   });
 }
 

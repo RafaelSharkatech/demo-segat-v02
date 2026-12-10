@@ -169,8 +169,8 @@ body[data-pode-inserir="nao"] #cardInserir{display:none}
 header nav,header #pillDados{flex:none}
 header select{flex:0 1 200px}
 @media (max-width:1620px){header .brand{font-size:15px;line-height:1.12} header .brand span{display:block}}
-/* até 1180 px o cabeçalho ocupa duas linhas: marca e telas em cima; selo, perfil e menu embaixo, à direita */
-@media (max-width:1180px) and (min-width:1001px){
+/* até 1340 px o cabeçalho ocupa duas linhas: marca e telas em cima; selo, perfil, menu e os ícones do manual embaixo, à direita */
+@media (max-width:1340px) and (min-width:1001px){
   #app{grid-template-rows:auto minmax(0,1fr)}
   header{flex-wrap:wrap;row-gap:2px;padding:4px 14px 6px}
   header nav{align-self:auto} header nav button{padding:10px 10px 8px}
@@ -369,6 +369,51 @@ table.regra td{font-family:var(--sans);font-size:12.5px;vertical-align:top;paddi
 table.regra td:first-child{white-space:nowrap;font-weight:600}
 table.regra .pt{margin-right:6px}
 
+/* ---- manual: dois ícones no alto, à direita; índice ao lado e página à direita */
+header .icone{display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:6px;color:var(--ink2);flex:none}
+header .icone:hover{color:var(--ink)}
+dialog#manual{margin:auto;padding:0;width:min(1180px,96vw);height:min(860px,92vh);background:var(--bg2);color:var(--ink);border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+dialog#manual[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+dialog#manual::backdrop{background:rgba(0,0,0,.6)}
+.manual-topo{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+.manual-topo b{font-family:var(--cond);font-size:18px;letter-spacing:.04em;text-transform:uppercase}
+.manual-topo #manualPerfil{font-family:var(--mono);font-size:11px;color:var(--ink2)}
+.manual-topo .fechar{position:static;margin-left:auto;border:0;background:transparent;font-size:22px;line-height:1;padding:2px 8px;color:var(--ink2)}
+#manualIrPara{display:none;min-width:0;background:var(--bg2);color:var(--ink);border:1px solid var(--line2);border-radius:4px;padding:5px 6px;font:13px var(--sans)}
+.manual-corpo{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:0}
+#manualIndice{overflow:auto;border-right:1px solid var(--line);padding:10px 8px}
+#manualIndice button{display:flex;gap:8px;width:100%;text-align:left;border:0;background:transparent;border-radius:4px;padding:7px 8px;font-size:13px;color:var(--ink2)}
+#manualIndice button:hover{background:#2a3730;color:var(--ink)}
+#manualIndice .cap>button span{font-family:var(--mono);font-size:11px;color:var(--ink3);min-width:14px;padding-top:1px}
+#manualIndice .cap.aberto>button{color:var(--ink);font-weight:600;background:rgba(255,255,255,.07)}
+#manualIndice .secs{margin:2px 0 6px 22px;border-left:1px solid var(--line)}
+#manualIndice .secs button{font-size:12px;padding:5px 8px 5px 10px;color:var(--ink3)}
+#manualPagina{overflow:auto;padding:20px 28px 28px;outline:none;scroll-padding-top:10px}
+#manualPagina h2{font-size:24px;margin-bottom:6px}
+#manualPagina .resumo{color:var(--ink2);font-size:14px;margin-bottom:6px;max-width:74ch}
+#manualPagina h3{font-size:15px;font-weight:600;margin:22px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+#manualPagina p,#manualPagina li{font-size:13.5px;line-height:1.55;max-width:78ch}
+#manualPagina p{margin:8px 0}
+#manualPagina ul,#manualPagina ol{padding-left:22px;margin:8px 0}
+#manualPagina li{margin:4px 0}
+#manualPagina b{font-weight:600}
+#manualPagina .aviso{border:1px solid var(--line);border-left:4px solid var(--ink2);border-radius:6px;background:var(--panel);padding:9px 12px;margin:10px 0;max-width:78ch}
+#manualPagina .aviso.sim{border-left-color:var(--mag)}
+#manualPagina table{font-family:var(--sans);font-size:13px;max-width:78ch;margin:10px 0}
+#manualPagina td,#manualPagina th{padding:6px 8px;vertical-align:top}
+#manualPagina td .pt{margin-right:6px}
+#manualPagina kbd{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line2);border-radius:3px;padding:0 5px;background:var(--panel)}
+#manualPagina .n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#121815;font:700 11px var(--sans);margin-right:4px;vertical-align:1px}
+#manualPagina figure{margin:14px 0 6px;max-width:920px}
+#manualPagina figure img{display:block;width:100%;height:auto;border:1px solid var(--line2);border-radius:6px;background:var(--bg);cursor:zoom-in}
+#manualPagina figure.ampliada{max-width:none;width:max-content;display:block}
+#manualPagina figure.ampliada img{width:auto;max-width:none;cursor:zoom-out;margin-bottom:6px}
+#manualPagina figure.par{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:12px;max-width:640px}
+#manualPagina figure.par figcaption{grid-column:1/-1}
+#manualPagina figcaption{font-size:11.5px;color:var(--ink3);margin-top:5px}
+.manual-pe{display:flex;justify-content:space-between;gap:10px;margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
+.manual-pe button{font-size:12.5px;padding:6px 12px}
+
 /* ---- tela estreita (fica por último, para valer sobre as regras acima) */
 @media (max-width:1000px){
   /* lista primeiro; o mapa abre pelo botão; a navegação fica na base */
@@ -391,5 +436,12 @@ table.regra .pt{margin-right:6px}
   .camadas{width:min(290px,calc(100% - 64px));max-height:calc(100% - 24px)}
   .legenda{max-width:none;left:8px;right:8px;top:76px}
   #toast{right:10px;left:10px} .toast{width:auto}
+  header .icone{width:30px;height:30px}
+  dialog#manual{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;border:0}
+  .manual-corpo{grid-template-columns:minmax(0,1fr)}
+  #manualIndice{display:none}
+  #manualIrPara{display:block;flex:1 1 auto}
+  .manual-topo #manualPerfil{display:none}
+  #manualPagina{padding:14px 16px 24px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

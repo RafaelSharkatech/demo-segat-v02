@@ -6,6 +6,8 @@ Página estática: HTML, CSS e JavaScript em módulos, sem servidor de aplicaç�
 
 A página abre na tela **Situação**: cada área crítica e cada município leva uma cor (alerta, atividade estranha ou sem sinal) e o motivo dela; com coleta velha, a tela mostra a data e a hora da última atualização. As outras telas são Embargos, Fogo, Queimada e Territórios; governança, fontes e a explicação da regra de cor ficam no menu.
 
+No alto, à direita, dois ícones abrem o manual: o livro, na primeira página, e a interrogação, na página que explica a tela aberta. O manual é um só, e cada visão recebe apenas as páginas, as seções e as figuras que lhe dizem respeito. Esse filtro é de tela: os arquivos do manual ficam no repositório, como os de dados.
+
 O selo do cabeçalho diz a hora da coleta. No painel de camadas, cada camada mostra a fonte e a data do dado mais recente, e o botão "?" abre a explicação em três blocos: o que é real, o que é simulação e o que falta para ser real.
 
 ## O que é real
@@ -56,6 +58,8 @@ index.html                  página
 assets/js/nucleo/           estado, carga de dados, geometria, catálogo de camadas, janelas
 assets/js/mapa/             mapa e painel de camadas
 assets/js/funcoes/          uma função da página por arquivo
+assets/js/manual/           manual: texto por página e a tela que o mostra
+assets/manual/              figuras do manual (fotos de tela) e a data da coleta que elas mostram
 assets/vendor/              bibliotecas em cópia local, com as licenças
 recortes/                   configuração de cada recorte
 dados/<recorte>/            tudo que a coleta grava; manifesto.json diz fonte, data e estado de cada camada

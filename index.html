@@ -43,6 +43,12 @@
         <button type="button" id="btnSair">Sair</button>
       </div>
     </div>
+    <button class="icone" id="btnManual" type="button" aria-label="Abrir o manual" title="Manual">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.2 5.3 7.6 4.7 4 4.9v13.5c3.6-.2 6.2.4 8 1.7 1.8-1.3 4.4-1.9 8-1.7V4.9c-3.6-.2-6.2.4-8 1.7z"/><path d="M12 6.6v13.5"/></svg>
+    </button>
+    <button class="icone" id="btnAjudaTela" type="button" aria-label="Ajuda desta tela" title="Ajuda desta tela">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.4 9.5a2.7 2.7 0 1 1 4.1 2.3c-.9.6-1.5 1.1-1.5 2.2"/><circle cx="12" cy="17.1" r=".5" fill="currentColor"/></svg>
+    </button>
   </header>
 
   <div id="modoCel" role="group" aria-label="Lista ou mapa">
@@ -319,6 +325,19 @@
 <dialog id="janela">
   <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
   <div id="janelaCorpo"></div>
+</dialog>
+
+<dialog id="manual" aria-label="Manual do painel">
+  <div class="manual-topo">
+    <b>Manual</b>
+    <span id="manualPerfil"></span>
+    <select id="manualIrPara" aria-label="Ir para a página do manual"></select>
+    <button type="button" class="fechar" id="manualFechar" aria-label="Fechar o manual">×</button>
+  </div>
+  <div class="manual-corpo">
+    <div id="manualIndice" role="navigation" aria-label="Índice do manual"></div>
+    <article id="manualPagina" tabindex="-1"></article>
+  </div>
 </dialog>
 
 <script>

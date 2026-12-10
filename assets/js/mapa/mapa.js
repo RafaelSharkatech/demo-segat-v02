@@ -13,7 +13,7 @@ export let mapa = null;
 /** Renderizador único para as camadas clicáveis: com um canvas por painel, só o de cima recebe o clique. */
 export let telaVetores = null;
 
-const camadas = []; // { id, catalogo, nome, amostra, camada, ligada, extra, legenda, aoLigar }
+const camadas = []; // { id, catalogo, nome, amostra, camada, ligada, extra, legenda, aoLigar, vazia }
 
 const PAINEIS = ['contexto', 'limites', 'vetores', 'pontos', 'rotulos'];
 
@@ -226,7 +226,7 @@ function desenharLegenda(lista) {
   const el = document.getElementById('legenda');
   if (!el) return;
   const item = (i) => `<span><i class="${i.ponto ? 'r' : ''}" style="background:${i.cor};${i.borda ? `border:${i.borda}` : ''}"></i>${esc(i.texto)}</span>`;
-  const das = lista.filter((c) => c.ligada && COM_LEGENDA.includes(c.id)).flatMap((c) => {
+  const das = lista.filter((c) => c.ligada && COM_LEGENDA.includes(c.id) && !c.vazia?.()).flatMap((c) => {
     const l = typeof c.legenda === 'function' ? c.legenda() : c.legenda;
     return l?.length ? l : [{ cor: c.amostra?.cor || 'transparent', borda: c.amostra?.borda ? `1px solid ${c.amostra.borda}` : null, ponto: c.amostra?.ponto, texto: c.nome.toLowerCase() }];
   });
