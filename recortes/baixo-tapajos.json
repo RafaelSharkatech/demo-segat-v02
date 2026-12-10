@@ -53,6 +53,7 @@
       { "id": "antes-2020", "rotulo": "Antes de 2020", "ate": "2019-12-31" }
     ]
   },
+  "situacao": { "alerta_horas": 72, "estranha_dias": 7, "aldeia_km": 2, "deter_dias": 30, "coleta_velha_horas": 24 },
   "funai": { "copia_de": "2026-12-04" },
   "areas_criticas": [
     {
