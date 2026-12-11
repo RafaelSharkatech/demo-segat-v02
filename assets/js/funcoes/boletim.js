@@ -314,7 +314,7 @@ export async function gerarPDF(c, { salvar = true } = {}) {
   if (y + 16 > FIM) { doc.addPage(); y = M; }
   doc.setDrawColor(150, 156, 152); doc.line(M, y, 210 - M, y); y += 3;
   escreve(`SHA-256 do conteúdo: ${c.hash}`, { tam: 8, estilo: 'normal', cor: [30, 34, 31], depois: 0.6 });
-  escreve('O hash identifica o conteúdo deste boletim. Não é assinatura digital.', { tam: 8, cor: [90, 96, 91] });
+  escreve('O hash identifica o conteúdo deste boletim.', { tam: 8, cor: [90, 96, 91] });
 
   const total = doc.getNumberOfPages();
   for (let p = 1; p <= total; p++) {
