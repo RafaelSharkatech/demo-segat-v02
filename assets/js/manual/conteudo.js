@@ -278,7 +278,7 @@ export const PAGINAS = [
           'Se quiser, marque <b>incluir satélites geoestacionários</b>. Eles veem a área a cada poucos minutos, com menos detalhe, e só entram para as últimas 72 horas. Quando nenhum deles registrou foco na área, a opção não muda o mapa.',
           'Leia a contagem: focos no período na caixa do recorte, e quantos caem dentro dos municípios e das áreas que contam.',
           'Abra <b>Por satélite</b> para ver a contagem de cada um. Elas não devem ser somadas.',
-        ]) + p('No mapa, o foco é um ponto branco: cheio até 24 horas, mais apagado até 7 dias. Clicar em um ponto abre o balão com o satélite, a hora, a potência radiativa quando há, a coordenada e em que município ou área ele conta.'),
+        ]) + p('No mapa, o desenho do foco diz a idade: ponto branco cheio até 24 horas, anel branco com miolo escuro até 7 dias e ponto escuro menor nos mais antigos. Clicar em um ponto abre o balão com o satélite, a hora, a potência radiativa quando há, a coordenada e em que município ou área ele conta.'),
       },
       {
         id: 'reincidencia', titulo: 'Reincidência de focos',
