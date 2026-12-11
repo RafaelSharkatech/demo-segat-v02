@@ -32,7 +32,7 @@
     },
     "embargos": {
       "estado": "ok",
-      "coletado_em": "2026-12-11T05:44:23Z",
+      "coletado_em": "2026-12-11T14:59:34Z",
       "dado_mais_recente": "2026-12-09T15:11:29Z",
       "contagem": {
         "total": 1326,
@@ -59,14 +59,14 @@
     },
     "focos": {
       "estado": "ok",
-      "coletado_em": "2026-12-11T05:44:30Z",
-      "dado_mais_recente": "2026-12-11T00:26:00Z",
+      "coletado_em": "2026-12-11T14:59:41Z",
+      "dado_mais_recente": "2026-12-11T07:26:00Z",
       "janela": {
-        "desde": "2026-10-12T05:44:23Z",
+        "desde": "2026-10-12T14:59:34Z",
         "dias": 60
       },
       "contagem": {
-        "polares_na_janela": 105082,
+        "polares_na_janela": 104711,
         "referencia_na_janela": 4363,
         "geoestacionarios_recentes": 2
       },
@@ -95,13 +95,13 @@
     },
     "deter": {
       "estado": "ok",
-      "coletado_em": "2026-12-11T05:44:38Z",
-      "dado_mais_recente": "2026-11-25",
-      "base_atualizada_em": "2026-11-27",
+      "coletado_em": "2026-12-11T14:59:45Z",
+      "dado_mais_recente": "2026-11-30",
+      "base_atualizada_em": "2026-12-04",
       "desde": "2026-08-01",
       "contagem": {
-        "total": 2319,
-        "conta": 997,
+        "total": 2428,
+        "conta": 1075,
         "descartados_sem_area": 1
       },
       "fonte": "INPE, DETER (TerraBrasilis)",
@@ -114,7 +114,7 @@
     },
     "desembargos": {
       "estado": "ok",
-      "coletado_em": "2026-12-11T05:44:47Z",
+      "coletado_em": "2026-12-11T14:59:56Z",
       "dado_mais_recente": "2026-12-11T03:54:32Z",
       "contagem": {
         "termos_na_camada": 1326,
@@ -152,11 +152,11 @@
     },
     "vigilancia": {
       "estado": "ok",
-      "coletado_em": "2026-12-11T05:44:54Z",
+      "coletado_em": "2026-12-11T15:00:03Z",
       "contagem": {
         "com_poligono": 994,
-        "com_foco": 320,
-        "com_alerta": 159,
+        "com_foco": 321,
+        "com_alerta": 163,
         "falhas_de_geometria": 0
       },
       "arquivos": [
@@ -229,18 +229,18 @@
     },
     "reincidencia": {
       "estado": "ok",
-      "coletado_em": "2026-12-11T05:44:54Z",
-      "dado_mais_recente": "2026-12-11T00:26:00Z",
+      "coletado_em": "2026-12-11T15:00:03Z",
+      "dado_mais_recente": "2026-12-11T07:26:00Z",
       "contagem": {
-        "celulas_com_foco": 11815,
-        "celulas_com_reincidencia": 4093,
-        "contam": 1813,
-        "focos_na_janela": 105082
+        "celulas_com_foco": 11796,
+        "celulas_com_reincidencia": 4082,
+        "contam": 1808,
+        "focos_na_janela": 104711
       },
       "celula_km": 1,
       "intervalo_min_dias": 3,
       "janela": {
-        "desde": "2026-10-12T05:44:23Z",
+        "desde": "2026-10-12T14:59:34Z",
         "dias": 60
       },
       "fonte": "INPE, Programa Queimadas (focos de calor)",
@@ -273,8 +273,8 @@
     },
     "previsao": {
       "estado": "ok",
-      "coletado_em": "2026-12-11T05:44:51Z",
-      "dado_mais_recente": "2026-12-11T05:19:56Z",
+      "coletado_em": "2026-12-11T15:00:00Z",
+      "dado_mais_recente": "2026-12-11T13:18:57Z",
       "contagem": {
         "pontos": 7,
         "chamadas": 7,
@@ -290,5 +290,5 @@
       ]
     }
   },
-  "gerado_em": "2026-12-11T05:44:54Z"
+  "gerado_em": "2026-12-11T15:00:03Z"
 }
