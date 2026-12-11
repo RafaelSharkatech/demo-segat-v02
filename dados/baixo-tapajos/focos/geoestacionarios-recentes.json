@@ -1,1 +1,1 @@
-{"horas":72,"coletado_em":"2026-12-10T15:18:44Z","satelites":[],"colunas":["lat","lon","minuto_utc","satelite","frp","municipio","areas"],"linhas":[]}
+{"horas":72,"coletado_em":"2026-12-11T05:44:30Z","satelites":["GOES-19"],"colunas":["lat","lon","minuto_utc","satelite","frp","municipio","areas"],"linhas":[[-2.4269,-55.5557,29949030,0,74.3,0,4],[-2.4453,-55.5554,29949030,0,65.3,0,4]]}

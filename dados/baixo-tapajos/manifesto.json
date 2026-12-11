@@ -32,11 +32,11 @@
     },
     "embargos": {
       "estado": "ok",
-      "coletado_em": "2026-12-10T15:18:36Z",
-      "dado_mais_recente": "2026-12-07T19:07:15Z",
+      "coletado_em": "2026-12-11T05:44:23Z",
+      "dado_mais_recente": "2026-12-09T15:11:29Z",
       "contagem": {
-        "total": 1325,
-        "crise": 48,
+        "total": 1326,
+        "crise": 49,
         "anteriores": 1277,
         "sem_geometria": 0,
         "por_periodo": {
@@ -44,7 +44,7 @@
           "2026": 163,
           "antes-2020": 596,
           "2020-2024": 384,
-          "crise": 48
+          "crise": 49
         }
       },
       "corte_crise": "2026-10-01",
@@ -59,16 +59,16 @@
     },
     "focos": {
       "estado": "ok",
-      "coletado_em": "2026-12-10T15:18:44Z",
-      "dado_mais_recente": "2026-12-10T05:03:00Z",
+      "coletado_em": "2026-12-11T05:44:30Z",
+      "dado_mais_recente": "2026-12-11T00:26:00Z",
       "janela": {
-        "desde": "2026-10-11T15:18:36Z",
+        "desde": "2026-10-12T05:44:23Z",
         "dias": 60
       },
       "contagem": {
-        "polares_na_janela": 108341,
-        "referencia_na_janela": 4358,
-        "geoestacionarios_recentes": 0
+        "polares_na_janela": 105082,
+        "referencia_na_janela": 4363,
+        "geoestacionarios_recentes": 2
       },
       "satelites": [
         "AQUA_M-M",
@@ -95,7 +95,7 @@
     },
     "deter": {
       "estado": "ok",
-      "coletado_em": "2026-12-10T15:18:51Z",
+      "coletado_em": "2026-12-11T05:44:38Z",
       "dado_mais_recente": "2026-11-25",
       "base_atualizada_em": "2026-11-27",
       "desde": "2026-08-01",
@@ -114,17 +114,17 @@
     },
     "desembargos": {
       "estado": "ok",
-      "coletado_em": "2026-12-10T15:19:07Z",
-      "dado_mais_recente": "2026-12-10T03:53:24Z",
+      "coletado_em": "2026-12-11T05:44:47Z",
+      "dado_mais_recente": "2026-12-11T03:54:32Z",
       "contagem": {
-        "termos_na_camada": 1325,
-        "vigentes": 1322,
+        "termos_na_camada": 1326,
+        "vigentes": 1326,
         "desembargados_na_camada": 0,
-        "cancelados_na_camada": 1,
-        "nao_encontrados": 2,
+        "cancelados_na_camada": 0,
+        "nao_encontrados": 0,
         "desembargados_fora_da_camada": 65,
-        "cancelados_fora_da_camada": 52,
-        "registros_na_tabela": 117597
+        "cancelados_fora_da_camada": 53,
+        "registros_na_tabela": 117609
       },
       "fonte": "Ibama, dados abertos: Fiscalização, termo de embargo (tabela)",
       "endereco": "https://stibamadadosabertosprd.blob.core.windows.net/dados-abertos/dados/TERMOS_DE_EMBARGO/TERMO_EMBARGO/termo_de_embargo.csv",
@@ -152,10 +152,10 @@
     },
     "vigilancia": {
       "estado": "ok",
-      "coletado_em": "2026-12-10T15:19:14Z",
+      "coletado_em": "2026-12-11T05:44:54Z",
       "contagem": {
-        "com_poligono": 991,
-        "com_foco": 323,
+        "com_poligono": 994,
+        "com_foco": 320,
         "com_alerta": 159,
         "falhas_de_geometria": 0
       },
@@ -229,18 +229,18 @@
     },
     "reincidencia": {
       "estado": "ok",
-      "coletado_em": "2026-12-10T15:19:14Z",
-      "dado_mais_recente": "2026-12-10T05:03:00Z",
+      "coletado_em": "2026-12-11T05:44:54Z",
+      "dado_mais_recente": "2026-12-11T00:26:00Z",
       "contagem": {
-        "celulas_com_foco": 11972,
-        "celulas_com_reincidencia": 4209,
-        "contam": 1857,
-        "focos_na_janela": 108341
+        "celulas_com_foco": 11815,
+        "celulas_com_reincidencia": 4093,
+        "contam": 1813,
+        "focos_na_janela": 105082
       },
       "celula_km": 1,
       "intervalo_min_dias": 3,
       "janela": {
-        "desde": "2026-10-11T15:18:36Z",
+        "desde": "2026-10-12T05:44:23Z",
         "dias": 60
       },
       "fonte": "INPE, Programa Queimadas (focos de calor)",
@@ -273,8 +273,8 @@
     },
     "previsao": {
       "estado": "ok",
-      "coletado_em": "2026-12-10T15:19:11Z",
-      "dado_mais_recente": "2026-12-10T13:16:55Z",
+      "coletado_em": "2026-12-11T05:44:51Z",
+      "dado_mais_recente": "2026-12-11T05:19:56Z",
       "contagem": {
         "pontos": 7,
         "chamadas": 7,
@@ -290,5 +290,5 @@
       ]
     }
   },
-  "gerado_em": "2026-12-10T15:19:14Z"
+  "gerado_em": "2026-12-11T05:44:54Z"
 }
