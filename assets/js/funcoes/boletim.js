@@ -319,7 +319,7 @@ export async function gerarPDF(c, { salvar = true } = {}) {
   const total = doc.getNumberOfPages();
   for (let p = 1; p <= total; p++) {
     doc.setPage(p); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(110, 116, 111);
-    doc.text('Sharkatech · IA Geoespacial para Preservação', M, 290);
+    doc.text('IA Geoespacial para Preservação', M, 290);
     doc.text(`${c.numero} · página ${p} de ${total}`, 210 - M, 290, { align: 'right' });
   }
   if (!salvar) return doc.output('arraybuffer');
